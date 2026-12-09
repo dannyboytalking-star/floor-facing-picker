@@ -3,39 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Floor and Facing Picker</title>
-<meta name="claude:search" content="A phone app for home buyers that suggests which floor of an apartment tower and which direction to face. Answer a few questions about your city, family, priorities, floor-rise charge and Vastu, then see a tower drawing with every floor coloured by fit, a compass of main-door and balcony directions with the sun's path, flat-number totals checked against lucky numbers, and a ranked comparison of shortlisted flats. Crimson app bar, four tabs and a small banner ad slot. Also called a floor selector or flat facing guide.">
+<title>Floor and Unit Picker</title>
+<meta name="claude:search" content="A phone app for home buyers, in English, Hindi, Telugu, Kannada, Tamil and Malayalam, that suggests which floor of an apartment tower, which flat numbers and which directions suit them. Enter city, family, priorities, floor-rise charge, Vastu and lucky numbers, then see a tower drawing coloured by fit, flat-number totals, a compass of door and balcony directions and a ranked comparison of shortlisted flats. Crimson app bar, four tabs, small banner ad slot. Also called a floor selector or flat number guide.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="brand/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
-/* VOICE everyday: a home buyer's pocket adviser. Plain, exact, one thumb.
+/* VOICE everyday: a home buyer's pocket adviser. Plain, exact, one thumb, in the buyer's own language.
    IDEA the elevation drawing and north arrow from a builder's brochure, marked up for one family.
    PICTURE a tower elevation with every floor coloured by fit (sun over the roof, road below, low-rise next door); an 8-petal compass under the sun's path.
-   COLOUR white ground, crimson brand bar and selections, a sand-to-sea-blue fit scale, amber sun.
-   TYPE Archivo, condensed for titles and floor numbers; Archivo regular for text.
+   COLOUR white ground, crimson brand bar and selections, a sand-to-sea-blue fit scale, amber sun and an amber call-to-action card.
+   TYPE Archivo, condensed for titles and floor numbers; Noto Sans for Indian scripts.
    LAYOUT app bar, scrolling page, 320 x 50 ad strip, four-tab bar; a framed phone with notes beside it on wide screens, full screen on phones. */
 :root{color-scheme:light dark;
+  --ff:Archivo,"Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Tamil","Noto Sans Malayalam","Segoe UI",system-ui,sans-serif;
   --desk:light-dark(#e7e2da,#08090b);--bezel:light-dark(#16191d,#2b3036);
   --bg:light-dark(#ffffff,#111418);--card:light-dark(#f4f1ec,#1a1e23);--ink:light-dark(#16191d,#eceef0);--mute:light-dark(#5a6067,#a3aab1);--line:light-dark(#e2ddd4,#2c3238);
   --brand:linear-gradient(270deg,#d5004c 54.84%,#7d002c);--pick:light-dark(#c8004a,#ff6a9a);--on-pick:light-dark(#ffffff,#2a0012);--pick-bg:light-dark(#fde6ee,#3a1522);
   --best:light-dark(#0d5e8c,#62c2f2);--good:light-dark(#4f9fcb,#2f80b0);--okay:light-dark(#b7d6e8,#25506b);--weak:light-dark(#ebe5da,#2c3137);
   --on-best:light-dark(#ffffff,#04263a);--on-good:light-dark(#05263a,#ffffff);--on-okay:light-dark(#123246,#e5f1f8);--on-weak:var(--ink);
-  --sky:light-dark(#d7eaf6,#132230);--sky2:light-dark(#f7fbfe,#0c141c);--sun:#f4a417;--win:light-dark(rgba(255,255,255,.55),rgba(6,10,14,.45));
+  --sky:light-dark(#d7eaf6,#132230);--sky2:light-dark(#f7fbfe,#0c141c);--sun:#f4a417;--cta-bg:light-dark(#fff3d6,#2e2208);--win:light-dark(rgba(255,255,255,.55),rgba(6,10,14,.45));
   --conc:light-dark(#cdc4b6,#4a5058);--conc2:light-dark(#e6dfd3,#353b42);--road:light-dark(#4a4f57,#24282d);--grass:light-dark(#8fb57a,#2d4a2f);--tree:light-dark(#5f8f4e,#3f6b3b);--adbg:light-dark(#f6f4f1,#14171b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 Archivo,"Segoe UI",system-ui,sans-serif;overflow:hidden}
-h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 var(--ff);overflow:hidden}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--pick);outline-offset:2px}
 [hidden]{display:none!important}
+.nw{white-space:nowrap}
 .stage{height:100%;display:flex;align-items:center;justify-content:center;gap:64px}
 .notes{display:none;max-width:360px}
-.notes h1{font-size:46px;font-weight:800;font-stretch:85%;letter-spacing:-.02em}
+.notes h1{font-size:46px;font-weight:800;font-stretch:85%;letter-spacing:-.02em;line-height:1.05}
 .notes p{margin:0;color:var(--mute)}
 .nbrand{justify-self:start;padding:12px 16px;border-radius:12px;background:var(--brand)}
 .nbrand img{display:block;height:26px;width:auto}
@@ -43,28 +45,39 @@ button,select,input{font:inherit;color:inherit}
 .facts li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px}
 .facts b{color:var(--ink)}
 .app{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
-.abar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--brand);color:#fff}
+.abar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;background:var(--brand);color:#fff}
 .abar :focus-visible{outline-color:#fff}
 .brand{display:grid;gap:3px}
 .brand img{display:block;height:22px;width:auto}
-.brand span{font-size:13px;font-weight:700;color:rgba(255,255,255,.9)}
-.where{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.brand span{font-size:13px;font-weight:700;line-height:1.2;color:rgba(255,255,255,.92);max-width:150px}
+.hbtns{flex:none;display:flex;align-items:center;gap:6px}
+.langbtn,.where{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 11px;border-radius:999px;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.langbtn{border:1.5px solid rgba(255,255,255,.6);background:transparent}
+.where{border:0;background:rgba(255,255,255,.18);max-width:150px}
+.where span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.langbtn svg,.where svg,.cta-b svg,.mine button svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .scr{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 16px 28px}
 .page{max-width:620px;margin:0 auto}
-.st{font-size:clamp(28px,7.4vw,34px);font-weight:800;font-stretch:85%;letter-spacing:-.02em;margin:10px 0 8px}
+.cta{display:grid;gap:12px;margin:10px 0 4px;padding:14px;border:2px solid var(--sun);border-radius:18px;background:var(--cta-bg)}
+.cta-t{display:grid;gap:3px}
+.cta-t b{font-size:18px;font-weight:800;line-height:1.25}
+.cta-t span{font-size:15px;line-height:1.4}
+.cta-b{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 18px;border:0;border-radius:14px;background:var(--pick);color:var(--on-pick);font-size:18px;font-weight:800;cursor:pointer}
+.cta-b svg{width:20px;height:20px}
+.mine{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;margin:10px 0 4px;padding:6px 6px 6px 14px;border-radius:14px;background:var(--card);font-size:14px;color:var(--mute)}
+.mine button{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border:2px solid var(--pick);border-radius:999px;background:var(--bg);color:var(--pick);font-weight:800;cursor:pointer}
+.st{font-size:clamp(26px,7vw,34px);font-weight:800;font-stretch:85%;letter-spacing:-.02em;margin:10px 0 8px}
 .lede{margin:0 0 12px;color:var(--mute);font-size:15px;line-height:1.45}
 .ex{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:-4px 0 12px;font-size:13px;color:var(--mute)}
 .lnk{min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-weight:700;font-size:13px;cursor:pointer;color:var(--pick)}
-.ex button{min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-weight:700;font-size:13px;cursor:pointer}
 .h3{font-size:18px;font-weight:800;margin:24px 2px 8px}
 .hint{font-size:13px;color:var(--mute);margin:6px 2px 0;line-height:1.45}
 .fig{position:relative;height:clamp(330px,50vh,440px);border-radius:22px;overflow:hidden;background:var(--sky)}
 .fig.sq{height:auto;aspect-ratio:1/1;max-width:430px;margin:12px auto 0;background:none;overflow:visible}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fl-g{cursor:pointer}
-.wd{cursor:pointer}
+.fl-g,.wd{cursor:pointer}
 .ws,.wl{pointer-events:none;font-weight:800;font-variant-numeric:tabular-nums}
-svg text{font-family:Archivo,"Segoe UI",sans-serif}
+svg text{font-family:var(--ff)}
 .halo{paint-order:stroke;stroke:var(--sky);stroke-width:4px;stroke-linejoin:round}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:10px 2px 0}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -75,11 +88,12 @@ svg text{font-family:Archivo,"Segoe UI",sans-serif}
 .card p{margin:8px 0 0;font-size:15px}
 .fhead{display:flex;align-items:center;gap:10px}
 .fname{flex:1;display:grid;gap:5px;justify-items:start}
-.fname b{font-size:24px;font-weight:800;font-stretch:85%;line-height:1.05}
+.fname b{font-size:24px;font-weight:800;font-stretch:85%;line-height:1.1}
 .step{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
 .step:disabled{opacity:.35;cursor:default}
 .step svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.fname .badge{white-space:normal;line-height:1.3;padding:3px 10px}
 .rise{color:var(--mute)}.rise b{color:var(--ink);white-space:nowrap}
 .pc{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .pc li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px;font-size:15px;line-height:1.4}
@@ -93,18 +107,19 @@ svg text{font-family:Archivo,"Segoe UI",sans-serif}
 .pill,.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:999px;font-weight:700;cursor:pointer;text-decoration:none}
 .pill{border:0;background:var(--pick);color:var(--on-pick)}
 .btn{border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.btns.sm .btn{min-height:44px;padding:0 14px;font-size:14px}
+.btns.sm .btn{padding:0 14px;font-size:14px}
 .segw{display:flex;margin:4px 0 0}
 .seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border-radius:13px;background:var(--bg);border:1px solid var(--line)}
 .segw .seg{width:100%;background:var(--card)}
 .segw .seg button{flex:1}
-.seg button{min-height:44px;padding:0 12px;border:0;border-radius:11px;background:none;font-weight:700;font-size:15px;cursor:pointer;color:var(--mute)}
+.seg button{min-height:44px;padding:0 12px;border:0;border-radius:11px;background:none;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--pick);color:var(--on-pick)}
 .grp{background:var(--card);border-radius:20px;padding:2px 14px}
 .row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
-.rl{font-weight:600;line-height:1.3}
-.rl small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.row.col{flex-direction:column;align-items:stretch}
+.rl{display:grid;font-weight:600;line-height:1.3}
+.rl small{font-weight:400;font-size:13px;color:var(--mute)}
 input,select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
 .num{width:96px;text-align:right;font-variant-numeric:tabular-nums}
 .num.sm{width:70px;text-align:center}
@@ -113,8 +128,11 @@ input,select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--on-pick)}
+.seg.sty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+.seg.sty button{display:grid;align-content:center;gap:2px;min-height:60px;padding:6px;font-size:13px;font-weight:600}
+.seg.sty b{font-size:20px;font-weight:800;font-stretch:85%}
 .bars{display:grid;gap:2px;margin-top:14px}
-.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;gap:10px;align-items:center;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer;font-weight:600;font-size:15px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 34px;gap:10px;align-items:center;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer;font-weight:600;font-size:15px;line-height:1.2}
 .bar[aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--pick)}
 .track{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
 .track i{display:block;height:100%;border-radius:6px}
@@ -127,14 +145,10 @@ input,select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-
 .fl .pc{margin-top:10px;gap:6px}
 .fl .pc li{font-size:14px}
 .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.fgrid label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.fgrid label{display:grid;gap:4px;font-weight:600;font-size:14px;line-height:1.3}
+.fgrid .full{grid-column:1/-1}
 .fgrid input,.fgrid select{width:100%}
 .fgrid small{font-weight:400;font-size:13px;color:var(--mute)}
-.fgrid .full{grid-column:1/-1}
-.row.col{flex-direction:column;align-items:stretch}
-.seg.sty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
-.seg.sty button{display:grid;align-content:center;gap:2px;min-height:60px;padding:6px;font-size:13px;font-weight:600;line-height:1.2}
-.seg.sty b{font-size:20px;font-weight:800;font-stretch:85%}
 .nh{font-size:16px;font-weight:800;margin:18px 0 8px}
 .nsub{margin:0;font-size:14px;color:var(--mute)}
 .units{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin-top:10px}
@@ -154,183 +168,807 @@ button.un{cursor:pointer;min-height:44px}
 .ad-slot{width:320px;max-width:100%;height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--line);border-radius:6px;font-size:13px;color:var(--mute)}
 .ad-tag{font-weight:700;padding:0 6px;border:1px solid var(--line);border-radius:4px}
 .nav{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
-.nav button{min-height:58px;display:grid;justify-items:center;align-content:center;gap:2px;border:0;background:none;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+.nav button{position:relative;min-height:58px;display:grid;justify-items:center;align-content:center;gap:2px;padding:4px 2px;border:0;background:none;font-size:13px;font-weight:700;line-height:1.15;text-align:center;color:var(--mute);cursor:pointer}
 .nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav [aria-selected=true]{color:var(--pick)}
+.tdot{position:absolute;top:7px;left:calc(50% + 7px);width:11px;height:11px;border-radius:50%;background:var(--pick);box-shadow:0 0 0 2px var(--bg)}
 #toast{position:absolute;left:12px;right:12px;bottom:132px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:15px}
 #toast button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.lsheet{position:absolute;inset:0;z-index:9;display:flex;align-items:flex-end;background:rgba(0,0,0,.5)}
+.lpanel{width:100%;display:grid;gap:8px;padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:var(--bg)}
+.lpanel h2{font-size:20px;font-weight:800;margin:0 2px 4px}
+.lopt{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:18px;font-weight:700;cursor:pointer}
+.lopt small{font-size:13px;font-weight:500;color:var(--mute)}
+.lopt[aria-pressed=true]{border:2px solid var(--pick)}
 @media (min-width:760px) and (min-height:620px){.app{width:400px;height:min(880px,calc(100% - 48px));border:10px solid var(--bezel);border-radius:40px;box-shadow:0 24px 48px -28px rgba(0,0,0,.5)}}
 @media (min-width:1040px){.notes{display:grid;gap:18px}}
-@media (max-width:380px){.bar{grid-template-columns:84px minmax(0,1fr) 30px;padding:0 6px}.fgrid{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:no-preference){.track i,.ring{transition:width .35s ease-out}}
+@media (max-width:380px){.bar{grid-template-columns:92px minmax(0,1fr) 30px;padding:0 6px}.fgrid{grid-template-columns:minmax(0,1fr)}.where{max-width:120px}}
+@media (prefers-reduced-motion:no-preference){.track i,.ring{transition:width .35s ease-out}.cta-b{animation:pulse 2.2s ease-out infinite}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(200 0 74/.5)}70%{box-shadow:0 0 0 12px rgb(200 0 74/0)}100%{box-shadow:0 0 0 0 rgb(200 0 74/0)}}
 </style>
 </head>
 <body>
 <div class="stage">
   <aside class="notes">
     <span class="nbrand"><img src="brand/logo-white.webp" alt="Logo" width="139" height="26"></span>
-    <h1>Floor and facing picker</h1>
-    <p>Which floor of the tower, and which direction, suits your family? Answer a few questions and every floor and direction gets a match score, with the reasons.</p>
+    <h1 data-t="app">Floor and Unit Picker</h1>
+    <p data-t="notes_p"></p>
     <ul class="facts">
-      <li><b>Floor</b>Weighs 12 things: stairs in a power cut, road noise, light and breeze, roof heat, damp, privacy, mosquitoes, floor-rise cost, resale and more.</li>
-      <li><b>Facing</b>Scores the main door (Vastu, price, resale) and the balcony (sun, heat, monsoon rain, sea breeze) separately.</li>
-      <li><b>Numbers</b>Adds up each flat number, in your building's numbering style, and picks out the flats whose total is one of your lucky numbers.</li>
-      <li><b>Compare</b>One match score for each flat on your shortlist.</li>
-      <li><b>Note</b>Sun and monsoon directions are general for India. Vastu points follow common practice.</li>
+      <li><b data-t="fb_floor"></b><span data-t="ft_floor"></span></li>
+      <li><b data-t="fb_num"></b><span data-t="ft_num"></span></li>
+      <li><b data-t="fb_face"></b><span data-t="ft_face"></span></li>
+      <li><b data-t="fb_cmp"></b><span data-t="ft_cmp"></span></li>
+      <li><b data-t="fb_note"></b><span data-t="ft_note"></span></li>
     </ul>
   </aside>
 
   <div class="app" id="app">
     <header class="abar">
-      <div class="brand"><img src="brand/logo-white.webp" alt="Logo" width="118" height="22"><span>Floor &amp; facing picker</span></div>
-      <button type="button" class="where" id="where" data-act="go-you" aria-label="Change city and tower"></button>
+      <div class="brand"><img src="brand/logo-white.webp" alt="Logo" width="118" height="22"><span data-t="sub"></span></div>
+      <div class="hbtns">
+        <button type="button" class="langbtn" id="langbtn" data-act="lopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="langshort">EN</span></button>
+        <button type="button" class="where" id="where" data-act="go-you" data-ta="where_a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span id="whereTxt"></span></button>
+      </div>
     </header>
 
     <main class="scr" id="scr">
       <section class="page" id="p-you" hidden>
-        <h1 class="st">About you and the building</h1>
-        <p class="lede">Every answer changes the result straight away. Your answers stay on this device.</p>
+        <h1 class="st" data-t="you_h"></h1>
+        <p class="lede" data-t="you_lede"></p>
         <div class="grp">
-          <div class="row"><label class="rl" for="city">City</label><select id="city"></select></div>
-          <div class="row"><div class="rl">Floors above ground<small>A G+14 tower has 15 levels</small></div><div class="stepper"><button type="button" class="step" data-act="tdown" aria-label="Fewer floors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input id="floors" class="num sm" type="number" inputmode="numeric" min="1" max="80" aria-label="Floors above ground"><button type="button" class="step" data-act="tup" aria-label="More floors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
-          <div class="row"><div class="rl">Next to a busy road?<small>Main road, highway or metro line</small></div><div class="seg" data-k="road"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></div>
-          <div class="row"><div class="rl">Lifts on power backup?</div><div class="seg" data-k="backup"><button type="button" data-v="full">All lifts</button><button type="button" data-v="part">Some, or not sure</button></div></div>
+          <div class="row"><label class="rl" for="city"><span data-t="l_city"></span></label><select id="city"></select></div>
+          <div class="row"><div class="rl"><span data-t="l_floors"></span><small data-t="s_floors"></small></div><div class="stepper"><button type="button" class="step" data-act="tdown" data-ta="a_fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input id="floors" class="num sm" type="number" inputmode="numeric" min="1" max="80" data-ta="l_floors"><button type="button" class="step" data-act="tup" data-ta="a_more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+          <div class="row"><div class="rl"><span data-t="l_road"></span><small data-t="s_road"></small></div><div class="seg" data-k="road"><button type="button" data-v="1" data-t="yes"></button><button type="button" data-v="0" data-t="no"></button></div></div>
+          <div class="row"><div class="rl"><span data-t="l_backup"></span></div><div class="seg" data-k="backup"><button type="button" data-v="full" data-t="b_full"></button><button type="button" data-v="part" data-t="b_part"></button></div></div>
         </div>
-        <h2 class="h3">Who will live here</h2>
+        <h2 class="h3" data-t="h_who"></h2>
         <div class="chips" id="who"></div>
-        <h2 class="h3">What matters most</h2>
+        <h2 class="h3" data-t="h_want"></h2>
         <div class="chips" id="want"></div>
-        <p class="hint">Pick up to three for a sharper answer.</p>
-        <h2 class="h3">Vastu</h2>
-        <div class="grp"><div class="row"><div class="rl">How much does Vastu matter?</div><div class="seg" data-k="vastu"><button type="button" data-v="0">Not at all</button><button type="button" data-v="1">Somewhat</button><button type="button" data-v="2">Strictly</button></div></div></div>
-        <h2 class="h3">Floor-rise charge</h2>
+        <p class="hint" data-t="hint_want"></p>
+        <h2 class="h3" data-t="h_vastu"></h2>
+        <div class="grp"><div class="row"><div class="rl"><span data-t="l_vastu"></span></div><div class="seg" data-k="vastu"><button type="button" data-v="0" data-t="v0"></button><button type="button" data-v="1" data-t="v1"></button><button type="button" data-v="2" data-t="v2"></button></div></div></div>
+        <h2 class="h3" data-t="h_rise"></h2>
         <div class="grp">
-          <div class="row"><label class="rl" for="rate">Rate per floor<small>₹ per sq ft, from the price sheet</small></label><input id="rate" class="num" type="number" inputmode="decimal" min="0" step="5"></div>
-          <div class="row"><label class="rl" for="start">First floor that pays it<small>0 for ground</small></label><input id="start" class="num" type="number" inputmode="numeric" min="0" max="80"></div>
-          <div class="row"><label class="rl" for="size">Flat size<small>sq ft, as the builder charges it</small></label><input id="size" class="num" type="number" inputmode="numeric" min="0" step="50"></div>
+          <div class="row"><label class="rl" for="rate"><span data-t="l_rate"></span><small data-t="s_rate"></small></label><input id="rate" class="num" type="number" inputmode="decimal" min="0" step="5"></div>
+          <div class="row"><label class="rl" for="start"><span data-t="l_start"></span><small data-t="s_start"></small></label><input id="start" class="num" type="number" inputmode="numeric" min="0" max="80"></div>
+          <div class="row"><label class="rl" for="size"><span data-t="l_size"></span><small data-t="s_size"></small></label><input id="size" class="num" type="number" inputmode="numeric" min="0" step="50"></div>
         </div>
         <p class="hint" id="riseEx"></p>
-        <h2 class="h3" id="numH">Flat numbers and numerology</h2>
+        <h2 class="h3" id="numH" data-t="h_num"></h2>
         <div class="grp">
-          <div class="row col"><div class="rl">How are flats numbered?<small>Unit 4 on the 3rd floor is written as</small></div><div class="seg sty" data-k="style"><button type="button" data-v="uf"><b>43</b>Unit, then floor</button><button type="button" data-v="fu"><b>34</b>Floor, then unit</button><button type="button" data-v="fu2"><b>304</b>Floor, then 2-digit unit</button></div></div>
-          <div class="row"><div class="rl">Flats on each floor</div><div class="stepper"><button type="button" class="step" data-act="udown" aria-label="Fewer flats per floor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input id="units" class="num sm" type="number" inputmode="numeric" min="1" max="30" aria-label="Flats on each floor"><button type="button" class="step" data-act="uup" aria-label="More flats per floor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
-          <div class="row"><label class="rl" for="luckyT">Lucky totals<small>Numerology numbers, for example 1, 5</small></label><input id="luckyT" class="txt" type="text" inputmode="numeric" maxlength="40" autocomplete="off"></div>
-          <div class="row"><label class="rl" for="avoidT">Totals to avoid<small>For example 4, 8</small></label><input id="avoidT" class="txt" type="text" inputmode="numeric" maxlength="40" autocomplete="off"></div>
-          <div class="row"><label class="rl" for="skip">Floors you won't take<small>For example 4, 13</small></label><input id="skip" class="txt" type="text" maxlength="40" autocomplete="off"></div>
-          <div class="row"><label class="rl" for="lucky">Lucky floor numbers<small>Those floors get a small boost</small></label><input id="lucky" class="txt" type="text" maxlength="40" autocomplete="off"></div>
+          <div class="row col"><div class="rl"><span data-t="l_style"></span><small data-t="s_style"></small></div><div class="seg sty" data-k="style"><button type="button" data-v="uf"><b>43</b><span data-t="st_uf"></span></button><button type="button" data-v="fu"><b>34</b><span data-t="st_fu"></span></button><button type="button" data-v="fu2"><b>304</b><span data-t="st_fu2"></span></button></div></div>
+          <div class="row"><div class="rl"><span data-t="l_units"></span></div><div class="stepper"><button type="button" class="step" data-act="udown" data-ta="a_ufewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input id="units" class="num sm" type="number" inputmode="numeric" min="1" max="30" data-ta="l_units"><button type="button" class="step" data-act="uup" data-ta="a_umore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+          <div class="row"><label class="rl" for="luckyT"><span data-t="l_luckyT"></span><small data-t="s_luckyT"></small></label><input id="luckyT" class="txt" type="text" inputmode="numeric" maxlength="40" autocomplete="off"></div>
+          <div class="row"><label class="rl" for="avoidT"><span data-t="l_avoidT"></span><small data-t="s_avoidT"></small></label><input id="avoidT" class="txt" type="text" inputmode="numeric" maxlength="40" autocomplete="off"></div>
+          <div class="row"><label class="rl" for="skip"><span data-t="l_skip"></span><small data-t="s_skip"></small></label><input id="skip" class="txt" type="text" maxlength="40" autocomplete="off"></div>
+          <div class="row"><label class="rl" for="lucky"><span data-t="l_lucky"></span><small data-t="s_lucky"></small></label><input id="lucky" class="txt" type="text" maxlength="40" autocomplete="off"></div>
         </div>
-        <p class="hint">A flat's total adds the digits of its number until one digit is left: 103 is 1+0+3 = 4, and 98 is 9+8 = 17, then 1+7 = 8. The order of the digits never changes the total, so 43 and 34 both come to 7 whichever way your building numbers its flats.</p>
-        <div class="btns"><button type="button" class="pill" data-act="go-floor">See my best floor</button><button type="button" class="btn" data-act="reset">Reset to example</button></div>
+        <p class="hint" data-t="hint_num"></p>
+        <div class="btns"><button type="button" class="pill" data-act="go-floor" data-t="btn_see"></button><button type="button" class="btn" data-act="reset" data-t="btn_reset"></button></div>
       </section>
 
       <section class="page" id="p-floor" hidden>
+        <div class="cta"><div class="cta-t"><b data-t="cta_h"></b><span data-t="cta_p"></span></div><button type="button" class="cta-b" data-act="go-you"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span data-t="cta_btn"></span></button></div>
+        <div class="mine"><span data-t="mine_p"></span><button type="button" data-act="go-you"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span data-t="mine_btn"></span></button></div>
         <h1 class="st" id="fTitle"></h1>
         <p class="lede" id="fLede"></p>
-        <p class="ex" id="fEx">These are example answers. <button type="button" data-act="go-you">Enter yours</button></p>
-        <div class="fig"><svg id="tower" role="img" aria-label="Tower drawing with each floor coloured by how well it suits you. Tap a floor to see why."></svg></div>
-        <div class="legend"><span><i class="b-best"></i>Best fit</span><span><i class="b-good"></i>Good</span><span><i class="b-okay"></i>Okay</span><span><i class="b-weak"></i>Weak</span><span><i class="lg-skip"></i>Skipped</span></div>
+        <div class="fig"><svg id="tower" role="img" data-ta="tower_a"></svg></div>
+        <div class="legend"><span><i class="b-best"></i><span data-t="band_best"></span></span><span><i class="b-good"></i><span data-t="band_good"></span></span><span><i class="b-okay"></i><span data-t="band_okay"></span></span><span><i class="b-weak"></i><span data-t="band_weak"></span></span><span><i class="lg-skip"></i><span data-t="band_skip"></span></span></div>
         <div class="card" id="fCard"></div>
-        <h2 class="h3">Flat numbers and numerology</h2>
+        <h2 class="h3" data-t="h_num"></h2>
         <div class="card">
           <div id="nTop"></div>
-          <h3 class="nh">Flats with your lucky totals</h3>
-          <div class="segw"><div class="seg" data-k="nscope"><button type="button" data-v="best">In your best floors</button><button type="button" data-v="all">Whole tower</button></div></div>
+          <h3 class="nh" data-t="h_lucky"></h3>
+          <div class="segw"><div class="seg" data-k="nscope"><button type="button" data-v="best" data-t="ns_best"></button><button type="button" data-v="all" data-t="ns_all"></button></div></div>
           <div id="nList"></div>
-          <div class="row nchk"><label class="rl" for="ncheck">Check any flat number<small>Type it as the builder writes it</small></label><input id="ncheck" class="txt" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="1203"></div>
+          <div class="row nchk"><label class="rl" for="ncheck"><span data-t="l_check"></span><small data-t="s_check"></small></label><input id="ncheck" class="txt" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="1203"></div>
           <p class="nres" id="nRes" aria-live="polite"></p>
         </div>
-        <h2 class="h3">Ask the builder</h2>
+        <h2 class="h3" data-t="h_ask"></h2>
         <ol class="ask" id="ask"></ol>
-        <div class="btns"><button type="button" class="pill" data-act="copy">Copy my result</button><a class="btn wa" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+        <div class="btns"><button type="button" class="pill" data-act="copy" data-t="btn_copy"></button><a class="btn wa" target="_blank" rel="noopener" data-t="btn_wa"></a></div>
       </section>
 
       <section class="page" id="p-facing" hidden>
+        <div class="cta"><div class="cta-t"><b data-t="cta_h"></b><span data-t="cta_p"></span></div><button type="button" class="cta-b" data-act="go-you"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span data-t="cta_btn"></span></button></div>
+        <div class="mine"><span data-t="mine_p"></span><button type="button" data-act="go-you"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span data-t="mine_btn"></span></button></div>
         <h1 class="st" id="dTitle"></h1>
         <p class="lede" id="dLede"></p>
-        <p class="ex" id="dEx">These are example answers. <button type="button" data-act="go-you">Enter yours</button></p>
-        <div class="segw"><div class="seg" data-k="view"><button type="button" data-v="door">Main door</button><button type="button" data-v="balc">Balcony and windows</button></div></div>
-        <div class="fig sq"><svg id="rose" role="img" aria-label="Compass of eight directions coloured by how well each suits you. Tap a direction to see why."></svg></div>
-        <p class="hint">Tap a petal or a row. The dashed arc is the sun's path: it rises in the east, sets in the west and, across India, passes to the south for most of the year.</p>
+        <div class="segw"><div class="seg" data-k="view"><button type="button" data-v="door" data-t="view_door"></button><button type="button" data-v="balc" data-t="view_balc"></button></div></div>
+        <div class="fig sq"><svg id="rose" role="img" data-ta="rose_a"></svg></div>
+        <p class="hint" data-t="hint_rose"></p>
         <div class="bars" id="bars"></div>
         <div class="card" id="dCard"></div>
-        <div class="card"><h3>What "facing" means</h3><p><b>Main door facing:</b> stand in your doorway looking out. The direction you face is what builders and listings call the flat's facing.</p><p><b>Balcony facing:</b> the direction you look out from the balcony and living-room windows. This one decides sun, heat and rain.</p></div>
-        <p class="hint">Sun and monsoon directions are general for India. Vastu points follow common practice; your own Vastu consultant may read a plan differently.</p>
-        <div class="btns"><button type="button" class="pill" data-act="copy">Copy my result</button><a class="btn wa" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+        <div class="card"><h3 data-t="h_mean"></h3><p><b data-t="mean1b"></b> <span data-t="mean1"></span></p><p><b data-t="mean2b"></b> <span data-t="mean2"></span></p></div>
+        <p class="hint" data-t="hint_face"></p>
+        <div class="btns"><button type="button" class="pill" data-act="copy" data-t="btn_copy"></button><a class="btn wa" target="_blank" rel="noopener" data-t="btn_wa"></a></div>
       </section>
 
       <section class="page" id="p-compare" hidden>
+        <div class="cta"><div class="cta-t"><b data-t="cta_h"></b><span data-t="cta_p"></span></div><button type="button" class="cta-b" data-act="go-you"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span data-t="cta_btn"></span></button></div>
         <h1 class="st" id="cTitle"></h1>
-        <p class="lede">Add the flats you are choosing between. Each gets one match score from its floor, door and balcony, using your answers.</p>
-        <p class="ex" id="cEx">These are example flats. Edit or remove them.</p>
+        <p class="lede" data-t="cmp_lede"></p>
+        <p class="ex" id="cEx" data-t="cmp_ex"></p>
         <div class="card" id="cForm" hidden>
-          <h3 id="cfH">Add a flat</h3>
+          <h3 id="cfH"></h3>
           <div class="fgrid">
-            <label class="full">Name<input id="cf-name" type="text" maxlength="40" autocomplete="off"></label>
-            <label>Floor<input id="cf-floor" type="number" inputmode="numeric" min="0" max="80"><small>0 for ground</small></label>
-            <label>Unit on that floor<input id="cf-unit" type="number" inputmode="numeric" min="0" max="99"><small>Optional, for the total</small></label>
-            <label>Tower height<input id="cf-of" type="number" inputmode="numeric" min="1" max="80"><small>Floors above ground</small></label>
-            <label>Main door faces<select id="cf-door"></select></label>
-            <label>Balcony faces<select id="cf-balc"></select></label>
-            <label>Price, ₹ lakh<input id="cf-price" type="number" inputmode="decimal" min="0" step="0.5"><small>Optional</small></label>
+            <label class="full"><span data-t="cf_name"></span><input id="cf-name" type="text" maxlength="40" autocomplete="off"></label>
+            <label><span data-t="cf_floor"></span><input id="cf-floor" type="number" inputmode="numeric" min="0" max="80"><small data-t="cf_floor_s"></small></label>
+            <label><span data-t="cf_unit"></span><input id="cf-unit" type="number" inputmode="numeric" min="0" max="99"><small data-t="cf_unit_s"></small></label>
+            <label><span data-t="cf_of"></span><input id="cf-of" type="number" inputmode="numeric" min="1" max="80"><small data-t="cf_of_s"></small></label>
+            <label><span data-t="cf_door"></span><select id="cf-door"></select></label>
+            <label><span data-t="cf_balc"></span><select id="cf-balc"></select></label>
+            <label><span data-t="cf_price"></span><input id="cf-price" type="number" inputmode="decimal" min="0" step="0.5"><small data-t="cf_price_s"></small></label>
           </div>
-          <div class="btns sm"><button type="button" class="pill" data-act="csave">Save flat</button><button type="button" class="btn" data-act="ccancel">Cancel</button></div>
+          <div class="btns sm"><button type="button" class="pill" data-act="csave" data-t="cf_save"></button><button type="button" class="btn" data-act="ccancel" data-t="cf_cancel"></button></div>
         </div>
         <div id="flats"></div>
-        <div class="btns"><button type="button" class="pill" data-act="add">Add a flat</button></div>
+        <div class="btns"><button type="button" class="pill" data-act="add" data-t="cf_add"></button></div>
       </section>
     </main>
 
-    <div id="toast" role="status" hidden><span id="toastMsg"></span><button type="button" id="toastUndo" data-act="undo">Undo</button></div>
+    <div id="toast" role="status" hidden><span id="toastMsg"></span><button type="button" id="toastUndo" data-act="undo" data-t="undo"></button></div>
 
-    <aside class="ad" aria-label="Advertisement">
+    <aside class="ad" data-ta="ad_a">
       <!-- Ad slot: one 320 x 50 mobile banner. In the live app, the ad network's banner tag goes here. -->
-      <div class="ad-slot"><span class="ad-tag">Ad</span><span>Banner ad space, 320 × 50</span></div>
+      <div class="ad-slot"><span class="ad-tag" data-t="ad_tag"></span><span data-t="ad_txt"></span></div>
     </aside>
 
-    <nav class="nav" role="tablist" aria-label="Pages">
-      <button type="button" role="tab" id="t-you" data-tab="you" aria-controls="p-you"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></svg>You</button>
-      <button type="button" role="tab" id="t-floor" data-tab="floor" aria-controls="p-floor"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M6 9h12M6 15h12M10 21v-3h4v3"/></svg>Floor</button>
-      <button type="button" role="tab" id="t-facing" data-tab="facing" aria-controls="p-facing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 5l2.5 7h-5zM12 19l-2.5-7h5z"/></svg>Facing</button>
-      <button type="button" role="tab" id="t-compare" data-tab="compare" aria-controls="p-compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Compare</button>
+    <nav class="nav" role="tablist">
+      <button type="button" role="tab" id="t-you" data-tab="you" aria-controls="p-you"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></svg><span data-t="tab_you"></span><i class="tdot" id="tdot" aria-hidden="true"></i></button>
+      <button type="button" role="tab" id="t-floor" data-tab="floor" aria-controls="p-floor"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M6 9h12M6 15h12M10 21v-3h4v3"/></svg><span data-t="tab_floor"></span></button>
+      <button type="button" role="tab" id="t-facing" data-tab="facing" aria-controls="p-facing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 5l2.5 7h-5zM12 19l-2.5-7h5z"/></svg><span data-t="tab_facing"></span></button>
+      <button type="button" role="tab" id="t-compare" data-tab="compare" aria-controls="p-compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="tab_compare"></span></button>
     </nav>
+
+    <div class="lsheet" id="lsheet" hidden><div class="lpanel" role="dialog" aria-modal="true" aria-labelledby="lH"><h2 id="lH" data-t="lang_h"></h2><div id="lopts" style="display:grid;gap:8px"></div><button type="button" class="btn" data-act="lclose" data-t="cf_cancel"></button></div></div>
   </div>
 </div>
+
+<!-- All words of the app, one block per language. Indian-language text was machine-drafted and needs a native speaker's review. -->
+<script type="application/json" id="i18n">
+{"en":{"name":"English","en":"English","short":"EN","loc":"en-IN","font":"","ui":{
+"app":"Floor and Unit Picker","sub":"Floor & unit picker","lang_h":"Choose your language","where_a":"Change your details",
+"notes_p":"Which floor, which flat number and which direction suit your family? Answer a few questions and every floor, flat and direction gets a match score, with the reasons.",
+"fb_floor":"Floor","ft_floor":"Weighs 12 things: stairs in a power cut, road noise, light and breeze, roof heat, damp, privacy, mosquitoes, floor-rise cost, resale and more.",
+"fb_num":"Unit","ft_num":"Adds up each flat number in your building's numbering style and picks out flats whose total is one of your lucky numbers.",
+"fb_face":"Facing","ft_face":"Scores the main door (Vastu, price, resale) and the balcony (sun, heat, monsoon rain, sea breeze) separately.",
+"fb_cmp":"Compare","ft_cmp":"One match score for each flat on your shortlist.",
+"fb_note":"Note","ft_note":"Sun and monsoon directions are general for India. Vastu points follow common practice.",
+"cta_h":"These are example answers","cta_p":"Enter your family's details to see the floor, flat number and direction that suit you.","cta_btn":"Enter your details",
+"mine_p":"Based on your details.","mine_btn":"Edit details",
+"tab_you":"My details","tab_floor":"Floor","tab_facing":"Facing","tab_compare":"Compare",
+"you_h":"Your family and the building","you_lede":"Every answer changes the result straight away. Your answers stay on this device.",
+"l_city":"City","l_floors":"Floors above ground","s_floors":"A G+14 tower has 15 levels","a_fewer":"Fewer floors","a_more":"More floors",
+"l_road":"Next to a busy road?","s_road":"Main road, highway or metro line","yes":"Yes","no":"No",
+"l_backup":"Lifts on power backup?","b_full":"All lifts","b_part":"Some, or not sure",
+"h_who":"Who will live here","h_want":"What matters most","hint_want":"Pick up to three for a sharper answer.",
+"h_vastu":"Vastu","l_vastu":"How much does Vastu matter?","v0":"Not at all","v1":"Somewhat","v2":"Strictly",
+"h_rise":"Floor-rise charge","l_rate":"Rate per floor","s_rate":"₹ per sq ft, from the price sheet","l_start":"First floor that pays it","s_start":"0 for ground","l_size":"Flat size","s_size":"sq ft, as the builder charges it",
+"rise_ex":"With these numbers the {f} pays {x} extra and the top floor {y}. Each floor up pays one step more.","rise_no":"No floor-rise set, so price does not change from floor to floor.",
+"h_num":"Flat numbers and numerology","l_style":"How are flats numbered?","s_style":"Unit 4 on the 3rd floor is written as",
+"st_uf":"Unit, then floor","st_fu":"Floor, then unit","st_fu2":"Floor, then 2-digit unit",
+"l_units":"Flats on each floor","a_ufewer":"Fewer flats per floor","a_umore":"More flats per floor",
+"l_luckyT":"Lucky totals","s_luckyT":"Numerology numbers, for example 1, 5","l_avoidT":"Totals to avoid","s_avoidT":"For example 4, 8",
+"l_skip":"Floors you won't take","s_skip":"For example 4, 13","l_lucky":"Lucky floor numbers","s_lucky":"Those floors get a small boost",
+"hint_num":"A flat's total adds the digits of its number until one digit is left: 103 is 1+0+3 = 4, and 98 is 9+8 = 17, then 1+7 = 8. The order of the digits never changes the total, so 43 and 34 both come to 7 whichever way your building numbers its flats.",
+"btn_see":"See my best floor","btn_reset":"Reset to example",
+"tower_a":"Tower drawing with each floor coloured by how well it suits you. Tap a floor to see why.",
+"band_best":"Best fit","band_good":"Good","band_okay":"Okay","band_weak":"Weak","band_skip":"Skipped",
+"h_lucky":"Flats with your lucky totals","ns_best":"In your best floors","ns_all":"Whole tower",
+"l_check":"Check any flat number","s_check":"Type it as the builder writes it","h_ask":"Ask the builder",
+"btn_copy":"Copy my result","btn_wa":"Send on WhatsApp",
+"view_door":"Main door","view_balc":"Balcony and windows",
+"rose_a":"Compass of eight directions coloured by how well each suits you. Tap a direction to see why.",
+"hint_rose":"Tap a petal or a row. The dashed arc is the sun's path: it rises in the east, sets in the west and, across India, passes to the south for most of the year.",
+"h_mean":"What “facing” means","mean1b":"Main door facing:","mean1":"stand in your doorway looking out. The direction you face is what builders and listings call the flat's facing.",
+"mean2b":"Balcony facing:","mean2":"the direction you look out from the balcony and living-room windows. This one decides sun, heat and rain.",
+"hint_face":"Sun and monsoon directions are general for India. Vastu points follow common practice; your own Vastu consultant may read a plan differently.",
+"cmp_lede":"Add the flats you are choosing between. Each gets one match score from its floor, flat number, door and balcony, using your answers.","cmp_ex":"These are example flats. Edit or remove them.",
+"cf_add":"Add a flat","cf_edit":"Edit flat","cf_name":"Name","cf_floor":"Floor","cf_floor_s":"0 for ground","cf_unit":"Unit on that floor","cf_unit_s":"Optional, for the total",
+"cf_of":"Tower height","cf_of_s":"Floors above ground","cf_door":"Main door faces","cf_balc":"Balcony faces","cf_price":"Price, ₹ lakh","cf_price_s":"Optional","cf_save":"Save flat","cf_cancel":"Cancel",
+"undo":"Undo","ad_a":"Advertisement","ad_tag":"Ad","ad_txt":"Banner ad space, 320 × 50",
+"floor_n":"{o} floor","ground_floor":"ground floor","ground_o":"ground","rng":"{a} to {b} floors",
+"title_range":"Best floors for you: {a} to {b}","title_one":"Best floor for you: the {f}",
+"f_lede":"Top pick is the {f} of a G+{t} tower, a {p}% match. No floor gets everything right; this one gives up the least of what you asked for.",
+"rise_here":"Floor-rise on this floor:","rise_extra":"{x} extra","rise_none":"none","a_down":"One floor down","a_up":"One floor up",
+"match":"{b}, {p}% match","nothing":"Nothing stands out here either way.","svg_best":"Best","lakh":"lakh","crore":"crore",
+"fa_g0":"Step straight in, with no lift needed.","fa_g":"Easy to manage by the stairs in a power cut or lift breakdown.","fa_bf":"A long climb whenever the lifts are down for repairs.","fa_bp":"A long climb in a power cut, as the lifts may not be on backup.",
+"fk_g":"Low balconies feel safer, and the play area is a quick trip down.","fk_b":"High balconies: insist on child-safe grills and window locks.",
+"fq_gr":"High enough to soften road noise and dust.","fq_gc":"Away from gate, parking and play-area noise.","fq_br":"Close to traffic noise and road dust.","fq_bc":"Hears the gate, parking and play area.",
+"fv_g":"Open view over the neighbourhood.","fv_b":"The view is mostly the compound wall and nearby buildings.",
+"fair_g":"Above most nearby low-rise roofs, so more daylight and breeze.","fair_b":"Nearby buildings and trees may block light and breeze.",
+"fm_g":"Residents commonly report fewer mosquitoes this high.","fm_b":"Mosquitoes are more common close to the ground.",
+"fc_g":"No sun-baked roof slab right above you.","fc_b":"Right under the roof slab, which heats up on summer afternoons.",
+"fp_g":"People outside can't see in, and it is harder for intruders.","fp_b0":"Walkways and the compound are right outside your windows.","fp_b1":"Low enough for people outside to look in.",
+"fd_g":"Away from ground damp and roof leaks.","fd_b0":"Ground floors can get damp walls from the soil, and water-logging in heavy rain.","fd_bt":"Roof leaks show up first on the top floor unless the waterproofing is good.",
+"fb_gs":"Small floor-rise charge of {x}.","fb_gn":"No floor-rise charge on this floor.","fb_b":"Floor-rise adds {x} to the price.",
+"fr_g":"Mid floors usually find buyers fastest when you sell.","fr_b0":"Fewer buyers look for ground-floor flats, so resale can take longer.","fr_bt":"Fewer buyers look for top-floor flats, so resale can take longer.",
+"fg_g0":"Ground-floor flats sometimes come with a private garden; ask the builder.","fg_gt":"Top-floor flats sometimes come with terrace rights; ask the builder.","fg_b":"No private garden or terrace at this level.",
+"lucky_floor":"One of your lucky numbers.","skip_floor":"A floor number you said you would not take.",
+"ask_rate":"Is the floor-rise charged on carpet area or super built-up area, and from which floor exactly?","ask_norate":"Is there a floor-rise charge? Ask for it in writing with the price sheet.",
+"ask_lifts":"How many lifts serve each tower, and do all of them run on generator backup?","ask_water":"Is water fed by gravity from an overhead tank? Floors just below the tank can get low pressure without a booster pump.",
+"ask_roof":"What waterproofing and heat insulation is on the roof, and who may use the terrace?","ask_plinth":"How high is the plinth above the road, and has the site ever flooded in heavy rain?",
+"ask_road":"Which flats face the road, and can those windows take double glazing?","ask_kids":"How high are the balcony railings, and are safety grills allowed?",
+"ask_fire":"Where are the fire staircases, and is there a refuge area for the upper floors?","ask_next":"Can anything taller come up next door and block light or view from this floor?",
+"n_style":"Numbered {s}, so unit 4 on the {f} is {n}.","n_lucky":"Lucky totals: {l}.","n_nolucky":"No lucky totals set yet.","n_avoid":"Avoiding: {a}.","n_change":"Change",
+"n_on":"Flats on the {f}","n_total":"total {n}","n_tag_l":"lucky","n_tag_a":"avoid",
+"n_add":"Add your lucky totals under “Flat numbers and numerology” on the My details tab to see which flats match.",
+"n_hits_best":"Flats on the {r} that add up to {l}: {n}. Tap one to see its floor.","n_hits_all":"Flats in the tower that add up to {l}: {n}. Tap one to see its floor.",
+"n_more":"And {n} more.","n_none_best":"No flat on your best floors adds up to {l}. Try the whole tower.","n_none_all":"No flat in the tower adds up to {l}.","or":" or ",
+"chip_a":"Flat {no}, {f}, total {n}","then":", then ","c_bad":"Type a number with digits, like 1203.","c_total":"Total {n}:",
+"c_lucky":"one of your lucky totals.","c_avoid":"a total you want to avoid.","c_not":"not one of your lucky totals.","c_none":"add your lucky totals on the My details tab to compare.",
+"d_N":"North","d_NE":"North-east","d_E":"East","d_SE":"South-east","d_S":"South","d_SW":"South-west","d_W":"West","d_NW":"North-west",
+"face_title":"{d}-facing door, {b}-facing balcony","face_any":"Any door direction, {b}-facing balcony",
+"face_flat":"The door direction hardly changes things for you. Use that when you bargain: South and West-facing flats are often priced lower.",
+"face_door":"For the main door, {a} leads, then {b} and {c}.","face_balc":"For the balcony and big windows, {a} leads, then {b} and {c}.",
+"dc_door":"{d}-facing door","dc_balc":"{d}-facing balcony","step_out":"Step out of the main door and you face {d}.",
+"sun_N":"Soft, even daylight most of the day, with little direct sun.","sun_NE":"Gentle early-morning sun, then soft light.","sun_E":"Bright morning sun, and shade after noon.","sun_SE":"Morning sun, and more sun in the winter months.",
+"sun_S":"Sun for much of the day in winter; in summer it passes high overhead.","sun_SW":"Hot afternoon sun, strongest from autumn to spring.","sun_W":"Strong afternoon and evening sun; the hottest side in summer.","sun_NW":"Evening sun in summer, and mild the rest of the year.",
+"dv_g":"Preferred for the main door in common Vastu practice.","dv_b":"Many Vastu followers avoid this door direction; a consultant may suggest remedies.",
+"dp_g":"Often priced lower than East or North-facing flats, as commonly seen in South Indian cities.","dp_b":"Usually costs more, because so many buyers ask for it.",
+"dr_g":"Easy to resell: it is what most buyers ask for.","dr_b":"Fewer buyers ask for it, so resale can take longer.",
+"bc_g":"Little harsh sun, so rooms stay cooler.","bc_b":"Takes the hot afternoon sun; expect more AC use.","bm_g":"Morning sun into your rooms.","bm_b":"Little or no morning sun.",
+"be_g":"Steady light for screen work, with little glare.","be_b":"Low sun shines straight in at times; plan blinds for screen work.",
+"bw_g":"Welcome winter sun warms the rooms.","bw_b":"Little winter sun, so rooms stay cold in December and January.",
+"brn_g":"Sheltered from the main monsoon rain, so the balcony stays drier.","brn_bne":"Faces the north-east monsoon rain of October to December.","brn_bsw":"Faces the south-west monsoon rain; expect a wet balcony.",
+"bs_g":"Catches the afternoon sea breeze.","bs_b":"Away from the sea breeze.","bv_g":"Open balconies on this side are favoured in Vastu.","bv_b":"Vastu prefers fewer openings on this side.",
+"door_line":"{d} door: {t}","balc_line":"{d} balcony: {t}",
+"cmp_best":"{n} fits you best","cmp_one":"{n} is a {p}% match","cmp_none":"Compare the flats on your shortlist","best_match":"Best match",
+"meta_no":"Flat {no} (total {n}) on the {f} of G+{t}","meta_f":"{f} of G+{t}","meta_dirs":"{d} door, {b} balcony","price_l":"₹{p} lakh",
+"edit":"Edit","remove":"Remove","empty":"No flats yet. Add the ones you are choosing between, with their floor and facing.",
+"flat_lucky":"Flat {no} adds up to {n}, one of your lucky totals.","flat_avoid":"Flat {no} adds up to {n}, a total you want to avoid.","flat_n":"Flat {n}",
+"sf1":"Tower A","sf2":"Tower B","sf3":"Tower A, top floor","sf4":"Tower C, garden flat",
+"t_reset":"Answers set back to the example.","t_copied":"Copied. Paste it into any chat.","t_nocopy":"Copying is blocked here. Use Send on WhatsApp instead.","t_removed":"Removed {n}.",
+"sh_h":"My floor and unit pick ({c}, G+{t} tower)","sh_best":"Best floors: {r}. Top pick: {f}, {p}% match.","sh_door":"Main door: {d}.","sh_any":"any direction works","sh_then":"{a}, then {b}",
+"sh_balc":"Balcony and windows: {d}.","sh_lucky":"Lucky flats on the best floors (total {l}): {list}.","sh_more":" and more","sh_why":"Why: {w}","sh_made":"Made with Floor and Unit Picker",
+"c_blr":"Bengaluru","c_hyd":"Hyderabad","c_chn":"Chennai","c_mum":"Mumbai","c_pune":"Pune","c_koc":"Kochi","c_vzg":"Visakhapatnam","c_amd":"Ahmedabad","c_kol":"Kolkata","c_del":"Delhi NCR","c_jai":"Jaipur","c_lko":"Lucknow",
+"c_oh":"Other city, hot","c_om":"Other city, mild","c_oc":"Other city, cold winters","c_other":"Other city",
+"w_elder":"Elders","w_wheel":"Someone who can't use stairs","w_kids":"Small children","w_pets":"Pets","w_wfh":"Work from home",
+"p_cool":"Cool home","p_quiet":"Quiet","p_air":"Light and breeze","p_view":"View","p_budget":"Lower price","p_resale":"Resale value","p_mosq":"Fewer mosquitoes","p_priv":"Privacy and safety","p_garden":"Garden or terrace"}},
+"hi":{"name":"हिन्दी","en":"Hindi","short":"हि","loc":"hi-IN","ui":{
+"app":"फ़्लोर और यूनिट पिकर","sub":"फ़्लोर और यूनिट पिकर","lang_h":"अपनी भाषा चुनें","where_a":"अपनी जानकारी बदलें",
+"notes_p":"कौन-सी मंज़िल, कौन-सा फ़्लैट नंबर और कौन-सी दिशा आपके परिवार के लिए सही है? कुछ सवालों के जवाब दें, और हर मंज़िल, फ़्लैट और दिशा को कारणों के साथ मिलान अंक मिलेगा।",
+"fb_floor":"मंज़िल","ft_floor":"12 बातें तौलता है: बिजली जाने पर सीढ़ियाँ, सड़क का शोर, रोशनी और हवा, छत की गर्मी, सीलन, निजता, मच्छर, फ़्लोर-राइज़ शुल्क, दोबारा बिक्री और भी बहुत कुछ।",
+"fb_num":"यूनिट","ft_num":"आपकी इमारत के नंबरिंग तरीके से हर फ़्लैट नंबर का योग निकालता है और वे फ़्लैट चुनता है जिनका योग आपका शुभ अंक है।",
+"fb_face":"दिशा","ft_face":"मुख्य दरवाज़े (वास्तु, कीमत, दोबारा बिक्री) और बालकनी (धूप, गर्मी, मानसून की बारिश, समुद्री हवा) को अलग-अलग अंक देता है।",
+"fb_cmp":"तुलना","ft_cmp":"आपकी सूची के हर फ़्लैट के लिए एक मिलान अंक।",
+"fb_note":"ध्यान दें","ft_note":"धूप और मानसून की दिशाएँ पूरे भारत के लिए सामान्य हैं। वास्तु की बातें आम प्रचलन के अनुसार हैं।",
+"cta_h":"ये उदाहरण के जवाब हैं","cta_p":"अपने परिवार की जानकारी भरें और देखें कि कौन-सी मंज़िल, फ़्लैट नंबर और दिशा आपके लिए सही है।","cta_btn":"अपनी जानकारी भरें",
+"mine_p":"आपकी जानकारी के आधार पर।","mine_btn":"जानकारी बदलें",
+"tab_you":"मेरी जानकारी","tab_floor":"मंज़िल","tab_facing":"दिशा","tab_compare":"तुलना",
+"you_h":"आपका परिवार और इमारत","you_lede":"हर जवाब से नतीजा तुरंत बदलता है। आपके जवाब इसी डिवाइस पर रहते हैं।",
+"l_city":"शहर","l_floors":"ग्राउंड के ऊपर मंज़िलें","s_floors":"G+14 टावर में 15 स्तर होते हैं","a_fewer":"कम मंज़िलें","a_more":"ज़्यादा मंज़िलें",
+"l_road":"व्यस्त सड़क के पास?","s_road":"मुख्य सड़क, हाईवे या मेट्रो लाइन","yes":"हाँ","no":"नहीं",
+"l_backup":"लिफ़्ट पावर बैकअप पर?","b_full":"सभी लिफ़्ट","b_part":"कुछ, या पता नहीं",
+"h_who":"यहाँ कौन रहेगा","h_want":"सबसे ज़रूरी क्या है","hint_want":"साफ़ नतीजे के लिए तीन तक चुनें।",
+"h_vastu":"वास्तु","l_vastu":"वास्तु कितना मायने रखता है?","v0":"बिल्कुल नहीं","v1":"थोड़ा","v2":"पूरी तरह",
+"h_rise":"फ़्लोर-राइज़ शुल्क","l_rate":"हर मंज़िल की दर","s_rate":"₹ प्रति वर्ग फ़ुट, कीमत सूची से","l_start":"किस मंज़िल से लगता है","s_start":"ग्राउंड के लिए 0","l_size":"फ़्लैट का आकार","s_size":"वर्ग फ़ुट, जैसे बिल्डर गिनता है",
+"rise_ex":"इन आँकड़ों से {f} पर {x} अतिरिक्त और सबसे ऊपरी मंज़िल पर {y} लगेगा। हर ऊपरी मंज़िल पर एक कदम ज़्यादा।","rise_no":"कोई फ़्लोर-राइज़ नहीं, इसलिए हर मंज़िल की कीमत बराबर है।",
+"h_num":"फ़्लैट नंबर और अंक ज्योतिष","l_style":"फ़्लैट नंबर कैसे लिखे जाते हैं?","s_style":"तीसरी मंज़िल का यूनिट 4 ऐसे लिखा जाता है",
+"st_uf":"पहले यूनिट, फिर मंज़िल","st_fu":"पहले मंज़िल, फिर यूनिट","st_fu2":"मंज़िल, फिर 2 अंकों का यूनिट",
+"l_units":"हर मंज़िल पर फ़्लैट","a_ufewer":"हर मंज़िल पर कम फ़्लैट","a_umore":"हर मंज़िल पर ज़्यादा फ़्लैट",
+"l_luckyT":"शुभ योग","s_luckyT":"अंक ज्योतिष के अंक, जैसे 1, 5","l_avoidT":"टालने वाले योग","s_avoidT":"जैसे 4, 8",
+"l_skip":"जो मंज़िलें नहीं लेंगे","s_skip":"जैसे 4, 13","l_lucky":"शुभ मंज़िल नंबर","s_lucky":"उन मंज़िलों को थोड़ा बढ़ावा मिलता है",
+"hint_num":"फ़्लैट का योग उसके नंबर के अंकों को तब तक जोड़ता है जब तक एक अंक न बचे: 103 यानी 1+0+3 = 4, और 98 यानी 9+8 = 17, फिर 1+7 = 8। अंकों का क्रम योग नहीं बदलता, इसलिए आपकी इमारत चाहे जैसे नंबर दे, 43 और 34 दोनों का योग 7 ही है।",
+"btn_see":"मेरी सबसे अच्छी मंज़िल देखें","btn_reset":"उदाहरण पर लौटें",
+"tower_a":"टावर का चित्र, हर मंज़िल का रंग बताता है कि वह आपके लिए कितनी सही है। कारण देखने के लिए मंज़िल पर टैप करें।",
+"band_best":"सबसे सही","band_good":"अच्छी","band_okay":"ठीक","band_weak":"कमज़ोर","band_skip":"छोड़ी गई",
+"h_lucky":"आपके शुभ योग वाले फ़्लैट","ns_best":"सबसे अच्छी मंज़िलों में","ns_all":"पूरा टावर",
+"l_check":"कोई भी फ़्लैट नंबर जाँचें","s_check":"जैसे बिल्डर लिखता है वैसे लिखें","h_ask":"बिल्डर से पूछें",
+"btn_copy":"मेरा नतीजा कॉपी करें","btn_wa":"WhatsApp पर भेजें",
+"view_door":"मुख्य दरवाज़ा","view_balc":"बालकनी और खिड़कियाँ",
+"rose_a":"आठ दिशाओं का कम्पास, हर दिशा का रंग बताता है कि वह आपके लिए कितनी सही है। कारण देखने के लिए दिशा पर टैप करें।",
+"hint_rose":"किसी पंखुड़ी या पंक्ति पर टैप करें। बिंदुदार चाप सूरज का रास्ता है: सूरज पूर्व में उगता है, पश्चिम में डूबता है और भारत में साल के ज़्यादातर समय दक्षिण की ओर से गुज़रता है।",
+"h_mean":"“दिशा” का मतलब","mean1b":"मुख्य दरवाज़े की दिशा:","mean1":"दरवाज़े पर खड़े होकर बाहर देखें। आप जिस दिशा में देख रहे हैं, बिल्डर और विज्ञापन उसी को फ़्लैट की दिशा कहते हैं।",
+"mean2b":"बालकनी की दिशा:","mean2":"बालकनी और लिविंग रूम की खिड़कियों से बाहर देखने की दिशा। इसी से धूप, गर्मी और बारिश तय होती है।",
+"hint_face":"धूप और मानसून की दिशाएँ पूरे भारत के लिए सामान्य हैं। वास्तु की बातें आम प्रचलन के अनुसार हैं; आपके वास्तु सलाहकार की राय अलग हो सकती है।",
+"cmp_lede":"जिन फ़्लैटों में से चुन रहे हैं, उन्हें जोड़ें। आपके जवाबों के आधार पर हर फ़्लैट को मंज़िल, फ़्लैट नंबर, दरवाज़े और बालकनी से एक मिलान अंक मिलता है।","cmp_ex":"ये उदाहरण के फ़्लैट हैं। इन्हें बदलें या हटाएँ।",
+"cf_add":"फ़्लैट जोड़ें","cf_edit":"फ़्लैट बदलें","cf_name":"नाम","cf_floor":"मंज़िल","cf_floor_s":"ग्राउंड के लिए 0","cf_unit":"उस मंज़िल पर यूनिट","cf_unit_s":"वैकल्पिक, योग के लिए",
+"cf_of":"टावर की ऊँचाई","cf_of_s":"ग्राउंड के ऊपर मंज़िलें","cf_door":"मुख्य दरवाज़े की दिशा","cf_balc":"बालकनी की दिशा","cf_price":"कीमत, ₹ लाख","cf_price_s":"वैकल्पिक","cf_save":"फ़्लैट सेव करें","cf_cancel":"रद्द करें",
+"undo":"वापस लें","ad_a":"विज्ञापन","ad_tag":"विज्ञापन","ad_txt":"बैनर विज्ञापन की जगह, 320 × 50",
+"floor_n":"{o} मंज़िल","ground_floor":"ग्राउंड फ़्लोर","ground_o":"ग्राउंड","rng":"{a} से {b} मंज़िल",
+"title_range":"आपके लिए सबसे अच्छी मंज़िलें: {a} से {b}","title_one":"आपके लिए सबसे अच्छी मंज़िल: {f}",
+"f_lede":"सबसे अच्छी पसंद G+{t} टावर की {f} है, {p}% मिलान। कोई भी मंज़िल हर बात में सही नहीं होती; यह आपकी माँगों में सबसे कम समझौता करती है।",
+"rise_here":"इस मंज़िल पर फ़्लोर-राइज़:","rise_extra":"{x} अतिरिक्त","rise_none":"कोई नहीं","a_down":"एक मंज़िल नीचे","a_up":"एक मंज़िल ऊपर",
+"match":"{b}, {p}% मिलान","nothing":"यहाँ कोई ख़ास अच्छी या बुरी बात नहीं।","svg_best":"सबसे सही","lakh":"लाख","crore":"करोड़",
+"fa_g0":"सीधे अंदर जाएँ, लिफ़्ट की ज़रूरत नहीं।","fa_g":"बिजली जाने या लिफ़्ट ख़राब होने पर सीढ़ियों से आसानी से पहुँच।","fa_bf":"लिफ़्ट की मरम्मत के समय लंबी चढ़ाई।","fa_bp":"बिजली जाने पर लंबी चढ़ाई, क्योंकि लिफ़्ट शायद बैकअप पर न हों।",
+"fk_g":"नीची बालकनी ज़्यादा सुरक्षित लगती है, और खेल का मैदान पास है।","fk_b":"ऊँची बालकनी: बच्चों के लिए सुरक्षित ग्रिल और खिड़की के ताले ज़रूर लगवाएँ।",
+"fq_gr":"सड़क के शोर और धूल से बचने लायक ऊँचाई।","fq_gc":"गेट, पार्किंग और खेल के मैदान के शोर से दूर।","fq_br":"ट्रैफ़िक के शोर और सड़क की धूल के पास।","fq_bc":"गेट, पार्किंग और खेल के मैदान की आवाज़ें आती हैं।",
+"fv_g":"आसपास का खुला नज़ारा।","fv_b":"नज़ारा ज़्यादातर चारदीवारी और पास की इमारतों का।",
+"fair_g":"आसपास की ज़्यादातर नीची छतों से ऊपर, इसलिए ज़्यादा रोशनी और हवा।","fair_b":"पास की इमारतें और पेड़ रोशनी और हवा रोक सकते हैं।",
+"fm_g":"लोग अक्सर बताते हैं कि इतनी ऊँचाई पर मच्छर कम होते हैं।","fm_b":"ज़मीन के पास मच्छर ज़्यादा होते हैं।",
+"fc_g":"ठीक ऊपर धूप में तपने वाली छत नहीं।","fc_b":"ठीक छत के नीचे, जो गर्मियों की दोपहर में तप जाती है।",
+"fp_g":"बाहर से कोई अंदर नहीं देख सकता, और चोरों के लिए मुश्किल।","fp_b0":"पैदल रास्ते और परिसर ठीक आपकी खिड़कियों के बाहर हैं।","fp_b1":"इतनी नीची कि बाहर के लोग अंदर देख सकते हैं।",
+"fd_g":"ज़मीन की सीलन और छत के रिसाव से दूर।","fd_b0":"ग्राउंड फ़्लोर की दीवारों में मिट्टी से सीलन आ सकती है, और भारी बारिश में पानी भर सकता है।","fd_bt":"अच्छी वॉटरप्रूफ़िंग न हो तो छत का रिसाव सबसे पहले ऊपरी मंज़िल पर दिखता है।",
+"fb_gs":"कम फ़्लोर-राइज़ शुल्क: {x}।","fb_gn":"इस मंज़िल पर कोई फ़्लोर-राइज़ शुल्क नहीं।","fb_b":"फ़्लोर-राइज़ से कीमत में {x} जुड़ता है।",
+"fr_g":"बेचते समय बीच की मंज़िलों के ख़रीदार सबसे जल्दी मिलते हैं।","fr_b0":"ग्राउंड फ़्लोर के फ़्लैट कम लोग ढूँढते हैं, इसलिए बिक्री में समय लग सकता है।","fr_bt":"सबसे ऊपरी मंज़िल के फ़्लैट कम लोग ढूँढते हैं, इसलिए बिक्री में समय लग सकता है।",
+"fg_g0":"ग्राउंड फ़्लोर के फ़्लैट के साथ कभी-कभी निजी बगीचा मिलता है; बिल्डर से पूछें।","fg_gt":"सबसे ऊपरी मंज़िल के फ़्लैट के साथ कभी-कभी छत का अधिकार मिलता है; बिल्डर से पूछें।","fg_b":"इस मंज़िल पर निजी बगीचा या छत नहीं।",
+"lucky_floor":"आपका एक शुभ अंक।","skip_floor":"यह मंज़िल नंबर आपने न लेने को कहा था।",
+"ask_rate":"फ़्लोर-राइज़ कारपेट एरिया पर लगता है या सुपर बिल्ट-अप एरिया पर, और ठीक किस मंज़िल से?","ask_norate":"क्या कोई फ़्लोर-राइज़ शुल्क है? कीमत सूची के साथ लिखित में माँगें।",
+"ask_lifts":"हर टावर में कितनी लिफ़्ट हैं, और क्या सभी जनरेटर बैकअप पर चलती हैं?","ask_water":"क्या पानी ऊपर की टंकी से गुरुत्व से आता है? टंकी के ठीक नीचे की मंज़िलों पर बूस्टर पंप के बिना दबाव कम हो सकता है।",
+"ask_roof":"छत पर कौन-सी वॉटरप्रूफ़िंग और गर्मी से बचाव है, और छत का इस्तेमाल कौन कर सकता है?","ask_plinth":"प्लिंथ सड़क से कितना ऊँचा है, और क्या भारी बारिश में यहाँ कभी पानी भरा है?",
+"ask_road":"कौन-से फ़्लैट सड़क की ओर हैं, और क्या उन खिड़कियों में डबल ग्लेज़िंग लग सकती है?","ask_kids":"बालकनी की रेलिंग कितनी ऊँची है, और क्या सुरक्षा ग्रिल लगाने की अनुमति है?",
+"ask_fire":"फ़ायर सीढ़ियाँ कहाँ हैं, और क्या ऊपरी मंज़िलों के लिए रिफ़्यूज एरिया है?","ask_next":"क्या बगल में कोई ऊँची इमारत बन सकती है जो इस मंज़िल की रोशनी या नज़ारा रोक दे?",
+"n_style":"नंबरिंग: {s}, इसलिए {f} का यूनिट 4 है {n}।","n_lucky":"शुभ योग: {l}।","n_nolucky":"अभी कोई शुभ योग नहीं चुना।","n_avoid":"टालने वाले: {a}।","n_change":"बदलें",
+"n_on":"{f} के फ़्लैट","n_total":"योग {n}","n_tag_l":"शुभ","n_tag_a":"टालें",
+"n_add":"कौन-से फ़्लैट मेल खाते हैं यह देखने के लिए “मेरी जानकारी” टैब में “फ़्लैट नंबर और अंक ज्योतिष” के नीचे अपने शुभ योग भरें।",
+"n_hits_best":"{r} में {l} योग वाले फ़्लैट: {n}। उसकी मंज़िल देखने के लिए किसी पर टैप करें।","n_hits_all":"टावर में {l} योग वाले फ़्लैट: {n}। उसकी मंज़िल देखने के लिए किसी पर टैप करें।",
+"n_more":"और {n} फ़्लैट।","n_none_best":"आपकी सबसे अच्छी मंज़िलों में किसी फ़्लैट का योग {l} नहीं है। पूरा टावर देखें।","n_none_all":"टावर में किसी फ़्लैट का योग {l} नहीं है।","or":" या ",
+"chip_a":"फ़्लैट {no}, {f}, योग {n}","then":", फिर ","c_bad":"अंकों वाला नंबर लिखें, जैसे 1203।","c_total":"योग {n}:",
+"c_lucky":"आपका एक शुभ योग।","c_avoid":"यह योग आप टालना चाहते हैं।","c_not":"आपका शुभ योग नहीं।","c_none":"तुलना के लिए “मेरी जानकारी” टैब में शुभ योग भरें।",
+"d_N":"उत्तर","d_NE":"उत्तर-पूर्व","d_E":"पूर्व","d_SE":"दक्षिण-पूर्व","d_S":"दक्षिण","d_SW":"दक्षिण-पश्चिम","d_W":"पश्चिम","d_NW":"उत्तर-पश्चिम",
+"face_title":"{d} मुखी दरवाज़ा, {b} मुखी बालकनी","face_any":"कोई भी दरवाज़ा दिशा, {b} मुखी बालकनी",
+"face_flat":"आपके लिए दरवाज़े की दिशा से ख़ास फ़र्क नहीं पड़ता। मोलभाव में इसका फ़ायदा उठाएँ: दक्षिण और पश्चिम मुखी फ़्लैट अक्सर सस्ते मिलते हैं।",
+"face_door":"मुख्य दरवाज़े के लिए {a} सबसे आगे है, फिर {b} और {c}।","face_balc":"बालकनी और बड़ी खिड़कियों के लिए {a} सबसे आगे है, फिर {b} और {c}।",
+"dc_door":"{d} मुखी दरवाज़ा","dc_balc":"{d} मुखी बालकनी","step_out":"मुख्य दरवाज़े से बाहर निकलें तो आपका मुँह {d} की ओर होगा।",
+"sun_N":"दिन भर हल्की, एक-सी रोशनी, सीधी धूप कम।","sun_NE":"सुबह की हल्की धूप, फिर नरम रोशनी।","sun_E":"सुबह की तेज़ धूप, दोपहर बाद छाया।","sun_SE":"सुबह की धूप, और सर्दियों में ज़्यादा धूप।",
+"sun_S":"सर्दियों में दिन के बड़े हिस्से धूप; गर्मियों में सूरज सिर के ऊपर से गुज़रता है।","sun_SW":"दोपहर की गर्म धूप, शरद से बसंत तक सबसे तेज़।","sun_W":"दोपहर और शाम की तेज़ धूप; गर्मियों में सबसे गर्म दिशा।","sun_NW":"गर्मियों में शाम की धूप, बाकी साल हल्की।",
+"dv_g":"आम वास्तु प्रचलन में मुख्य दरवाज़े के लिए पसंदीदा।","dv_b":"कई वास्तु मानने वाले इस दिशा का दरवाज़ा टालते हैं; सलाहकार उपाय बता सकते हैं।",
+"dp_g":"अक्सर पूर्व या उत्तर मुखी फ़्लैटों से सस्ता, जैसा दक्षिण भारत के शहरों में आम है।","dp_b":"आमतौर पर महँगा, क्योंकि बहुत से ख़रीदार यही माँगते हैं।",
+"dr_g":"बेचना आसान: ज़्यादातर ख़रीदार यही माँगते हैं।","dr_b":"कम ख़रीदार इसे माँगते हैं, इसलिए बिक्री में समय लग सकता है।",
+"bc_g":"तेज़ धूप कम, इसलिए कमरे ठंडे रहते हैं।","bc_b":"दोपहर की गर्म धूप आती है; AC ज़्यादा चलेगा।","bm_g":"कमरों में सुबह की धूप।","bm_b":"सुबह की धूप कम या बिल्कुल नहीं।",
+"be_g":"स्क्रीन पर काम के लिए एक-सी रोशनी, चमक कम।","be_b":"कभी-कभी नीची धूप सीधे अंदर आती है; स्क्रीन के काम के लिए पर्दे लगाएँ।",
+"bw_g":"सर्दियों की धूप कमरों को गर्म रखती है।","bw_b":"सर्दियों में धूप कम, इसलिए दिसंबर-जनवरी में कमरे ठंडे रहते हैं।",
+"brn_g":"मानसून की मुख्य बारिश से बचाव, इसलिए बालकनी सूखी रहती है।","brn_bne":"अक्टूबर से दिसंबर की उत्तर-पूर्वी मानसून की बारिश सामने आती है।","brn_bsw":"दक्षिण-पश्चिमी मानसून की बारिश सामने आती है; बालकनी गीली रहेगी।",
+"bs_g":"दोपहर की समुद्री हवा मिलती है।","bs_b":"समुद्री हवा से दूर।","bv_g":"वास्तु में इस ओर खुली बालकनी अच्छी मानी जाती है।","bv_b":"वास्तु इस ओर कम खुलापन पसंद करता है।",
+"door_line":"{d} मुखी दरवाज़ा: {t}","balc_line":"{d} मुखी बालकनी: {t}",
+"cmp_best":"{n} आपके लिए सबसे सही है","cmp_one":"{n}: {p}% मिलान","cmp_none":"अपनी सूची के फ़्लैटों की तुलना करें","best_match":"सबसे सही",
+"meta_no":"G+{t} टावर की {f} पर फ़्लैट {no} (योग {n})","meta_f":"G+{t} टावर की {f}","meta_dirs":"{d} मुखी दरवाज़ा, {b} मुखी बालकनी","price_l":"₹{p} लाख",
+"edit":"बदलें","remove":"हटाएँ","empty":"अभी कोई फ़्लैट नहीं। जिनमें से चुन रहे हैं, उन्हें मंज़िल और दिशा के साथ जोड़ें।",
+"flat_lucky":"फ़्लैट {no} का योग {n} है, आपका एक शुभ योग।","flat_avoid":"फ़्लैट {no} का योग {n} है, जिसे आप टालना चाहते हैं।","flat_n":"फ़्लैट {n}",
+"sf1":"टावर A","sf2":"टावर B","sf3":"टावर A, सबसे ऊपरी मंज़िल","sf4":"टावर C, बगीचे वाला फ़्लैट",
+"t_reset":"जवाब उदाहरण पर लौट आए।","t_copied":"कॉपी हो गया। किसी भी चैट में पेस्ट करें।","t_nocopy":"यहाँ कॉपी नहीं हो सकता। WhatsApp पर भेजें बटन इस्तेमाल करें।","t_removed":"{n} हटाया गया।",
+"sh_h":"मेरी मंज़िल और यूनिट की पसंद ({c}, G+{t} टावर)","sh_best":"सबसे अच्छी मंज़िलें: {r}। सबसे अच्छी पसंद: {f}, {p}% मिलान।","sh_door":"मुख्य दरवाज़ा: {d}।","sh_any":"कोई भी दिशा चलेगी","sh_then":"{a}, फिर {b}",
+"sh_balc":"बालकनी और खिड़कियाँ: {d}।","sh_lucky":"सबसे अच्छी मंज़िलों पर शुभ फ़्लैट (योग {l}): {list}।","sh_more":" और भी","sh_why":"क्यों: {w}","sh_made":"फ़्लोर और यूनिट पिकर से बनाया",
+"c_blr":"बेंगलुरु","c_hyd":"हैदराबाद","c_chn":"चेन्नई","c_mum":"मुंबई","c_pune":"पुणे","c_koc":"कोच्चि","c_vzg":"विशाखापत्तनम","c_amd":"अहमदाबाद","c_kol":"कोलकाता","c_del":"दिल्ली NCR","c_jai":"जयपुर","c_lko":"लखनऊ",
+"c_oh":"दूसरा शहर, गर्म","c_om":"दूसरा शहर, सामान्य मौसम","c_oc":"दूसरा शहर, ठंडी सर्दियाँ","c_other":"दूसरा शहर",
+"w_elder":"बुज़ुर्ग","w_wheel":"जो सीढ़ियाँ नहीं चढ़ सकते","w_kids":"छोटे बच्चे","w_pets":"पालतू जानवर","w_wfh":"घर से काम",
+"p_cool":"ठंडा घर","p_quiet":"शांति","p_air":"रोशनी और हवा","p_view":"नज़ारा","p_budget":"कम कीमत","p_resale":"दोबारा बिक्री","p_mosq":"कम मच्छर","p_priv":"निजता और सुरक्षा","p_garden":"बगीचा या छत"}},
+"te":{"name":"తెలుగు","en":"Telugu","short":"తె","loc":"te-IN","ui":{
+"app":"ఫ్లోర్ & యూనిట్ పికర్","sub":"ఫ్లోర్ & యూనిట్ పికర్","lang_h":"మీ భాషను ఎంచుకోండి","where_a":"మీ వివరాలు మార్చండి",
+"notes_p":"ఏ అంతస్తు, ఏ ఫ్లాట్ నంబర్, ఏ దిశ మీ కుటుంబానికి సరిపోతాయి? కొన్ని ప్రశ్నలకు జవాబివ్వండి; ప్రతి అంతస్తు, ఫ్లాట్, దిశకు కారణాలతో పాటు సరిపోలిక స్కోర్ వస్తుంది.",
+"fb_floor":"అంతస్తు","ft_floor":"12 అంశాలను లెక్కిస్తుంది: కరెంట్ పోయినప్పుడు మెట్లు, రోడ్డు శబ్దం, వెలుతురు, గాలి, పైకప్పు వేడి, తేమ, గోప్యత, దోమలు, ఫ్లోర్-రైజ్ ఖర్చు, తిరిగి అమ్మకం మొదలైనవి.",
+"fb_num":"యూనిట్","ft_num":"మీ భవనం నంబరింగ్ పద్ధతిలో ప్రతి ఫ్లాట్ నంబర్ మొత్తాన్ని కూడి, మీ అదృష్ట సంఖ్య వచ్చే ఫ్లాట్లను చూపుతుంది.",
+"fb_face":"దిశ","ft_face":"ప్రధాన ద్వారం (వాస్తు, ధర, తిరిగి అమ్మకం), బాల్కనీ (ఎండ, వేడి, వర్షాకాలం వాన, సముద్రపు గాలి) వేర్వేరుగా స్కోర్ చేస్తుంది.",
+"fb_cmp":"పోలిక","ft_cmp":"మీ షార్ట్‌లిస్ట్‌లోని ప్రతి ఫ్లాట్‌కు ఒక సరిపోలిక స్కోర్.",
+"fb_note":"గమనిక","ft_note":"ఎండ, వర్షాకాలం దిశలు భారతదేశమంతటికీ సాధారణమైనవి. వాస్తు అంశాలు సాధారణ ఆచారం ప్రకారం ఉన్నాయి.",
+"cta_h":"ఇవి ఉదాహరణ జవాబులు","cta_p":"మీ కుటుంబ వివరాలు నమోదు చేసి, మీకు సరిపోయే అంతస్తు, ఫ్లాట్ నంబర్, దిశను చూడండి.","cta_btn":"మీ వివరాలు నమోదు చేయండి",
+"mine_p":"మీ వివరాల ఆధారంగా.","mine_btn":"వివరాలు మార్చండి",
+"tab_you":"నా వివరాలు","tab_floor":"అంతస్తు","tab_facing":"దిశ","tab_compare":"పోలిక",
+"you_h":"మీ కుటుంబం మరియు భవనం","you_lede":"ప్రతి జవాబుతో ఫలితం వెంటనే మారుతుంది. మీ జవాబులు ఈ పరికరంలోనే ఉంటాయి.",
+"l_city":"నగరం","l_floors":"గ్రౌండ్ పైన అంతస్తులు","s_floors":"G+14 టవర్‌లో 15 స్థాయిలు ఉంటాయి","a_fewer":"తక్కువ అంతస్తులు","a_more":"ఎక్కువ అంతస్తులు",
+"l_road":"రద్దీ రోడ్డు పక్కనా?","s_road":"మెయిన్ రోడ్డు, హైవే లేదా మెట్రో లైన్","yes":"అవును","no":"కాదు",
+"l_backup":"లిఫ్టులకు పవర్ బ్యాకప్ ఉందా?","b_full":"అన్ని లిఫ్టులు","b_part":"కొన్ని, లేదా తెలియదు",
+"h_who":"ఇక్కడ ఎవరు ఉంటారు","h_want":"ముఖ్యమైనవి ఏమిటి","hint_want":"స్పష్టమైన ఫలితం కోసం మూడు వరకు ఎంచుకోండి.",
+"h_vastu":"వాస్తు","l_vastu":"వాస్తు ఎంత ముఖ్యం?","v0":"అసలు కాదు","v1":"కొంత","v2":"ఖచ్చితంగా",
+"h_rise":"ఫ్లోర్-రైజ్ ఛార్జీ","l_rate":"అంతస్తుకు రేటు","s_rate":"చ.అడుగుకు ₹, ధరల పట్టిక నుండి","l_start":"ఏ అంతస్తు నుండి వసూలు","s_start":"గ్రౌండ్‌కు 0","l_size":"ఫ్లాట్ విస్తీర్ణం","s_size":"చ.అడుగులు, బిల్డర్ లెక్కించినట్లు",
+"rise_ex":"ఈ లెక్కలతో {f}: {x} అదనం; పై అంతస్తు: {y}. పైకి వెళ్ళే ప్రతి అంతస్తుకు ఒక మెట్టు ఎక్కువ.","rise_no":"ఫ్లోర్-రైజ్ లేదు, కాబట్టి అన్ని అంతస్తుల ధర ఒకటే.",
+"h_num":"ఫ్లాట్ నంబర్లు మరియు సంఖ్యాశాస్త్రం","l_style":"ఫ్లాట్ నంబర్లు ఎలా ఉంటాయి?","s_style":"3వ అంతస్తులో యూనిట్ 4 ఇలా రాస్తారు",
+"st_uf":"ముందు యూనిట్, తర్వాత అంతస్తు","st_fu":"ముందు అంతస్తు, తర్వాత యూనిట్","st_fu2":"అంతస్తు, తర్వాత 2 అంకెల యూనిట్",
+"l_units":"ప్రతి అంతస్తులో ఫ్లాట్లు","a_ufewer":"అంతస్తుకు తక్కువ ఫ్లాట్లు","a_umore":"అంతస్తుకు ఎక్కువ ఫ్లాట్లు",
+"l_luckyT":"అదృష్ట మొత్తాలు","s_luckyT":"సంఖ్యాశాస్త్ర సంఖ్యలు, ఉదా. 1, 5","l_avoidT":"వద్దనుకునే మొత్తాలు","s_avoidT":"ఉదా. 4, 8",
+"l_skip":"మీరు తీసుకోని అంతస్తులు","s_skip":"ఉదా. 4, 13","l_lucky":"అదృష్ట అంతస్తు నంబర్లు","s_lucky":"ఆ అంతస్తులకు కొంచెం ప్రాధాన్యం",
+"hint_num":"ఫ్లాట్ మొత్తం అంటే నంబర్‌లోని అంకెలను ఒక్క అంకె మిగిలే వరకు కూడటం: 103 అంటే 1+0+3 = 4, 98 అంటే 9+8 = 17, తర్వాత 1+7 = 8. అంకెల క్రమం మొత్తాన్ని మార్చదు, కాబట్టి మీ భవనం ఏ పద్ధతిలో నంబర్ ఇచ్చినా 43, 34 రెండూ 7 అవుతాయి.",
+"btn_see":"నా ఉత్తమ అంతస్తు చూడండి","btn_reset":"ఉదాహరణకు తిరిగి వెళ్ళండి",
+"tower_a":"టవర్ చిత్రం; ప్రతి అంతస్తు రంగు అది మీకు ఎంత సరిపోతుందో చూపుతుంది. కారణాల కోసం అంతస్తుపై నొక్కండి.",
+"band_best":"ఉత్తమం","band_good":"బాగుంది","band_okay":"పర్వాలేదు","band_weak":"బలహీనం","band_skip":"వదిలేసినది",
+"h_lucky":"మీ అదృష్ట మొత్తాల ఫ్లాట్లు","ns_best":"ఉత్తమ అంతస్తుల్లో","ns_all":"మొత్తం టవర్",
+"l_check":"ఏ ఫ్లాట్ నంబర్ అయినా చూడండి","s_check":"బిల్డర్ రాసినట్లే టైప్ చేయండి","h_ask":"బిల్డర్‌ను అడగండి",
+"btn_copy":"నా ఫలితం కాపీ చేయండి","btn_wa":"WhatsAppలో పంపండి",
+"view_door":"ప్రధాన ద్వారం","view_balc":"బాల్కనీ మరియు కిటికీలు",
+"rose_a":"ఎనిమిది దిశల దిక్సూచి; ప్రతి దిశ రంగు అది మీకు ఎంత సరిపోతుందో చూపుతుంది. కారణాల కోసం దిశపై నొక్కండి.",
+"hint_rose":"ఒక రేకుపై లేదా వరుసపై నొక్కండి. చుక్కల వంపు సూర్యుని దారి: సూర్యుడు తూర్పున ఉదయించి, పడమరన అస్తమిస్తాడు, భారతదేశంలో సంవత్సరంలో ఎక్కువ కాలం దక్షిణం వైపు నుండి వెళ్తాడు.",
+"h_mean":"“దిశ” అంటే ఏమిటి","mean1b":"ప్రధాన ద్వారం దిశ:","mean1":"గుమ్మంలో నిలబడి బయటకు చూడండి. మీరు చూసే దిశనే బిల్డర్లు, ప్రకటనలు ఫ్లాట్ దిశ అంటారు.",
+"mean2b":"బాల్కనీ దిశ:","mean2":"బాల్కనీ, హాల్ కిటికీల నుండి బయటకు చూసే దిశ. ఎండ, వేడి, వాన దీనిపైనే ఆధారపడతాయి.",
+"hint_face":"ఎండ, వర్షాకాలం దిశలు భారతదేశమంతటికీ సాధారణమైనవి. వాస్తు అంశాలు సాధారణ ఆచారం ప్రకారం ఉన్నాయి; మీ వాస్తు నిపుణుడి అభిప్రాయం వేరుగా ఉండవచ్చు.",
+"cmp_lede":"మీరు ఎంచుకుంటున్న ఫ్లాట్లను జోడించండి. మీ జవాబుల ఆధారంగా ప్రతి ఫ్లాట్‌కు అంతస్తు, ఫ్లాట్ నంబర్, ద్వారం, బాల్కనీ నుండి ఒక సరిపోలిక స్కోర్ వస్తుంది.","cmp_ex":"ఇవి ఉదాహరణ ఫ్లాట్లు. వీటిని మార్చండి లేదా తీసివేయండి.",
+"cf_add":"ఫ్లాట్ జోడించండి","cf_edit":"ఫ్లాట్ మార్చండి","cf_name":"పేరు","cf_floor":"అంతస్తు","cf_floor_s":"గ్రౌండ్‌కు 0","cf_unit":"ఆ అంతస్తులో యూనిట్","cf_unit_s":"ఐచ్ఛికం, మొత్తం కోసం",
+"cf_of":"టవర్ ఎత్తు","cf_of_s":"గ్రౌండ్ పైన అంతస్తులు","cf_door":"ప్రధాన ద్వారం దిశ","cf_balc":"బాల్కనీ దిశ","cf_price":"ధర, ₹ లక్షలు","cf_price_s":"ఐచ్ఛికం","cf_save":"ఫ్లాట్ సేవ్ చేయండి","cf_cancel":"రద్దు చేయండి",
+"undo":"వెనక్కి","ad_a":"ప్రకటన","ad_tag":"ప్రకటన","ad_txt":"బ్యానర్ ప్రకటన స్థలం, 320 × 50",
+"floor_n":"{o} అంతస్తు","ground_floor":"గ్రౌండ్ ఫ్లోర్","ground_o":"గ్రౌండ్","rng":"{a} నుండి {b} అంతస్తులు",
+"title_range":"మీకు ఉత్తమ అంతస్తులు: {a} నుండి {b}","title_one":"మీకు ఉత్తమ అంతస్తు: {f}",
+"f_lede":"ఉత్తమ ఎంపిక: G+{t} టవర్‌లో {f}, {p}% సరిపోలిక. ఏ అంతస్తూ అన్నింటిలో సరిగ్గా ఉండదు; ఇది మీరు అడిగిన వాటిలో అతి తక్కువ రాజీ పడుతుంది.",
+"rise_here":"ఈ అంతస్తుపై ఫ్లోర్-రైజ్:","rise_extra":"{x} అదనం","rise_none":"లేదు","a_down":"ఒక అంతస్తు కిందకి","a_up":"ఒక అంతస్తు పైకి",
+"match":"{b}, {p}% సరిపోలిక","nothing":"ఇక్కడ ప్రత్యేకంగా మంచీ చెడూ లేదు.","svg_best":"ఉత్తమం","lakh":"లక్షలు","crore":"కోట్లు",
+"fa_g0":"నేరుగా లోపలికి, లిఫ్ట్ అవసరం లేదు.","fa_g":"కరెంట్ పోయినా, లిఫ్ట్ చెడిపోయినా మెట్ల ద్వారా సులభంగా చేరవచ్చు.","fa_bf":"లిఫ్టులు రిపేరులో ఉన్నప్పుడు ఎక్కువ మెట్లు ఎక్కాలి.","fa_bp":"కరెంట్ పోతే ఎక్కువ మెట్లు ఎక్కాలి, లిఫ్టులకు బ్యాకప్ ఉండకపోవచ్చు.",
+"fk_g":"తక్కువ ఎత్తు బాల్కనీలు సురక్షితంగా అనిపిస్తాయి, ఆట స్థలం దగ్గరే.","fk_b":"ఎత్తైన బాల్కనీలు: పిల్లలకు సురక్షిత గ్రిల్స్, కిటికీ తాళాలు తప్పనిసరి.",
+"fq_gr":"రోడ్డు శబ్దం, దుమ్ము తగ్గేంత ఎత్తు.","fq_gc":"గేటు, పార్కింగ్, ఆట స్థలం శబ్దానికి దూరం.","fq_br":"ట్రాఫిక్ శబ్దానికి, రోడ్డు దుమ్ముకు దగ్గర.","fq_bc":"గేటు, పార్కింగ్, ఆట స్థలం శబ్దాలు వినిపిస్తాయి.",
+"fv_g":"చుట్టుపక్కల విశాలమైన దృశ్యం.","fv_b":"దృశ్యం ఎక్కువగా ప్రహరీ గోడ, పక్క భవనాలే.",
+"fair_g":"చుట్టుపక్కల తక్కువ ఎత్తు భవనాల పైకప్పుల కంటే పైన, కాబట్టి ఎక్కువ వెలుతురు, గాలి.","fair_b":"పక్క భవనాలు, చెట్లు వెలుతురు, గాలిని అడ్డుకోవచ్చు.",
+"fm_g":"ఈ ఎత్తులో దోమలు తక్కువని నివాసితులు తరచూ చెబుతారు.","fm_b":"నేలకు దగ్గరగా దోమలు ఎక్కువ.",
+"fc_g":"నేరుగా పైన ఎండకు కాలే పైకప్పు లేదు.","fc_b":"నేరుగా పైకప్పు కింద; వేసవి మధ్యాహ్నాల్లో అది బాగా వేడెక్కుతుంది.",
+"fp_g":"బయటివారు లోపలికి చూడలేరు, దొంగలకూ కష్టం.","fp_b0":"నడక దారులు, ప్రాంగణం మీ కిటికీల బయటే.","fp_b1":"బయటివారు లోపలికి చూడగలిగేంత తక్కువ ఎత్తు.",
+"fd_g":"నేల తేమకు, పైకప్పు లీకులకు దూరం.","fd_b0":"గ్రౌండ్ ఫ్లోర్ గోడలకు నేల నుండి తేమ రావచ్చు, భారీ వర్షంలో నీరు నిలవచ్చు.","fd_bt":"వాటర్‌ప్రూఫింగ్ బాగా లేకపోతే పైకప్పు లీకులు ముందుగా పై అంతస్తులోనే కనిపిస్తాయి.",
+"fb_gs":"తక్కువ ఫ్లోర్-రైజ్ ఛార్జీ: {x}.","fb_gn":"ఈ అంతస్తుకు ఫ్లోర్-రైజ్ ఛార్జీ లేదు.","fb_b":"ఫ్లోర్-రైజ్ వల్ల ధరకు {x} కలుస్తుంది.",
+"fr_g":"అమ్మేటప్పుడు మధ్య అంతస్తులకు కొనుగోలుదారులు త్వరగా దొరుకుతారు.","fr_b0":"గ్రౌండ్ ఫ్లోర్ ఫ్లాట్లను తక్కువ మంది వెతుకుతారు, కాబట్టి అమ్మకానికి సమయం పట్టవచ్చు.","fr_bt":"పై అంతస్తు ఫ్లాట్లను తక్కువ మంది వెతుకుతారు, కాబట్టి అమ్మకానికి సమయం పట్టవచ్చు.",
+"fg_g0":"గ్రౌండ్ ఫ్లోర్ ఫ్లాట్లకు కొన్నిసార్లు సొంత తోట వస్తుంది; బిల్డర్‌ను అడగండి.","fg_gt":"పై అంతస్తు ఫ్లాట్లకు కొన్నిసార్లు టెర్రస్ హక్కులు వస్తాయి; బిల్డర్‌ను అడగండి.","fg_b":"ఈ అంతస్తులో సొంత తోట లేదా టెర్రస్ లేదు.",
+"lucky_floor":"మీ అదృష్ట సంఖ్యల్లో ఒకటి.","skip_floor":"మీరు తీసుకోనని చెప్పిన అంతస్తు నంబర్.",
+"ask_rate":"ఫ్లోర్-రైజ్ కార్పెట్ ఏరియాపైనా, సూపర్ బిల్ట్-అప్ ఏరియాపైనా, ఖచ్చితంగా ఏ అంతస్తు నుండి?","ask_norate":"ఫ్లోర్-రైజ్ ఛార్జీ ఉందా? ధరల పట్టికతో పాటు రాతపూర్వకంగా అడగండి.",
+"ask_lifts":"ప్రతి టవర్‌కు ఎన్ని లిఫ్టులు ఉన్నాయి, అన్నీ జనరేటర్ బ్యాకప్‌పై నడుస్తాయా?","ask_water":"నీరు ఓవర్‌హెడ్ ట్యాంక్ నుండి గురుత్వాకర్షణతో వస్తుందా? బూస్టర్ పంప్ లేకపోతే ట్యాంక్ కింది అంతస్తులకు ఒత్తిడి తక్కువగా ఉండవచ్చు.",
+"ask_roof":"పైకప్పుపై ఏ వాటర్‌ప్రూఫింగ్, వేడి నిరోధకం ఉంది, టెర్రస్‌ను ఎవరు వాడవచ్చు?","ask_plinth":"ప్లింత్ రోడ్డు కంటే ఎంత ఎత్తు, భారీ వర్షంలో ఇక్కడ ఎప్పుడైనా నీరు నిలిచిందా?",
+"ask_road":"ఏ ఫ్లాట్లు రోడ్డు వైపు ఉన్నాయి, ఆ కిటికీలకు డబుల్ గ్లేజింగ్ వేయవచ్చా?","ask_kids":"బాల్కనీ రెయిలింగ్ ఎంత ఎత్తు, సేఫ్టీ గ్రిల్స్ పెట్టుకోవచ్చా?",
+"ask_fire":"ఫైర్ మెట్లు ఎక్కడ ఉన్నాయి, పై అంతస్తులకు రెఫ్యూజ్ ఏరియా ఉందా?","ask_next":"పక్కన ఎత్తైన భవనం వచ్చి ఈ అంతస్తుకు వెలుతురు లేదా దృశ్యం అడ్డుపడే అవకాశం ఉందా?",
+"n_style":"నంబరింగ్: {s}, కాబట్టి {f}లో యూనిట్ 4 = {n}.","n_lucky":"అదృష్ట మొత్తాలు: {l}.","n_nolucky":"ఇంకా అదృష్ట మొత్తాలు ఎంచుకోలేదు.","n_avoid":"వద్దనుకునేవి: {a}.","n_change":"మార్చండి",
+"n_on":"{f} ఫ్లాట్లు","n_total":"మొత్తం {n}","n_tag_l":"అదృష్టం","n_tag_a":"వద్దు",
+"n_add":"ఏ ఫ్లాట్లు సరిపోతాయో చూడటానికి “నా వివరాలు” ట్యాబ్‌లో “ఫ్లాట్ నంబర్లు మరియు సంఖ్యాశాస్త్రం” కింద మీ అదృష్ట మొత్తాలు నమోదు చేయండి.",
+"n_hits_best":"ఉత్తమ అంతస్తుల్లో ({r}) మొత్తం {l} వచ్చే ఫ్లాట్లు: {n}. అంతస్తు చూడటానికి ఒకదానిపై నొక్కండి.","n_hits_all":"టవర్‌లో మొత్తం {l} వచ్చే ఫ్లాట్లు: {n}. అంతస్తు చూడటానికి ఒకదానిపై నొక్కండి.",
+"n_more":"ఇంకా {n}.","n_none_best":"మీ ఉత్తమ అంతస్తుల్లో ఏ ఫ్లాట్ మొత్తమూ {l} కాదు. మొత్తం టవర్ చూడండి.","n_none_all":"టవర్‌లో ఏ ఫ్లాట్ మొత్తమూ {l} కాదు.","or":" లేదా ",
+"chip_a":"ఫ్లాట్ {no}, {f}, మొత్తం {n}","then":", తర్వాత ","c_bad":"అంకెలతో నంబర్ టైప్ చేయండి, ఉదా. 1203.","c_total":"మొత్తం {n}:",
+"c_lucky":"మీ అదృష్ట మొత్తాల్లో ఒకటి.","c_avoid":"మీరు వద్దనుకునే మొత్తం.","c_not":"మీ అదృష్ట మొత్తం కాదు.","c_none":"పోల్చడానికి “నా వివరాలు” ట్యాబ్‌లో అదృష్ట మొత్తాలు నమోదు చేయండి.",
+"d_N":"ఉత్తరం","d_NE":"ఈశాన్యం","d_E":"తూర్పు","d_SE":"ఆగ్నేయం","d_S":"దక్షిణం","d_SW":"నైరుతి","d_W":"పడమర","d_NW":"వాయువ్యం",
+"face_title":"{d} వైపు ద్వారం, {b} వైపు బాల్కనీ","face_any":"ద్వారం ఏ దిశైనా సరే, {b} వైపు బాల్కనీ",
+"face_flat":"మీకు ద్వారం దిశతో పెద్ద తేడా లేదు. బేరమాడేటప్పుడు దీన్ని వాడుకోండి: దక్షిణం, పడమర వైపు ఫ్లాట్లు తరచూ తక్కువ ధరకు దొరుకుతాయి.",
+"face_door":"ప్రధాన ద్వారానికి {a} ముందుంది, తర్వాత {b}, {c}.","face_balc":"బాల్కనీ, పెద్ద కిటికీలకు {a} ముందుంది, తర్వాత {b}, {c}.",
+"dc_door":"{d} వైపు ద్వారం","dc_balc":"{d} వైపు బాల్కనీ","step_out":"ప్రధాన ద్వారం నుండి బయటకు అడుగు పెడితే మీరు {d} వైపు చూస్తారు.",
+"sun_N":"రోజంతా మెత్తని, సమానమైన వెలుతురు; నేరుగా ఎండ తక్కువ.","sun_NE":"తెల్లవారుజామున మెత్తని ఎండ, తర్వాత మృదువైన వెలుతురు.","sun_E":"ఉదయం ప్రకాశవంతమైన ఎండ, మధ్యాహ్నం తర్వాత నీడ.","sun_SE":"ఉదయం ఎండ, చలికాలంలో ఇంకా ఎక్కువ ఎండ.",
+"sun_S":"చలికాలంలో రోజులో ఎక్కువ భాగం ఎండ; వేసవిలో సూర్యుడు నెత్తిపై నుండి వెళ్తాడు.","sun_SW":"మధ్యాహ్నం వేడి ఎండ, శరదృతువు నుండి వసంతం వరకు ఎక్కువ.","sun_W":"మధ్యాహ్నం, సాయంత్రం గట్టి ఎండ; వేసవిలో అత్యంత వేడి వైపు.","sun_NW":"వేసవిలో సాయంత్రం ఎండ, మిగతా ఏడాదంతా మితంగా.",
+"dv_g":"సాధారణ వాస్తు ఆచారంలో ప్రధాన ద్వారానికి ఇష్టమైన దిశ.","dv_b":"చాలా మంది వాస్తు పాటించేవారు ఈ దిశ ద్వారం వద్దనుకుంటారు; నిపుణుడు పరిహారాలు చెప్పవచ్చు.",
+"dp_g":"దక్షిణ భారత నగరాల్లో తరచూ కనిపించినట్లు, తూర్పు లేదా ఉత్తరం వైపు ఫ్లాట్ల కంటే తక్కువ ధర.","dp_b":"చాలా మంది కొనుగోలుదారులు ఇదే అడుగుతారు కాబట్టి సాధారణంగా ధర ఎక్కువ.",
+"dr_g":"తిరిగి అమ్మడం సులభం: ఎక్కువ మంది కొనుగోలుదారులు ఇదే అడుగుతారు.","dr_b":"తక్కువ మంది దీన్ని అడుగుతారు, కాబట్టి అమ్మకానికి సమయం పట్టవచ్చు.",
+"bc_g":"కఠినమైన ఎండ తక్కువ, గదులు చల్లగా ఉంటాయి.","bc_b":"మధ్యాహ్నం వేడి ఎండ పడుతుంది; AC ఎక్కువ వాడాల్సి వస్తుంది.","bm_g":"గదుల్లోకి ఉదయం ఎండ.","bm_b":"ఉదయం ఎండ తక్కువ లేదా అసలు ఉండదు.",
+"be_g":"స్క్రీన్ పనికి స్థిరమైన వెలుతురు, మెరుపు తక్కువ.","be_b":"అప్పుడప్పుడు వాలు ఎండ నేరుగా లోపలికి పడుతుంది; స్క్రీన్ పనికి బ్లైండ్స్ పెట్టుకోండి.",
+"bw_g":"చలికాలం ఎండ గదులను వెచ్చగా ఉంచుతుంది.","bw_b":"చలికాలం ఎండ తక్కువ, కాబట్టి డిసెంబర్, జనవరిలో గదులు చల్లగా ఉంటాయి.",
+"brn_g":"ప్రధాన వర్షాకాలం వాన నుండి రక్షణ, బాల్కనీ పొడిగా ఉంటుంది.","brn_bne":"అక్టోబర్ నుండి డిసెంబర్ వరకు ఈశాన్య రుతుపవనాల వాన ఎదురుగా పడుతుంది.","brn_bsw":"నైరుతి రుతుపవనాల వాన ఎదురుగా పడుతుంది; బాల్కనీ తడుస్తుంది.",
+"bs_g":"మధ్యాహ్నం సముద్రపు గాలి తగులుతుంది.","bs_b":"సముద్రపు గాలికి దూరం.","bv_g":"ఈ వైపు తెరిచిన బాల్కనీలు వాస్తులో మంచివి.","bv_b":"ఈ వైపు తక్కువ తెరుచుకోవడాన్ని వాస్తు ఇష్టపడుతుంది.",
+"door_line":"{d} వైపు ద్వారం: {t}","balc_line":"{d} వైపు బాల్కనీ: {t}",
+"cmp_best":"మీకు అత్యంత సరిపోయేది: {n}","cmp_one":"{n}: {p}% సరిపోలిక","cmp_none":"మీ షార్ట్‌లిస్ట్ ఫ్లాట్లను పోల్చండి","best_match":"అత్యుత్తమ సరిపోలిక",
+"meta_no":"ఫ్లాట్ {no} (మొత్తం {n}), G+{t} టవర్‌లో {f}","meta_f":"G+{t} టవర్‌లో {f}","meta_dirs":"{d} వైపు ద్వారం, {b} వైపు బాల్కనీ","price_l":"₹{p} లక్షలు",
+"edit":"మార్చండి","remove":"తీసివేయండి","empty":"ఇంకా ఫ్లాట్లు లేవు. మీరు ఎంచుకుంటున్న వాటిని అంతస్తు, దిశతో జోడించండి.",
+"flat_lucky":"ఫ్లాట్ {no} మొత్తం {n}, మీ అదృష్ట మొత్తాల్లో ఒకటి.","flat_avoid":"ఫ్లాట్ {no} మొత్తం {n}, మీరు వద్దనుకునే మొత్తం.","flat_n":"ఫ్లాట్ {n}",
+"sf1":"టవర్ A","sf2":"టవర్ B","sf3":"టవర్ A, పై అంతస్తు","sf4":"టవర్ C, తోట ఉన్న ఫ్లాట్",
+"t_reset":"జవాబులు ఉదాహరణకు తిరిగి వచ్చాయి.","t_copied":"కాపీ అయింది. ఏ చాట్‌లోనైనా పేస్ట్ చేయండి.","t_nocopy":"ఇక్కడ కాపీ కుదరదు. WhatsAppలో పంపండి బటన్ వాడండి.","t_removed":"{n} తీసివేయబడింది.",
+"sh_h":"నా అంతస్తు, యూనిట్ ఎంపిక ({c}, G+{t} టవర్)","sh_best":"ఉత్తమ అంతస్తులు: {r}. ఉత్తమ ఎంపిక: {f}, {p}% సరిపోలిక.","sh_door":"ప్రధాన ద్వారం: {d}.","sh_any":"ఏ దిశైనా సరే","sh_then":"{a}, తర్వాత {b}",
+"sh_balc":"బాల్కనీ, కిటికీలు: {d}.","sh_lucky":"ఉత్తమ అంతస్తుల్లో అదృష్ట ఫ్లాట్లు (మొత్తం {l}): {list}.","sh_more":" ఇంకా మరిన్ని","sh_why":"ఎందుకు: {w}","sh_made":"ఫ్లోర్ & యూనిట్ పికర్‌తో తయారైంది",
+"c_blr":"బెంగళూరు","c_hyd":"హైదరాబాద్","c_chn":"చెన్నై","c_mum":"ముంబై","c_pune":"పుణె","c_koc":"కొచ్చి","c_vzg":"విశాఖపట్నం","c_amd":"అహ్మదాబాద్","c_kol":"కోల్‌కతా","c_del":"ఢిల్లీ NCR","c_jai":"జైపూర్","c_lko":"లక్నో",
+"c_oh":"ఇతర నగరం, వేడి","c_om":"ఇతర నగరం, మితమైన వాతావరణం","c_oc":"ఇతర నగరం, చలికాలం చలి","c_other":"ఇతర నగరం",
+"w_elder":"వృద్ధులు","w_wheel":"మెట్లు ఎక్కలేనివారు","w_kids":"చిన్న పిల్లలు","w_pets":"పెంపుడు జంతువులు","w_wfh":"ఇంటి నుండి పని",
+"p_cool":"చల్లని ఇల్లు","p_quiet":"ప్రశాంతత","p_air":"వెలుతురు, గాలి","p_view":"దృశ్యం","p_budget":"తక్కువ ధర","p_resale":"తిరిగి అమ్మే విలువ","p_mosq":"తక్కువ దోమలు","p_priv":"గోప్యత, భద్రత","p_garden":"తోట లేదా టెర్రస్"}},
+"kn":{"name":"ಕನ್ನಡ","en":"Kannada","short":"ಕ","loc":"kn-IN","ui":{
+"app":"ಫ್ಲೋರ್ & ಯೂನಿಟ್ ಪಿಕರ್","sub":"ಫ್ಲೋರ್ & ಯೂನಿಟ್ ಪಿಕರ್","lang_h":"ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ","where_a":"ನಿಮ್ಮ ವಿವರ ಬದಲಿಸಿ",
+"notes_p":"ಯಾವ ಮಹಡಿ, ಯಾವ ಫ್ಲ್ಯಾಟ್ ಸಂಖ್ಯೆ, ಯಾವ ದಿಕ್ಕು ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಸೂಕ್ತ? ಕೆಲವು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ; ಪ್ರತಿ ಮಹಡಿ, ಫ್ಲ್ಯಾಟ್, ದಿಕ್ಕಿಗೆ ಕಾರಣಗಳೊಂದಿಗೆ ಹೊಂದಾಣಿಕೆ ಅಂಕ ಸಿಗುತ್ತದೆ.",
+"fb_floor":"ಮಹಡಿ","ft_floor":"12 ಅಂಶಗಳನ್ನು ತೂಗುತ್ತದೆ: ವಿದ್ಯುತ್ ಕಡಿತದಲ್ಲಿ ಮೆಟ್ಟಿಲು, ರಸ್ತೆ ಶಬ್ದ, ಬೆಳಕು ಮತ್ತು ಗಾಳಿ, ಛಾವಣಿ ಶಾಖ, ತೇವ, ಖಾಸಗಿತನ, ಸೊಳ್ಳೆ, ಫ್ಲೋರ್-ರೈಸ್ ವೆಚ್ಚ, ಮರುಮಾರಾಟ ಇತ್ಯಾದಿ.",
+"fb_num":"ಯೂನಿಟ್","ft_num":"ನಿಮ್ಮ ಕಟ್ಟಡದ ಸಂಖ್ಯಾ ಕ್ರಮದಲ್ಲಿ ಪ್ರತಿ ಫ್ಲ್ಯಾಟ್ ಸಂಖ್ಯೆಯ ಮೊತ್ತ ಲೆಕ್ಕಿಸಿ, ನಿಮ್ಮ ಅದೃಷ್ಟ ಸಂಖ್ಯೆ ಬರುವ ಫ್ಲ್ಯಾಟ್‌ಗಳನ್ನು ತೋರಿಸುತ್ತದೆ.",
+"fb_face":"ದಿಕ್ಕು","ft_face":"ಮುಖ್ಯ ಬಾಗಿಲು (ವಾಸ್ತು, ಬೆಲೆ, ಮರುಮಾರಾಟ) ಮತ್ತು ಬಾಲ್ಕನಿ (ಬಿಸಿಲು, ಶಾಖ, ಮುಂಗಾರು ಮಳೆ, ಸಮುದ್ರದ ಗಾಳಿ) ಬೇರೆ ಬೇರೆಯಾಗಿ ಅಂಕ ಪಡೆಯುತ್ತವೆ.",
+"fb_cmp":"ಹೋಲಿಕೆ","ft_cmp":"ನಿಮ್ಮ ಆಯ್ಕೆ ಪಟ್ಟಿಯ ಪ್ರತಿ ಫ್ಲ್ಯಾಟ್‌ಗೆ ಒಂದು ಹೊಂದಾಣಿಕೆ ಅಂಕ.",
+"fb_note":"ಗಮನಿಸಿ","ft_note":"ಬಿಸಿಲು ಮತ್ತು ಮುಂಗಾರು ದಿಕ್ಕುಗಳು ಇಡೀ ಭಾರತಕ್ಕೆ ಸಾಮಾನ್ಯ. ವಾಸ್ತು ಅಂಶಗಳು ಸಾಮಾನ್ಯ ಪದ್ಧತಿಯಂತೆ.",
+"cta_h":"ಇವು ಉದಾಹರಣೆ ಉತ್ತರಗಳು","cta_p":"ನಿಮ್ಮ ಕುಟುಂಬದ ವಿವರ ತುಂಬಿ, ನಿಮಗೆ ಸೂಕ್ತವಾದ ಮಹಡಿ, ಫ್ಲ್ಯಾಟ್ ಸಂಖ್ಯೆ ಮತ್ತು ದಿಕ್ಕು ನೋಡಿ.","cta_btn":"ನಿಮ್ಮ ವಿವರ ತುಂಬಿ",
+"mine_p":"ನಿಮ್ಮ ವಿವರಗಳ ಆಧಾರದಲ್ಲಿ.","mine_btn":"ವಿವರ ಬದಲಿಸಿ",
+"tab_you":"ನನ್ನ ವಿವರ","tab_floor":"ಮಹಡಿ","tab_facing":"ದಿಕ್ಕು","tab_compare":"ಹೋಲಿಕೆ",
+"you_h":"ನಿಮ್ಮ ಕುಟುಂಬ ಮತ್ತು ಕಟ್ಟಡ","you_lede":"ಪ್ರತಿ ಉತ್ತರದಿಂದ ಫಲಿತಾಂಶ ತಕ್ಷಣ ಬದಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಉತ್ತರಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.",
+"l_city":"ನಗರ","l_floors":"ನೆಲದ ಮೇಲಿನ ಮಹಡಿಗಳು","s_floors":"G+14 ಟವರ್‌ನಲ್ಲಿ 15 ಹಂತಗಳಿರುತ್ತವೆ","a_fewer":"ಕಡಿಮೆ ಮಹಡಿ","a_more":"ಹೆಚ್ಚು ಮಹಡಿ",
+"l_road":"ಜನದಟ್ಟಣೆಯ ರಸ್ತೆಯ ಪಕ್ಕವೇ?","s_road":"ಮುಖ್ಯ ರಸ್ತೆ, ಹೆದ್ದಾರಿ ಅಥವಾ ಮೆಟ್ರೋ ಮಾರ್ಗ","yes":"ಹೌದು","no":"ಇಲ್ಲ",
+"l_backup":"ಲಿಫ್ಟ್‌ಗಳಿಗೆ ಪವರ್ ಬ್ಯಾಕಪ್ ಇದೆಯೇ?","b_full":"ಎಲ್ಲ ಲಿಫ್ಟ್","b_part":"ಕೆಲವು, ಅಥವಾ ಗೊತ್ತಿಲ್ಲ",
+"h_who":"ಇಲ್ಲಿ ಯಾರು ವಾಸಿಸುತ್ತಾರೆ","h_want":"ಯಾವುದು ಮುಖ್ಯ","hint_want":"ಸ್ಪಷ್ಟ ಫಲಿತಾಂಶಕ್ಕೆ ಮೂರರವರೆಗೆ ಆಯ್ಕೆಮಾಡಿ.",
+"h_vastu":"ವಾಸ್ತು","l_vastu":"ವಾಸ್ತು ಎಷ್ಟು ಮುಖ್ಯ?","v0":"ಇಲ್ಲವೇ ಇಲ್ಲ","v1":"ಸ್ವಲ್ಪ","v2":"ಕಟ್ಟುನಿಟ್ಟಾಗಿ",
+"h_rise":"ಫ್ಲೋರ್-ರೈಸ್ ಶುಲ್ಕ","l_rate":"ಪ್ರತಿ ಮಹಡಿಯ ದರ","s_rate":"ಪ್ರತಿ ಚದರ ಅಡಿಗೆ ₹, ಬೆಲೆ ಪಟ್ಟಿಯಿಂದ","l_start":"ಯಾವ ಮಹಡಿಯಿಂದ ಶುಲ್ಕ","s_start":"ನೆಲ ಮಹಡಿಗೆ 0","l_size":"ಫ್ಲ್ಯಾಟ್ ಗಾತ್ರ","s_size":"ಚದರ ಅಡಿ, ಬಿಲ್ಡರ್ ಲೆಕ್ಕದಂತೆ",
+"rise_ex":"ಈ ಅಂಕಿಗಳಿಂದ {f}: {x} ಹೆಚ್ಚುವರಿ; ಮೇಲಿನ ಮಹಡಿ: {y}. ಮೇಲಿನ ಪ್ರತಿ ಮಹಡಿಗೆ ಒಂದು ಹಂತ ಹೆಚ್ಚು.","rise_no":"ಫ್ಲೋರ್-ರೈಸ್ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಎಲ್ಲ ಮಹಡಿಗಳ ಬೆಲೆ ಒಂದೇ.",
+"h_num":"ಫ್ಲ್ಯಾಟ್ ಸಂಖ್ಯೆ ಮತ್ತು ಸಂಖ್ಯಾಶಾಸ್ತ್ರ","l_style":"ಫ್ಲ್ಯಾಟ್ ಸಂಖ್ಯೆ ಹೇಗೆ ಬರೆಯುತ್ತಾರೆ?","s_style":"3ನೇ ಮಹಡಿಯ ಯೂನಿಟ್ 4 ಹೀಗೆ ಬರೆಯುತ್ತಾರೆ",
+"st_uf":"ಮೊದಲು ಯೂನಿಟ್, ನಂತರ ಮಹಡಿ","st_fu":"ಮೊದಲು ಮಹಡಿ, ನಂತರ ಯೂನಿಟ್","st_fu2":"ಮಹಡಿ, ನಂತರ 2 ಅಂಕಿಯ ಯೂನಿಟ್",
+"l_units":"ಪ್ರತಿ ಮಹಡಿಯ ಫ್ಲ್ಯಾಟ್‌ಗಳು","a_ufewer":"ಮಹಡಿಗೆ ಕಡಿಮೆ ಫ್ಲ್ಯಾಟ್","a_umore":"ಮಹಡಿಗೆ ಹೆಚ್ಚು ಫ್ಲ್ಯಾಟ್",
+"l_luckyT":"ಅದೃಷ್ಟ ಮೊತ್ತಗಳು","s_luckyT":"ಸಂಖ್ಯಾಶಾಸ್ತ್ರ ಸಂಖ್ಯೆಗಳು, ಉದಾ. 1, 5","l_avoidT":"ಬೇಡದ ಮೊತ್ತಗಳು","s_avoidT":"ಉದಾ. 4, 8",
+"l_skip":"ನೀವು ತೆಗೆದುಕೊಳ್ಳದ ಮಹಡಿಗಳು","s_skip":"ಉದಾ. 4, 13","l_lucky":"ಅದೃಷ್ಟ ಮಹಡಿ ಸಂಖ್ಯೆಗಳು","s_lucky":"ಆ ಮಹಡಿಗಳಿಗೆ ಸ್ವಲ್ಪ ಆದ್ಯತೆ",
+"hint_num":"ಫ್ಲ್ಯಾಟ್‌ನ ಮೊತ್ತ ಎಂದರೆ ಸಂಖ್ಯೆಯ ಅಂಕಿಗಳನ್ನು ಒಂದೇ ಅಂಕಿ ಉಳಿಯುವವರೆಗೆ ಕೂಡುವುದು: 103 ಎಂದರೆ 1+0+3 = 4, 98 ಎಂದರೆ 9+8 = 17, ನಂತರ 1+7 = 8. ಅಂಕಿಗಳ ಕ್ರಮ ಮೊತ್ತವನ್ನು ಬದಲಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಕಟ್ಟಡ ಹೇಗೆ ಸಂಖ್ಯೆ ಕೊಟ್ಟರೂ 43 ಮತ್ತು 34 ಎರಡೂ 7 ಆಗುತ್ತವೆ.",
+"btn_see":"ನನ್ನ ಉತ್ತಮ ಮಹಡಿ ನೋಡಿ","btn_reset":"ಉದಾಹರಣೆಗೆ ಮರಳಿ",
+"tower_a":"ಟವರ್ ಚಿತ್ರ; ಪ್ರತಿ ಮಹಡಿಯ ಬಣ್ಣ ಅದು ನಿಮಗೆ ಎಷ್ಟು ಸೂಕ್ತ ಎಂದು ತೋರಿಸುತ್ತದೆ. ಕಾರಣ ನೋಡಲು ಮಹಡಿಯ ಮೇಲೆ ಒತ್ತಿ.",
+"band_best":"ಅತ್ಯುತ್ತಮ","band_good":"ಉತ್ತಮ","band_okay":"ಪರವಾಗಿಲ್ಲ","band_weak":"ದುರ್ಬಲ","band_skip":"ಬಿಟ್ಟದ್ದು",
+"h_lucky":"ನಿಮ್ಮ ಅದೃಷ್ಟ ಮೊತ್ತದ ಫ್ಲ್ಯಾಟ್‌ಗಳು","ns_best":"ಉತ್ತಮ ಮಹಡಿಗಳಲ್ಲಿ","ns_all":"ಇಡೀ ಟವರ್",
+"l_check":"ಯಾವುದೇ ಫ್ಲ್ಯಾಟ್ ಸಂಖ್ಯೆ ಪರಿಶೀಲಿಸಿ","s_check":"ಬಿಲ್ಡರ್ ಬರೆದಂತೆಯೇ ಟೈಪ್ ಮಾಡಿ","h_ask":"ಬಿಲ್ಡರ್‌ರನ್ನು ಕೇಳಿ",
+"btn_copy":"ನನ್ನ ಫಲಿತಾಂಶ ಕಾಪಿ ಮಾಡಿ","btn_wa":"WhatsAppನಲ್ಲಿ ಕಳುಹಿಸಿ",
+"view_door":"ಮುಖ್ಯ ಬಾಗಿಲು","view_balc":"ಬಾಲ್ಕನಿ ಮತ್ತು ಕಿಟಕಿಗಳು",
+"rose_a":"ಎಂಟು ದಿಕ್ಕುಗಳ ದಿಕ್ಸೂಚಿ; ಪ್ರತಿ ದಿಕ್ಕಿನ ಬಣ್ಣ ಅದು ನಿಮಗೆ ಎಷ್ಟು ಸೂಕ್ತ ಎಂದು ತೋರಿಸುತ್ತದೆ. ಕಾರಣ ನೋಡಲು ದಿಕ್ಕಿನ ಮೇಲೆ ಒತ್ತಿ.",
+"hint_rose":"ಒಂದು ದಳ ಅಥವಾ ಸಾಲಿನ ಮೇಲೆ ಒತ್ತಿ. ಚುಕ್ಕೆಗಳ ಕಮಾನು ಸೂರ್ಯನ ದಾರಿ: ಸೂರ್ಯ ಪೂರ್ವದಲ್ಲಿ ಉದಯಿಸಿ ಪಶ್ಚಿಮದಲ್ಲಿ ಮುಳುಗುತ್ತಾನೆ, ಭಾರತದಲ್ಲಿ ವರ್ಷದ ಹೆಚ್ಚಿನ ಸಮಯ ದಕ್ಷಿಣದ ಕಡೆಯಿಂದ ಸಾಗುತ್ತಾನೆ.",
+"h_mean":"“ದಿಕ್ಕು” ಎಂದರೇನು","mean1b":"ಮುಖ್ಯ ಬಾಗಿಲಿನ ದಿಕ್ಕು:","mean1":"ಬಾಗಿಲಲ್ಲಿ ನಿಂತು ಹೊರಗೆ ನೋಡಿ. ನೀವು ನೋಡುವ ದಿಕ್ಕನ್ನೇ ಬಿಲ್ಡರ್‌ಗಳು ಮತ್ತು ಜಾಹೀರಾತುಗಳು ಫ್ಲ್ಯಾಟ್‌ನ ದಿಕ್ಕು ಎನ್ನುತ್ತವೆ.",
+"mean2b":"ಬಾಲ್ಕನಿಯ ದಿಕ್ಕು:","mean2":"ಬಾಲ್ಕನಿ ಮತ್ತು ಹಾಲ್ ಕಿಟಕಿಗಳಿಂದ ಹೊರಗೆ ನೋಡುವ ದಿಕ್ಕು. ಬಿಸಿಲು, ಶಾಖ ಮತ್ತು ಮಳೆ ಇದರಿಂದಲೇ ನಿರ್ಧಾರವಾಗುತ್ತದೆ.",
+"hint_face":"ಬಿಸಿಲು ಮತ್ತು ಮುಂಗಾರು ದಿಕ್ಕುಗಳು ಇಡೀ ಭಾರತಕ್ಕೆ ಸಾಮಾನ್ಯ. ವಾಸ್ತು ಅಂಶಗಳು ಸಾಮಾನ್ಯ ಪದ್ಧತಿಯಂತೆ; ನಿಮ್ಮ ವಾಸ್ತು ತಜ್ಞರ ಅಭಿಪ್ರಾಯ ಬೇರೆ ಇರಬಹುದು.",
+"cmp_lede":"ನೀವು ಆಯ್ಕೆ ಮಾಡುತ್ತಿರುವ ಫ್ಲ್ಯಾಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ. ನಿಮ್ಮ ಉತ್ತರಗಳ ಆಧಾರದಲ್ಲಿ ಪ್ರತಿ ಫ್ಲ್ಯಾಟ್‌ಗೆ ಮಹಡಿ, ಫ್ಲ್ಯಾಟ್ ಸಂಖ್ಯೆ, ಬಾಗಿಲು ಮತ್ತು ಬಾಲ್ಕನಿಯಿಂದ ಒಂದು ಹೊಂದಾಣಿಕೆ ಅಂಕ ಸಿಗುತ್ತದೆ.","cmp_ex":"ಇವು ಉದಾಹರಣೆ ಫ್ಲ್ಯಾಟ್‌ಗಳು. ಬದಲಿಸಿ ಅಥವಾ ತೆಗೆಯಿರಿ.",
+"cf_add":"ಫ್ಲ್ಯಾಟ್ ಸೇರಿಸಿ","cf_edit":"ಫ್ಲ್ಯಾಟ್ ಬದಲಿಸಿ","cf_name":"ಹೆಸರು","cf_floor":"ಮಹಡಿ","cf_floor_s":"ನೆಲ ಮಹಡಿಗೆ 0","cf_unit":"ಆ ಮಹಡಿಯ ಯೂನಿಟ್","cf_unit_s":"ಐಚ್ಛಿಕ, ಮೊತ್ತಕ್ಕಾಗಿ",
+"cf_of":"ಟವರ್ ಎತ್ತರ","cf_of_s":"ನೆಲದ ಮೇಲಿನ ಮಹಡಿಗಳು","cf_door":"ಮುಖ್ಯ ಬಾಗಿಲಿನ ದಿಕ್ಕು","cf_balc":"ಬಾಲ್ಕನಿಯ ದಿಕ್ಕು","cf_price":"ಬೆಲೆ, ₹ ಲಕ್ಷ","cf_price_s":"ಐಚ್ಛಿಕ","cf_save":"ಫ್ಲ್ಯಾಟ್ ಉಳಿಸಿ","cf_cancel":"ರದ್ದುಮಾಡಿ",
+"undo":"ಹಿಂಪಡೆಯಿರಿ","ad_a":"ಜಾಹೀರಾತು","ad_tag":"ಜಾಹೀರಾತು","ad_txt":"ಬ್ಯಾನರ್ ಜಾಹೀರಾತು ಸ್ಥಳ, 320 × 50",
+"floor_n":"{o} ಮಹಡಿ","ground_floor":"ನೆಲ ಮಹಡಿ","ground_o":"ನೆಲ","rng":"{a} – {b} ಮಹಡಿಗಳು",
+"title_range":"ನಿಮಗೆ ಉತ್ತಮ ಮಹಡಿಗಳು: {a} – {b}","title_one":"ನಿಮಗೆ ಉತ್ತಮ ಮಹಡಿ: {f}",
+"f_lede":"ಉತ್ತಮ ಆಯ್ಕೆ: G+{t} ಟವರ್‌ನ {f}, {p}% ಹೊಂದಾಣಿಕೆ. ಯಾವ ಮಹಡಿಯೂ ಎಲ್ಲದರಲ್ಲೂ ಸರಿ ಇರುವುದಿಲ್ಲ; ನೀವು ಕೇಳಿದ್ದರಲ್ಲಿ ಇದು ಕನಿಷ್ಠ ರಾಜಿ ಮಾಡುತ್ತದೆ.",
+"rise_here":"ಈ ಮಹಡಿಯ ಫ್ಲೋರ್-ರೈಸ್:","rise_extra":"{x} ಹೆಚ್ಚುವರಿ","rise_none":"ಇಲ್ಲ","a_down":"ಒಂದು ಮಹಡಿ ಕೆಳಗೆ","a_up":"ಒಂದು ಮಹಡಿ ಮೇಲೆ",
+"match":"{b}, {p}% ಹೊಂದಾಣಿಕೆ","nothing":"ಇಲ್ಲಿ ವಿಶೇಷ ಒಳಿತು ಕೆಡುಕು ಇಲ್ಲ.","svg_best":"ಉತ್ತಮ","lakh":"ಲಕ್ಷ","crore":"ಕೋಟಿ",
+"fa_g0":"ನೇರವಾಗಿ ಒಳಗೆ, ಲಿಫ್ಟ್ ಬೇಕಿಲ್ಲ.","fa_g":"ವಿದ್ಯುತ್ ಕಡಿತ ಅಥವಾ ಲಿಫ್ಟ್ ಕೆಟ್ಟಾಗ ಮೆಟ್ಟಿಲಿನಿಂದ ಸುಲಭವಾಗಿ ತಲುಪಬಹುದು.","fa_bf":"ಲಿಫ್ಟ್ ದುರಸ್ತಿಯಲ್ಲಿದ್ದಾಗ ತುಂಬಾ ಮೆಟ್ಟಿಲು ಹತ್ತಬೇಕು.","fa_bp":"ವಿದ್ಯುತ್ ಕಡಿತದಲ್ಲಿ ತುಂಬಾ ಮೆಟ್ಟಿಲು ಹತ್ತಬೇಕು, ಲಿಫ್ಟ್‌ಗಳಿಗೆ ಬ್ಯಾಕಪ್ ಇಲ್ಲದಿರಬಹುದು.",
+"fk_g":"ಕಡಿಮೆ ಎತ್ತರದ ಬಾಲ್ಕನಿ ಹೆಚ್ಚು ಸುರಕ್ಷಿತ ಅನಿಸುತ್ತದೆ, ಆಟದ ಮೈದಾನ ಹತ್ತಿರ.","fk_b":"ಎತ್ತರದ ಬಾಲ್ಕನಿ: ಮಕ್ಕಳಿಗೆ ಸುರಕ್ಷಿತ ಗ್ರಿಲ್ ಮತ್ತು ಕಿಟಕಿ ಬೀಗ ಕಡ್ಡಾಯ.",
+"fq_gr":"ರಸ್ತೆ ಶಬ್ದ ಮತ್ತು ಧೂಳು ಕಡಿಮೆಯಾಗುವಷ್ಟು ಎತ್ತರ.","fq_gc":"ಗೇಟ್, ಪಾರ್ಕಿಂಗ್ ಮತ್ತು ಆಟದ ಮೈದಾನದ ಶಬ್ದದಿಂದ ದೂರ.","fq_br":"ವಾಹನ ಶಬ್ದ ಮತ್ತು ರಸ್ತೆ ಧೂಳಿಗೆ ಹತ್ತಿರ.","fq_bc":"ಗೇಟ್, ಪಾರ್ಕಿಂಗ್ ಮತ್ತು ಆಟದ ಮೈದಾನದ ಶಬ್ದ ಕೇಳುತ್ತದೆ.",
+"fv_g":"ಸುತ್ತಮುತ್ತಲಿನ ತೆರೆದ ನೋಟ.","fv_b":"ನೋಟ ಹೆಚ್ಚಾಗಿ ಕಾಂಪೌಂಡ್ ಗೋಡೆ ಮತ್ತು ಪಕ್ಕದ ಕಟ್ಟಡಗಳು.",
+"fair_g":"ಸುತ್ತಲಿನ ಕಡಿಮೆ ಎತ್ತರದ ಕಟ್ಟಡಗಳ ಛಾವಣಿಗಿಂತ ಮೇಲೆ, ಆದ್ದರಿಂದ ಹೆಚ್ಚು ಬೆಳಕು ಮತ್ತು ಗಾಳಿ.","fair_b":"ಪಕ್ಕದ ಕಟ್ಟಡಗಳು ಮತ್ತು ಮರಗಳು ಬೆಳಕು, ಗಾಳಿಯನ್ನು ತಡೆಯಬಹುದು.",
+"fm_g":"ಈ ಎತ್ತರದಲ್ಲಿ ಸೊಳ್ಳೆ ಕಡಿಮೆ ಎಂದು ನಿವಾಸಿಗಳು ಹೆಚ್ಚಾಗಿ ಹೇಳುತ್ತಾರೆ.","fm_b":"ನೆಲದ ಹತ್ತಿರ ಸೊಳ್ಳೆ ಹೆಚ್ಚು.",
+"fc_g":"ನೇರವಾಗಿ ಮೇಲೆ ಬಿಸಿಲಿಗೆ ಕಾಯುವ ಛಾವಣಿ ಇಲ್ಲ.","fc_b":"ನೇರವಾಗಿ ಛಾವಣಿಯ ಕೆಳಗೆ; ಬೇಸಿಗೆ ಮಧ್ಯಾಹ್ನ ಅದು ತುಂಬಾ ಬಿಸಿಯಾಗುತ್ತದೆ.",
+"fp_g":"ಹೊರಗಿನವರು ಒಳಗೆ ನೋಡಲಾಗದು, ಕಳ್ಳರಿಗೂ ಕಷ್ಟ.","fp_b0":"ನಡಿಗೆ ದಾರಿ ಮತ್ತು ಆವರಣ ನಿಮ್ಮ ಕಿಟಕಿಯ ಹೊರಗೇ.","fp_b1":"ಹೊರಗಿನವರು ಒಳಗೆ ನೋಡುವಷ್ಟು ಕಡಿಮೆ ಎತ್ತರ.",
+"fd_g":"ನೆಲದ ತೇವ ಮತ್ತು ಛಾವಣಿ ಸೋರಿಕೆಯಿಂದ ದೂರ.","fd_b0":"ನೆಲ ಮಹಡಿಯ ಗೋಡೆಗಳಿಗೆ ಮಣ್ಣಿನಿಂದ ತೇವ ಬರಬಹುದು, ಭಾರೀ ಮಳೆಯಲ್ಲಿ ನೀರು ನಿಲ್ಲಬಹುದು.","fd_bt":"ಜಲನಿರೋಧಕ ಸರಿಯಾಗಿಲ್ಲದಿದ್ದರೆ ಛಾವಣಿ ಸೋರಿಕೆ ಮೊದಲು ಮೇಲಿನ ಮಹಡಿಯಲ್ಲೇ ಕಾಣುತ್ತದೆ.",
+"fb_gs":"ಕಡಿಮೆ ಫ್ಲೋರ್-ರೈಸ್ ಶುಲ್ಕ: {x}.","fb_gn":"ಈ ಮಹಡಿಗೆ ಫ್ಲೋರ್-ರೈಸ್ ಶುಲ್ಕ ಇಲ್ಲ.","fb_b":"ಫ್ಲೋರ್-ರೈಸ್‌ನಿಂದ ಬೆಲೆಗೆ {x} ಸೇರುತ್ತದೆ.",
+"fr_g":"ಮಾರುವಾಗ ಮಧ್ಯದ ಮಹಡಿಗಳಿಗೆ ಖರೀದಿದಾರರು ಬೇಗ ಸಿಗುತ್ತಾರೆ.","fr_b0":"ನೆಲ ಮಹಡಿ ಫ್ಲ್ಯಾಟ್‌ಗಳನ್ನು ಕಡಿಮೆ ಜನ ಹುಡುಕುತ್ತಾರೆ, ಮಾರಾಟಕ್ಕೆ ಸಮಯ ಹಿಡಿಯಬಹುದು.","fr_bt":"ಮೇಲಿನ ಮಹಡಿ ಫ್ಲ್ಯಾಟ್‌ಗಳನ್ನು ಕಡಿಮೆ ಜನ ಹುಡುಕುತ್ತಾರೆ, ಮಾರಾಟಕ್ಕೆ ಸಮಯ ಹಿಡಿಯಬಹುದು.",
+"fg_g0":"ನೆಲ ಮಹಡಿ ಫ್ಲ್ಯಾಟ್‌ಗಳಿಗೆ ಕೆಲವೊಮ್ಮೆ ಖಾಸಗಿ ಉದ್ಯಾನ ಸಿಗುತ್ತದೆ; ಬಿಲ್ಡರ್‌ರನ್ನು ಕೇಳಿ.","fg_gt":"ಮೇಲಿನ ಮಹಡಿ ಫ್ಲ್ಯಾಟ್‌ಗಳಿಗೆ ಕೆಲವೊಮ್ಮೆ ಟೆರೇಸ್ ಹಕ್ಕು ಸಿಗುತ್ತದೆ; ಬಿಲ್ಡರ್‌ರನ್ನು ಕೇಳಿ.","fg_b":"ಈ ಮಹಡಿಯಲ್ಲಿ ಖಾಸಗಿ ಉದ್ಯಾನ ಅಥವಾ ಟೆರೇಸ್ ಇಲ್ಲ.",
+"lucky_floor":"ನಿಮ್ಮ ಅದೃಷ್ಟ ಸಂಖ್ಯೆಗಳಲ್ಲಿ ಒಂದು.","skip_floor":"ನೀವು ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ ಎಂದ ಮಹಡಿ ಸಂಖ್ಯೆ.",
+"ask_rate":"ಫ್ಲೋರ್-ರೈಸ್ ಕಾರ್ಪೆಟ್ ಏರಿಯಾ ಮೇಲೆಯೋ ಸೂಪರ್ ಬಿಲ್ಟ್-ಅಪ್ ಏರಿಯಾ ಮೇಲೆಯೋ, ಮತ್ತು ನಿಖರವಾಗಿ ಯಾವ ಮಹಡಿಯಿಂದ?","ask_norate":"ಫ್ಲೋರ್-ರೈಸ್ ಶುಲ್ಕ ಇದೆಯೇ? ಬೆಲೆ ಪಟ್ಟಿಯೊಂದಿಗೆ ಲಿಖಿತವಾಗಿ ಕೇಳಿ.",
+"ask_lifts":"ಪ್ರತಿ ಟವರ್‌ಗೆ ಎಷ್ಟು ಲಿಫ್ಟ್‌ಗಳಿವೆ, ಎಲ್ಲವೂ ಜನರೇಟರ್ ಬ್ಯಾಕಪ್‌ನಲ್ಲಿ ಓಡುತ್ತವೆಯೇ?","ask_water":"ನೀರು ಓವರ್‌ಹೆಡ್ ಟ್ಯಾಂಕ್‌ನಿಂದ ಗುರುತ್ವದಿಂದ ಬರುತ್ತದೆಯೇ? ಬೂಸ್ಟರ್ ಪಂಪ್ ಇಲ್ಲದಿದ್ದರೆ ಟ್ಯಾಂಕ್‌ನ ಕೆಳಗಿನ ಮಹಡಿಗಳಿಗೆ ಒತ್ತಡ ಕಡಿಮೆ ಇರಬಹುದು.",
+"ask_roof":"ಛಾವಣಿಯ ಮೇಲೆ ಯಾವ ಜಲನಿರೋಧಕ ಮತ್ತು ಶಾಖ ನಿರೋಧಕ ಇದೆ, ಟೆರೇಸ್ ಯಾರು ಬಳಸಬಹುದು?","ask_plinth":"ಪ್ಲಿಂತ್ ರಸ್ತೆಗಿಂತ ಎಷ್ಟು ಎತ್ತರ, ಭಾರೀ ಮಳೆಯಲ್ಲಿ ಇಲ್ಲಿ ಎಂದಾದರೂ ನೀರು ನಿಂತಿತ್ತೇ?",
+"ask_road":"ಯಾವ ಫ್ಲ್ಯಾಟ್‌ಗಳು ರಸ್ತೆಯ ಕಡೆ ಇವೆ, ಆ ಕಿಟಕಿಗಳಿಗೆ ಡಬಲ್ ಗ್ಲೇಜಿಂಗ್ ಹಾಕಬಹುದೇ?","ask_kids":"ಬಾಲ್ಕನಿ ರೇಲಿಂಗ್ ಎಷ್ಟು ಎತ್ತರ, ಸುರಕ್ಷಾ ಗ್ರಿಲ್ ಹಾಕಲು ಅನುಮತಿ ಇದೆಯೇ?",
+"ask_fire":"ಅಗ್ನಿ ಮೆಟ್ಟಿಲುಗಳು ಎಲ್ಲಿವೆ, ಮೇಲಿನ ಮಹಡಿಗಳಿಗೆ ರೆಫ್ಯೂಜ್ ಏರಿಯಾ ಇದೆಯೇ?","ask_next":"ಪಕ್ಕದಲ್ಲಿ ಎತ್ತರದ ಕಟ್ಟಡ ಬಂದು ಈ ಮಹಡಿಯ ಬೆಳಕು ಅಥವಾ ನೋಟ ತಡೆಯುವ ಸಾಧ್ಯತೆ ಇದೆಯೇ?",
+"n_style":"ಸಂಖ್ಯಾ ಕ್ರಮ: {s}, ಆದ್ದರಿಂದ {f}ಯ ಯೂನಿಟ್ 4 = {n}.","n_lucky":"ಅದೃಷ್ಟ ಮೊತ್ತಗಳು: {l}.","n_nolucky":"ಇನ್ನೂ ಅದೃಷ್ಟ ಮೊತ್ತ ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ.","n_avoid":"ಬೇಡದವು: {a}.","n_change":"ಬದಲಿಸಿ",
+"n_on":"{f}ಯ ಫ್ಲ್ಯಾಟ್‌ಗಳು","n_total":"ಮೊತ್ತ {n}","n_tag_l":"ಅದೃಷ್ಟ","n_tag_a":"ಬೇಡ",
+"n_add":"ಯಾವ ಫ್ಲ್ಯಾಟ್‌ಗಳು ಹೊಂದುತ್ತವೆ ಎಂದು ನೋಡಲು “ನನ್ನ ವಿವರ” ಟ್ಯಾಬ್‌ನಲ್ಲಿ “ಫ್ಲ್ಯಾಟ್ ಸಂಖ್ಯೆ ಮತ್ತು ಸಂಖ್ಯಾಶಾಸ್ತ್ರ” ಅಡಿಯಲ್ಲಿ ನಿಮ್ಮ ಅದೃಷ್ಟ ಮೊತ್ತಗಳನ್ನು ತುಂಬಿ.",
+"n_hits_best":"ಉತ್ತಮ ಮಹಡಿಗಳಲ್ಲಿ ({r}) ಮೊತ್ತ {l} ಬರುವ ಫ್ಲ್ಯಾಟ್‌ಗಳು: {n}. ಮಹಡಿ ನೋಡಲು ಒಂದರ ಮೇಲೆ ಒತ್ತಿ.","n_hits_all":"ಟವರ್‌ನಲ್ಲಿ ಮೊತ್ತ {l} ಬರುವ ಫ್ಲ್ಯಾಟ್‌ಗಳು: {n}. ಮಹಡಿ ನೋಡಲು ಒಂದರ ಮೇಲೆ ಒತ್ತಿ.",
+"n_more":"ಇನ್ನೂ {n}.","n_none_best":"ನಿಮ್ಮ ಉತ್ತಮ ಮಹಡಿಗಳಲ್ಲಿ ಯಾವ ಫ್ಲ್ಯಾಟ್‌ನ ಮೊತ್ತವೂ {l} ಅಲ್ಲ. ಇಡೀ ಟವರ್ ನೋಡಿ.","n_none_all":"ಟವರ್‌ನಲ್ಲಿ ಯಾವ ಫ್ಲ್ಯಾಟ್‌ನ ಮೊತ್ತವೂ {l} ಅಲ್ಲ.","or":" ಅಥವಾ ",
+"chip_a":"ಫ್ಲ್ಯಾಟ್ {no}, {f}, ಮೊತ್ತ {n}","then":", ನಂತರ ","c_bad":"ಅಂಕಿಗಳಿರುವ ಸಂಖ್ಯೆ ಟೈಪ್ ಮಾಡಿ, ಉದಾ. 1203.","c_total":"ಮೊತ್ತ {n}:",
+"c_lucky":"ನಿಮ್ಮ ಅದೃಷ್ಟ ಮೊತ್ತಗಳಲ್ಲಿ ಒಂದು.","c_avoid":"ನೀವು ಬೇಡ ಎನ್ನುವ ಮೊತ್ತ.","c_not":"ನಿಮ್ಮ ಅದೃಷ್ಟ ಮೊತ್ತ ಅಲ್ಲ.","c_none":"ಹೋಲಿಸಲು “ನನ್ನ ವಿವರ” ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಅದೃಷ್ಟ ಮೊತ್ತ ತುಂಬಿ.",
+"d_N":"ಉತ್ತರ","d_NE":"ಈಶಾನ್ಯ","d_E":"ಪೂರ್ವ","d_SE":"ಆಗ್ನೇಯ","d_S":"ದಕ್ಷಿಣ","d_SW":"ನೈಋತ್ಯ","d_W":"ಪಶ್ಚಿಮ","d_NW":"ವಾಯುವ್ಯ",
+"face_title":"{d} ಮುಖದ ಬಾಗಿಲು, {b} ಮುಖದ ಬಾಲ್ಕನಿ","face_any":"ಯಾವ ದಿಕ್ಕಿನ ಬಾಗಿಲಾದರೂ ಸರಿ, {b} ಮುಖದ ಬಾಲ್ಕನಿ",
+"face_flat":"ನಿಮಗೆ ಬಾಗಿಲಿನ ದಿಕ್ಕಿನಿಂದ ಹೆಚ್ಚು ವ್ಯತ್ಯಾಸವಿಲ್ಲ. ಚೌಕಾಸಿ ಮಾಡುವಾಗ ಇದನ್ನು ಬಳಸಿ: ದಕ್ಷಿಣ ಮತ್ತು ಪಶ್ಚಿಮ ಮುಖದ ಫ್ಲ್ಯಾಟ್‌ಗಳು ಹೆಚ್ಚಾಗಿ ಕಡಿಮೆ ಬೆಲೆಗೆ ಸಿಗುತ್ತವೆ.",
+"face_door":"ಮುಖ್ಯ ಬಾಗಿಲಿಗೆ {a} ಮುಂದಿದೆ, ನಂತರ {b} ಮತ್ತು {c}.","face_balc":"ಬಾಲ್ಕನಿ ಮತ್ತು ದೊಡ್ಡ ಕಿಟಕಿಗಳಿಗೆ {a} ಮುಂದಿದೆ, ನಂತರ {b} ಮತ್ತು {c}.",
+"dc_door":"{d} ಮುಖದ ಬಾಗಿಲು","dc_balc":"{d} ಮುಖದ ಬಾಲ್ಕನಿ","step_out":"ಮುಖ್ಯ ಬಾಗಿಲಿನಿಂದ ಹೊರಗೆ ಹೆಜ್ಜೆ ಇಟ್ಟರೆ ನೀವು {d} ದಿಕ್ಕಿಗೆ ಮುಖ ಮಾಡಿರುತ್ತೀರಿ.",
+"sun_N":"ದಿನವಿಡೀ ಮೃದು, ಸಮನಾದ ಬೆಳಕು; ನೇರ ಬಿಸಿಲು ಕಡಿಮೆ.","sun_NE":"ಮುಂಜಾನೆಯ ಹಿತವಾದ ಬಿಸಿಲು, ನಂತರ ಮೃದು ಬೆಳಕು.","sun_E":"ಬೆಳಿಗ್ಗೆ ಪ್ರಖರ ಬಿಸಿಲು, ಮಧ್ಯಾಹ್ನದ ನಂತರ ನೆರಳು.","sun_SE":"ಬೆಳಿಗ್ಗೆ ಬಿಸಿಲು, ಚಳಿಗಾಲದಲ್ಲಿ ಇನ್ನೂ ಹೆಚ್ಚು ಬಿಸಿಲು.",
+"sun_S":"ಚಳಿಗಾಲದಲ್ಲಿ ದಿನದ ಹೆಚ್ಚು ಭಾಗ ಬಿಸಿಲು; ಬೇಸಿಗೆಯಲ್ಲಿ ಸೂರ್ಯ ನೆತ್ತಿಯ ಮೇಲೆ ಸಾಗುತ್ತಾನೆ.","sun_SW":"ಮಧ್ಯಾಹ್ನದ ಬಿಸಿ ಬಿಸಿಲು, ಶರತ್ಕಾಲದಿಂದ ವಸಂತದವರೆಗೆ ಹೆಚ್ಚು.","sun_W":"ಮಧ್ಯಾಹ್ನ ಮತ್ತು ಸಂಜೆ ತೀಕ್ಷ್ಣ ಬಿಸಿಲು; ಬೇಸಿಗೆಯಲ್ಲಿ ಅತಿ ಬಿಸಿಯಾದ ಕಡೆ.","sun_NW":"ಬೇಸಿಗೆಯಲ್ಲಿ ಸಂಜೆ ಬಿಸಿಲು, ವರ್ಷದ ಉಳಿದ ಸಮಯ ಹಿತ.",
+"dv_g":"ಸಾಮಾನ್ಯ ವಾಸ್ತು ಪದ್ಧತಿಯಲ್ಲಿ ಮುಖ್ಯ ಬಾಗಿಲಿಗೆ ಮೆಚ್ಚಿನ ದಿಕ್ಕು.","dv_b":"ಅನೇಕ ವಾಸ್ತು ಅನುಯಾಯಿಗಳು ಈ ದಿಕ್ಕಿನ ಬಾಗಿಲು ಬೇಡ ಎನ್ನುತ್ತಾರೆ; ತಜ್ಞರು ಪರಿಹಾರ ಸೂಚಿಸಬಹುದು.",
+"dp_g":"ದಕ್ಷಿಣ ಭಾರತದ ನಗರಗಳಲ್ಲಿ ಸಾಮಾನ್ಯವಾಗಿ ಕಾಣುವಂತೆ, ಪೂರ್ವ ಅಥವಾ ಉತ್ತರ ಮುಖದ ಫ್ಲ್ಯಾಟ್‌ಗಳಿಗಿಂತ ಕಡಿಮೆ ಬೆಲೆ.","dp_b":"ಅನೇಕ ಖರೀದಿದಾರರು ಇದನ್ನೇ ಕೇಳುವುದರಿಂದ ಸಾಮಾನ್ಯವಾಗಿ ಬೆಲೆ ಹೆಚ್ಚು.",
+"dr_g":"ಮರುಮಾರಾಟ ಸುಲಭ: ಹೆಚ್ಚಿನ ಖರೀದಿದಾರರು ಇದನ್ನೇ ಕೇಳುತ್ತಾರೆ.","dr_b":"ಕಡಿಮೆ ಖರೀದಿದಾರರು ಇದನ್ನು ಕೇಳುತ್ತಾರೆ, ಮಾರಾಟಕ್ಕೆ ಸಮಯ ಹಿಡಿಯಬಹುದು.",
+"bc_g":"ತೀವ್ರ ಬಿಸಿಲು ಕಡಿಮೆ, ಕೋಣೆಗಳು ತಂಪಾಗಿರುತ್ತವೆ.","bc_b":"ಮಧ್ಯಾಹ್ನದ ಬಿಸಿ ಬಿಸಿಲು ಬೀಳುತ್ತದೆ; AC ಹೆಚ್ಚು ಬಳಸಬೇಕಾಗುತ್ತದೆ.","bm_g":"ಕೋಣೆಗಳಿಗೆ ಬೆಳಗಿನ ಬಿಸಿಲು.","bm_b":"ಬೆಳಗಿನ ಬಿಸಿಲು ಕಡಿಮೆ ಅಥವಾ ಇಲ್ಲವೇ ಇಲ್ಲ.",
+"be_g":"ಸ್ಕ್ರೀನ್ ಕೆಲಸಕ್ಕೆ ಸ್ಥಿರ ಬೆಳಕು, ಹೊಳಪು ಕಡಿಮೆ.","be_b":"ಕೆಲವೊಮ್ಮೆ ಓರೆ ಬಿಸಿಲು ನೇರವಾಗಿ ಒಳಗೆ ಬೀಳುತ್ತದೆ; ಸ್ಕ್ರೀನ್ ಕೆಲಸಕ್ಕೆ ಪರದೆ ಹಾಕಿ.",
+"bw_g":"ಚಳಿಗಾಲದ ಬಿಸಿಲು ಕೋಣೆಗಳನ್ನು ಬೆಚ್ಚಗಿಡುತ್ತದೆ.","bw_b":"ಚಳಿಗಾಲದ ಬಿಸಿಲು ಕಡಿಮೆ, ಡಿಸೆಂಬರ್, ಜನವರಿಯಲ್ಲಿ ಕೋಣೆಗಳು ತಣ್ಣಗಿರುತ್ತವೆ.",
+"brn_g":"ಮುಖ್ಯ ಮಳೆಗಾಲದ ಮಳೆಯಿಂದ ರಕ್ಷಣೆ, ಬಾಲ್ಕನಿ ಒಣಗಿರುತ್ತದೆ.","brn_bne":"ಅಕ್ಟೋಬರ್‌ನಿಂದ ಡಿಸೆಂಬರ್‌ವರೆಗಿನ ಹಿಂಗಾರು (ಈಶಾನ್ಯ ಮಾನ್ಸೂನ್) ಮಳೆ ನೇರವಾಗಿ ಬೀಳುತ್ತದೆ.","brn_bsw":"ನೈಋತ್ಯ ಮುಂಗಾರು ಮಳೆ ನೇರವಾಗಿ ಬೀಳುತ್ತದೆ; ಬಾಲ್ಕನಿ ಒದ್ದೆಯಾಗುತ್ತದೆ.",
+"bs_g":"ಮಧ್ಯಾಹ್ನ ಸಮುದ್ರದ ಗಾಳಿ ಸಿಗುತ್ತದೆ.","bs_b":"ಸಮುದ್ರದ ಗಾಳಿಯಿಂದ ದೂರ.","bv_g":"ಈ ಕಡೆ ತೆರೆದ ಬಾಲ್ಕನಿ ವಾಸ್ತುವಿನಲ್ಲಿ ಶುಭ.","bv_b":"ಈ ಕಡೆ ಕಡಿಮೆ ತೆರೆದ ಜಾಗವನ್ನು ವಾಸ್ತು ಇಷ್ಟಪಡುತ್ತದೆ.",
+"door_line":"{d} ಮುಖದ ಬಾಗಿಲು: {t}","balc_line":"{d} ಮುಖದ ಬಾಲ್ಕನಿ: {t}",
+"cmp_best":"ನಿಮಗೆ ಅತ್ಯಂತ ಸೂಕ್ತ: {n}","cmp_one":"{n}: {p}% ಹೊಂದಾಣಿಕೆ","cmp_none":"ನಿಮ್ಮ ಆಯ್ಕೆ ಪಟ್ಟಿಯ ಫ್ಲ್ಯಾಟ್‌ಗಳನ್ನು ಹೋಲಿಸಿ","best_match":"ಅತ್ಯುತ್ತಮ ಹೊಂದಾಣಿಕೆ",
+"meta_no":"ಫ್ಲ್ಯಾಟ್ {no} (ಮೊತ್ತ {n}), G+{t} ಟವರ್‌ನ {f}","meta_f":"G+{t} ಟವರ್‌ನ {f}","meta_dirs":"{d} ಮುಖದ ಬಾಗಿಲು, {b} ಮುಖದ ಬಾಲ್ಕನಿ","price_l":"₹{p} ಲಕ್ಷ",
+"edit":"ಬದಲಿಸಿ","remove":"ತೆಗೆಯಿರಿ","empty":"ಇನ್ನೂ ಫ್ಲ್ಯಾಟ್‌ಗಳಿಲ್ಲ. ನೀವು ಆಯ್ಕೆ ಮಾಡುತ್ತಿರುವವನ್ನು ಮಹಡಿ ಮತ್ತು ದಿಕ್ಕಿನೊಂದಿಗೆ ಸೇರಿಸಿ.",
+"flat_lucky":"ಫ್ಲ್ಯಾಟ್ {no} ಮೊತ್ತ {n}, ನಿಮ್ಮ ಅದೃಷ್ಟ ಮೊತ್ತಗಳಲ್ಲಿ ಒಂದು.","flat_avoid":"ಫ್ಲ್ಯಾಟ್ {no} ಮೊತ್ತ {n}, ನೀವು ಬೇಡ ಎನ್ನುವ ಮೊತ್ತ.","flat_n":"ಫ್ಲ್ಯಾಟ್ {n}",
+"sf1":"ಟವರ್ A","sf2":"ಟವರ್ B","sf3":"ಟವರ್ A, ಮೇಲಿನ ಮಹಡಿ","sf4":"ಟವರ್ C, ಉದ್ಯಾನವಿರುವ ಫ್ಲ್ಯಾಟ್",
+"t_reset":"ಉತ್ತರಗಳು ಉದಾಹರಣೆಗೆ ಮರಳಿದವು.","t_copied":"ಕಾಪಿ ಆಯಿತು. ಯಾವುದೇ ಚಾಟ್‌ನಲ್ಲಿ ಪೇಸ್ಟ್ ಮಾಡಿ.","t_nocopy":"ಇಲ್ಲಿ ಕಾಪಿ ಸಾಧ್ಯವಿಲ್ಲ. WhatsApp ಬಟನ್ ಬಳಸಿ.","t_removed":"{n} ತೆಗೆಯಲಾಗಿದೆ.",
+"sh_h":"ನನ್ನ ಮಹಡಿ ಮತ್ತು ಯೂನಿಟ್ ಆಯ್ಕೆ ({c}, G+{t} ಟವರ್)","sh_best":"ಉತ್ತಮ ಮಹಡಿಗಳು: {r}. ಉತ್ತಮ ಆಯ್ಕೆ: {f}, {p}% ಹೊಂದಾಣಿಕೆ.","sh_door":"ಮುಖ್ಯ ಬಾಗಿಲು: {d}.","sh_any":"ಯಾವ ದಿಕ್ಕಾದರೂ ಸರಿ","sh_then":"{a}, ನಂತರ {b}",
+"sh_balc":"ಬಾಲ್ಕನಿ ಮತ್ತು ಕಿಟಕಿಗಳು: {d}.","sh_lucky":"ಉತ್ತಮ ಮಹಡಿಗಳಲ್ಲಿ ಅದೃಷ್ಟ ಫ್ಲ್ಯಾಟ್‌ಗಳು (ಮೊತ್ತ {l}): {list}.","sh_more":" ಮತ್ತು ಇನ್ನಷ್ಟು","sh_why":"ಏಕೆ: {w}","sh_made":"ಫ್ಲೋರ್ & ಯೂನಿಟ್ ಪಿಕರ್‌ನಿಂದ ತಯಾರಿಸಲಾಗಿದೆ",
+"c_blr":"ಬೆಂಗಳೂರು","c_hyd":"ಹೈದರಾಬಾದ್","c_chn":"ಚೆನ್ನೈ","c_mum":"ಮುಂಬೈ","c_pune":"ಪುಣೆ","c_koc":"ಕೊಚ್ಚಿ","c_vzg":"ವಿಶಾಖಪಟ್ಟಣ","c_amd":"ಅಹಮದಾಬಾದ್","c_kol":"ಕೋಲ್ಕತ್ತಾ","c_del":"ದೆಹಲಿ NCR","c_jai":"ಜೈಪುರ","c_lko":"ಲಖನೌ",
+"c_oh":"ಬೇರೆ ನಗರ, ಬಿಸಿ","c_om":"ಬೇರೆ ನಗರ, ಹಿತವಾದ ಹವಾಮಾನ","c_oc":"ಬೇರೆ ನಗರ, ಚಳಿ ಹೆಚ್ಚು","c_other":"ಬೇರೆ ನಗರ",
+"w_elder":"ಹಿರಿಯರು","w_wheel":"ಮೆಟ್ಟಿಲು ಹತ್ತಲಾಗದವರು","w_kids":"ಚಿಕ್ಕ ಮಕ್ಕಳು","w_pets":"ಸಾಕು ಪ್ರಾಣಿಗಳು","w_wfh":"ಮನೆಯಿಂದ ಕೆಲಸ",
+"p_cool":"ತಂಪಾದ ಮನೆ","p_quiet":"ಶಾಂತಿ","p_air":"ಬೆಳಕು ಮತ್ತು ಗಾಳಿ","p_view":"ನೋಟ","p_budget":"ಕಡಿಮೆ ಬೆಲೆ","p_resale":"ಮರುಮಾರಾಟ ಮೌಲ್ಯ","p_mosq":"ಕಡಿಮೆ ಸೊಳ್ಳೆ","p_priv":"ಖಾಸಗಿತನ ಮತ್ತು ಸುರಕ್ಷತೆ","p_garden":"ಉದ್ಯಾನ ಅಥವಾ ಟೆರೇಸ್"}},
+"ta":{"name":"தமிழ்","en":"Tamil","short":"த","loc":"ta-IN","ui":{
+"app":"ஃப்ளோர் & யூனிட் பிக்கர்","sub":"ஃப்ளோர் & யூனிட் பிக்கர்","lang_h":"உங்கள் மொழியைத் தேர்ந்தெடுங்கள்","where_a":"உங்கள் விவரங்களை மாற்றுங்கள்",
+"notes_p":"எந்த மாடி, எந்த ஃப்ளாட் எண், எந்தத் திசை உங்கள் குடும்பத்துக்குப் பொருந்தும்? சில கேள்விகளுக்குப் பதில் சொல்லுங்கள்; ஒவ்வொரு மாடி, ஃப்ளாட், திசைக்கும் காரணங்களுடன் பொருத்த மதிப்பெண் கிடைக்கும்.",
+"fb_floor":"மாடி","ft_floor":"12 விஷயங்களை எடைபோடுகிறது: மின்வெட்டில் படிக்கட்டு, சாலை இரைச்சல், வெளிச்சம், காற்று, கூரை வெப்பம், ஈரம், தனியுரிமை, கொசு, ஃப்ளோர்-ரைஸ் செலவு, மறுவிற்பனை மற்றும் பல.",
+"fb_num":"யூனிட்","ft_num":"உங்கள் கட்டடத்தின் எண் முறையில் ஒவ்வொரு ஃப்ளாட் எண்ணின் கூட்டுத்தொகையைக் கணக்கிட்டு, உங்கள் அதிர்ஷ்ட எண் வரும் ஃப்ளாட்களைக் காட்டுகிறது.",
+"fb_face":"திசை","ft_face":"தலைவாசலுக்கு (வாஸ்து, விலை, மறுவிற்பனை) மற்றும் பால்கனிக்கு (வெயில், வெப்பம், பருவமழை, கடல் காற்று) தனித்தனியாக மதிப்பெண் தருகிறது.",
+"fb_cmp":"ஒப்பீடு","ft_cmp":"உங்கள் பட்டியலில் உள்ள ஒவ்வொரு ஃப்ளாட்டுக்கும் ஒரு பொருத்த மதிப்பெண்.",
+"fb_note":"குறிப்பு","ft_note":"வெயில், பருவமழை திசைகள் இந்தியா முழுவதற்குமான பொதுவானவை. வாஸ்து குறிப்புகள் பொதுவான நடைமுறைப்படி.",
+"cta_h":"இவை உதாரணப் பதில்கள்","cta_p":"உங்கள் குடும்ப விவரங்களை உள்ளிட்டு, உங்களுக்குப் பொருந்தும் மாடி, ஃப்ளாட் எண், திசையைப் பாருங்கள்.","cta_btn":"உங்கள் விவரங்களை உள்ளிடுங்கள்",
+"mine_p":"உங்கள் விவரங்களின் அடிப்படையில்.","mine_btn":"விவரங்களை மாற்று",
+"tab_you":"என் விவரங்கள்","tab_floor":"மாடி","tab_facing":"திசை","tab_compare":"ஒப்பீடு",
+"you_h":"உங்கள் குடும்பமும் கட்டடமும்","you_lede":"ஒவ்வொரு பதிலும் முடிவை உடனே மாற்றும். உங்கள் பதில்கள் இந்தச் சாதனத்திலேயே இருக்கும்.",
+"l_city":"நகரம்","l_floors":"தரைக்கு மேல் மாடிகள்","s_floors":"G+14 டவரில் 15 தளங்கள் இருக்கும்","a_fewer":"குறைவான மாடிகள்","a_more":"அதிக மாடிகள்",
+"l_road":"பரபரப்பான சாலை அருகிலா?","s_road":"முக்கிய சாலை, நெடுஞ்சாலை அல்லது மெட்ரோ பாதை","yes":"ஆம்","no":"இல்லை",
+"l_backup":"லிஃப்டுகளுக்கு பவர் பேக்கப் உண்டா?","b_full":"எல்லா லிஃப்டுகளும்","b_part":"சில, அல்லது தெரியாது",
+"h_who":"இங்கு யார் வசிப்பார்கள்","h_want":"எது மிக முக்கியம்","hint_want":"தெளிவான முடிவுக்கு மூன்று வரை தேர்ந்தெடுங்கள்.",
+"h_vastu":"வாஸ்து","l_vastu":"வாஸ்து எவ்வளவு முக்கியம்?","v0":"இல்லவே இல்லை","v1":"ஓரளவு","v2":"கண்டிப்பாக",
+"h_rise":"ஃப்ளோர்-ரைஸ் கட்டணம்","l_rate":"ஒரு மாடிக்கான விகிதம்","s_rate":"சதுர அடிக்கு ₹, விலைப் பட்டியலிலிருந்து","l_start":"எந்த மாடியிலிருந்து கட்டணம்","s_start":"தரைத்தளத்துக்கு 0","l_size":"ஃப்ளாட் பரப்பளவு","s_size":"சதுர அடி, பில்டர் கணக்கிடுவது போல",
+"rise_ex":"இந்த எண்களின்படி {f}: {x} கூடுதல்; மேல் மாடி: {y}. மேலே செல்லும் ஒவ்வொரு மாடிக்கும் ஒரு படி கூடுதல்.","rise_no":"ஃப்ளோர்-ரைஸ் இல்லை, எனவே எல்லா மாடிகளுக்கும் ஒரே விலை.",
+"h_num":"ஃப்ளாட் எண்களும் எண் கணிதமும்","l_style":"ஃப்ளாட் எண்கள் எப்படி எழுதப்படுகின்றன?","s_style":"3வது மாடியின் யூனிட் 4 இப்படி எழுதப்படும்",
+"st_uf":"முதலில் யூனிட், பிறகு மாடி","st_fu":"முதலில் மாடி, பிறகு யூனிட்","st_fu2":"மாடி, பிறகு 2 இலக்க யூனிட்",
+"l_units":"ஒவ்வொரு மாடியிலும் ஃப்ளாட்கள்","a_ufewer":"மாடிக்குக் குறைவான ஃப்ளாட்கள்","a_umore":"மாடிக்கு அதிக ஃப்ளாட்கள்",
+"l_luckyT":"அதிர்ஷ்டக் கூட்டுத்தொகைகள்","s_luckyT":"எண் கணித எண்கள், உதா. 1, 5","l_avoidT":"தவிர்க்கும் கூட்டுத்தொகைகள்","s_avoidT":"உதா. 4, 8",
+"l_skip":"நீங்கள் எடுக்காத மாடிகள்","s_skip":"உதா. 4, 13","l_lucky":"அதிர்ஷ்ட மாடி எண்கள்","s_lucky":"அந்த மாடிகளுக்குச் சிறிது முன்னுரிமை",
+"hint_num":"ஃப்ளாட்டின் கூட்டுத்தொகை என்பது எண்ணின் இலக்கங்களை ஒரே இலக்கம் மிஞ்சும் வரை கூட்டுவது: 103 என்றால் 1+0+3 = 4, 98 என்றால் 9+8 = 17, பிறகு 1+7 = 8. இலக்கங்களின் வரிசை கூட்டுத்தொகையை மாற்றாது; எனவே உங்கள் கட்டடம் எப்படி எண் கொடுத்தாலும் 43, 34 இரண்டும் 7 தான்.",
+"btn_see":"என் சிறந்த மாடியைப் பார்","btn_reset":"உதாரணத்துக்குத் திரும்பு",
+"tower_a":"டவர் படம்; ஒவ்வொரு மாடியின் நிறமும் அது உங்களுக்கு எவ்வளவு பொருந்தும் என்பதைக் காட்டும். காரணங்களைப் பார்க்க மாடியைத் தொடுங்கள்.",
+"band_best":"மிகச் சிறந்தது","band_good":"நல்லது","band_okay":"பரவாயில்லை","band_weak":"பலவீனம்","band_skip":"தவிர்க்கப்பட்டது",
+"h_lucky":"உங்கள் அதிர்ஷ்டக் கூட்டுத்தொகை ஃப்ளாட்கள்","ns_best":"சிறந்த மாடிகளில்","ns_all":"முழு டவர்",
+"l_check":"எந்த ஃப்ளாட் எண்ணையும் சோதியுங்கள்","s_check":"பில்டர் எழுதுவது போலவே தட்டச்சு செய்யுங்கள்","h_ask":"பில்டரிடம் கேளுங்கள்",
+"btn_copy":"என் முடிவை நகலெடு","btn_wa":"WhatsApp-இல் அனுப்பு",
+"view_door":"தலைவாசல்","view_balc":"பால்கனியும் ஜன்னல்களும்",
+"rose_a":"எட்டுத் திசை திசைகாட்டி; ஒவ்வொரு திசையின் நிறமும் அது உங்களுக்கு எவ்வளவு பொருந்தும் என்பதைக் காட்டும். காரணங்களைப் பார்க்க திசையைத் தொடுங்கள்.",
+"hint_rose":"ஓர் இதழையோ வரிசையையோ தொடுங்கள். புள்ளிக்கோட்டு வளைவு சூரியனின் பாதை: சூரியன் கிழக்கில் உதித்து மேற்கில் மறைகிறது; இந்தியாவில் ஆண்டின் பெரும்பகுதி தெற்குப் பக்கமாகச் செல்கிறது.",
+"h_mean":"“திசை” என்றால் என்ன","mean1b":"தலைவாசல் திசை:","mean1":"வாசலில் நின்று வெளியே பாருங்கள். நீங்கள் பார்க்கும் திசையைத்தான் பில்டர்களும் விளம்பரங்களும் ஃப்ளாட்டின் திசை என்கிறார்கள்.",
+"mean2b":"பால்கனி திசை:","mean2":"பால்கனி, ஹால் ஜன்னல்களிலிருந்து வெளியே பார்க்கும் திசை. வெயில், வெப்பம், மழை இதைப் பொறுத்தே அமையும்.",
+"hint_face":"வெயில், பருவமழை திசைகள் இந்தியா முழுவதற்குமான பொதுவானவை. வாஸ்து குறிப்புகள் பொதுவான நடைமுறைப்படி; உங்கள் வாஸ்து நிபுணரின் கருத்து வேறுபடலாம்.",
+"cmp_lede":"நீங்கள் தேர்வு செய்யும் ஃப்ளாட்களைச் சேருங்கள். உங்கள் பதில்களின் அடிப்படையில் ஒவ்வொன்றுக்கும் மாடி, ஃப்ளாட் எண், வாசல், பால்கனியிலிருந்து ஒரு பொருத்த மதிப்பெண் கிடைக்கும்.","cmp_ex":"இவை உதாரண ஃப்ளாட்கள். மாற்றுங்கள் அல்லது நீக்குங்கள்.",
+"cf_add":"ஃப்ளாட் சேர்","cf_edit":"ஃப்ளாட்டை மாற்று","cf_name":"பெயர்","cf_floor":"மாடி","cf_floor_s":"தரைத்தளத்துக்கு 0","cf_unit":"அந்த மாடியில் யூனிட்","cf_unit_s":"விருப்பத்தேர்வு, கூட்டுத்தொகைக்கு",
+"cf_of":"டவர் உயரம்","cf_of_s":"தரைக்கு மேல் மாடிகள்","cf_door":"தலைவாசல் திசை","cf_balc":"பால்கனி திசை","cf_price":"விலை, ₹ லட்சம்","cf_price_s":"விருப்பத்தேர்வு","cf_save":"ஃப்ளாட்டைச் சேமி","cf_cancel":"ரத்துசெய்",
+"undo":"செயல்தவிர்","ad_a":"விளம்பரம்","ad_tag":"விளம்பரம்","ad_txt":"பேனர் விளம்பர இடம், 320 × 50",
+"floor_n":"{o} மாடி","ground_floor":"தரைத்தளம்","ground_o":"தரை","rng":"{a} முதல் {b} மாடி வரை",
+"title_range":"உங்களுக்குச் சிறந்த மாடிகள்: {a} முதல் {b} வரை","title_one":"உங்களுக்குச் சிறந்த மாடி: {f}",
+"f_lede":"சிறந்த தேர்வு: G+{t} டவரில் {f}, {p}% பொருத்தம். எந்த மாடியும் எல்லாவற்றிலும் சரியாக இருக்காது; நீங்கள் கேட்டவற்றில் இது மிகக் குறைவாக விட்டுக்கொடுக்கிறது.",
+"rise_here":"இந்த மாடியின் ஃப்ளோர்-ரைஸ்:","rise_extra":"{x} கூடுதல்","rise_none":"இல்லை","a_down":"ஒரு மாடி கீழே","a_up":"ஒரு மாடி மேலே",
+"match":"{b}, {p}% பொருத்தம்","nothing":"இங்கே தனியாகச் சொல்லும்படி நன்மையோ குறையோ இல்லை.","svg_best":"சிறந்தது","lakh":"லட்சம்","crore":"கோடி",
+"fa_g0":"நேராக உள்ளே, லிஃப்ட் தேவையில்லை.","fa_g":"மின்வெட்டிலோ லிஃப்ட் பழுதிலோ படிக்கட்டில் எளிதாக ஏறலாம்.","fa_bf":"லிஃப்ட் பழுதுபார்ப்பின்போது நீண்ட படியேற்றம்.","fa_bp":"மின்வெட்டில் நீண்ட படியேற்றம்; லிஃப்டுகளுக்கு பேக்கப் இல்லாமல் இருக்கலாம்.",
+"fk_g":"தாழ்வான பால்கனிகள் பாதுகாப்பாகத் தோன்றும்; விளையாட்டு இடம் அருகிலேயே.","fk_b":"உயரமான பால்கனிகள்: குழந்தைகளுக்குப் பாதுகாப்பான கிரில்களும் ஜன்னல் பூட்டுகளும் அவசியம்.",
+"fq_gr":"சாலை இரைச்சலும் தூசியும் குறையும் அளவுக்கு உயரம்.","fq_gc":"கேட், பார்க்கிங், விளையாட்டு இட இரைச்சலிலிருந்து தொலைவு.","fq_br":"போக்குவரத்து இரைச்சலுக்கும் சாலைத் தூசிக்கும் அருகில்.","fq_bc":"கேட், பார்க்கிங், விளையாட்டு இடச் சத்தம் கேட்கும்.",
+"fv_g":"சுற்றுப்புறத்தின் திறந்த காட்சி.","fv_b":"காட்சி பெரும்பாலும் சுற்றுச்சுவரும் அருகிலுள்ள கட்டடங்களும்.",
+"fair_g":"அருகிலுள்ள தாழ்வான கட்டடங்களின் கூரைகளுக்கு மேலே; அதனால் அதிக வெளிச்சமும் காற்றும்.","fair_b":"அருகிலுள்ள கட்டடங்களும் மரங்களும் வெளிச்சத்தையும் காற்றையும் தடுக்கலாம்.",
+"fm_g":"இந்த உயரத்தில் கொசு குறைவு என்று குடியிருப்பாளர்கள் அடிக்கடி சொல்கிறார்கள்.","fm_b":"தரைக்கு அருகில் கொசு அதிகம்.",
+"fc_g":"நேர் மேலே வெயிலில் சூடேறும் கூரை இல்லை.","fc_b":"நேராகக் கூரைக்குக் கீழே; கோடை மதியங்களில் அது மிகவும் சூடாகும்.",
+"fp_g":"வெளியாட்கள் உள்ளே பார்க்க முடியாது; திருடர்களுக்கும் கடினம்.","fp_b0":"நடைபாதையும் வளாகமும் உங்கள் ஜன்னலுக்கு வெளியிலேயே.","fp_b1":"வெளியாட்கள் உள்ளே பார்க்கும் அளவுக்குத் தாழ்வு.",
+"fd_g":"தரை ஈரத்திலிருந்தும் கூரைக் கசிவிலிருந்தும் தொலைவு.","fd_b0":"தரைத்தளச் சுவர்களில் மண்ணிலிருந்து ஈரம் வரலாம்; கனமழையில் தண்ணீர் தேங்கலாம்.","fd_bt":"நீர்ப்புகாத் தடுப்பு சரியில்லையெனில் கூரைக் கசிவு முதலில் மேல் மாடியில்தான் தெரியும்.",
+"fb_gs":"குறைந்த ஃப்ளோர்-ரைஸ் கட்டணம்: {x}.","fb_gn":"இந்த மாடிக்கு ஃப்ளோர்-ரைஸ் கட்டணம் இல்லை.","fb_b":"ஃப்ளோர்-ரைஸால் விலையில் {x} சேரும்.",
+"fr_g":"விற்கும்போது நடு மாடிகளுக்கு வாங்குபவர்கள் விரைவில் கிடைப்பார்கள்.","fr_b0":"தரைத்தள ஃப்ளாட்களைக் குறைவானவர்களே தேடுவார்கள்; விற்க நேரம் ஆகலாம்.","fr_bt":"மேல் மாடி ஃப்ளாட்களைக் குறைவானவர்களே தேடுவார்கள்; விற்க நேரம் ஆகலாம்.",
+"fg_g0":"தரைத்தள ஃப்ளாட்களுக்குச் சில சமயம் தனித் தோட்டம் கிடைக்கும்; பில்டரிடம் கேளுங்கள்.","fg_gt":"மேல் மாடி ஃப்ளாட்களுக்குச் சில சமயம் மொட்டைமாடி உரிமை கிடைக்கும்; பில்டரிடம் கேளுங்கள்.","fg_b":"இந்த மாடியில் தனித் தோட்டமோ மொட்டைமாடியோ இல்லை.",
+"lucky_floor":"உங்கள் அதிர்ஷ்ட எண்களில் ஒன்று.","skip_floor":"நீங்கள் எடுக்க மாட்டேன் என்ற மாடி எண்.",
+"ask_rate":"ஃப்ளோர்-ரைஸ் கார்ப்பெட் ஏரியாவிலா சூப்பர் பில்ட்-அப் ஏரியாவிலா, சரியாக எந்த மாடியிலிருந்து?","ask_norate":"ஃப்ளோர்-ரைஸ் கட்டணம் உண்டா? விலைப் பட்டியலுடன் எழுத்துமூலம் கேளுங்கள்.",
+"ask_lifts":"ஒவ்வொரு டவருக்கும் எத்தனை லிஃப்டுகள், எல்லாமே ஜெனரேட்டர் பேக்கப்பில் இயங்குமா?","ask_water":"தண்ணீர் மேல்நிலைத் தொட்டியிலிருந்து ஈர்ப்பு விசையால் வருகிறதா? பூஸ்டர் பம்ப் இல்லையெனில் தொட்டிக்குக் கீழுள்ள மாடிகளில் அழுத்தம் குறைவாக இருக்கலாம்.",
+"ask_roof":"கூரையில் என்ன நீர்ப்புகாத் தடுப்பும் வெப்பத் தடுப்பும் உள்ளது, மொட்டைமாடியை யார் பயன்படுத்தலாம்?","ask_plinth":"பிளின்த் சாலையை விட எவ்வளவு உயரம், கனமழையில் இங்கே எப்போதாவது தண்ணீர் தேங்கியதா?",
+"ask_road":"எந்த ஃப்ளாட்கள் சாலையை நோக்கி உள்ளன, அந்த ஜன்னல்களுக்கு டபுள் கிளேசிங் போடலாமா?","ask_kids":"பால்கனி கைப்பிடி எவ்வளவு உயரம், பாதுகாப்பு கிரில் போட அனுமதி உண்டா?",
+"ask_fire":"தீயணைப்புப் படிக்கட்டுகள் எங்கே, மேல் மாடிகளுக்கு அடைக்கலப் பகுதி (refuge area) உண்டா?","ask_next":"பக்கத்தில் உயரமான கட்டடம் வந்து இந்த மாடியின் வெளிச்சத்தையோ காட்சியையோ மறைக்க வாய்ப்புண்டா?",
+"n_style":"எண் முறை: {s}; எனவே {f}யின் யூனிட் 4 = {n}.","n_lucky":"அதிர்ஷ்டக் கூட்டுத்தொகைகள்: {l}.","n_nolucky":"இன்னும் அதிர்ஷ்டக் கூட்டுத்தொகை தேர்வு செய்யவில்லை.","n_avoid":"தவிர்ப்பவை: {a}.","n_change":"மாற்று",
+"n_on":"ஃப்ளாட்கள்: {f}","n_total":"கூட்டுத்தொகை {n}","n_tag_l":"அதிர்ஷ்டம்","n_tag_a":"தவிர்",
+"n_add":"எந்த ஃப்ளாட்கள் பொருந்தும் என்று பார்க்க “என் விவரங்கள்” தாவலில் “ஃப்ளாட் எண்களும் எண் கணிதமும்” பகுதியில் உங்கள் அதிர்ஷ்டக் கூட்டுத்தொகைகளை உள்ளிடுங்கள்.",
+"n_hits_best":"சிறந்த மாடிகளில் ({r}) கூட்டுத்தொகை {l} வரும் ஃப்ளாட்கள்: {n}. மாடியைப் பார்க்க ஒன்றைத் தொடுங்கள்.","n_hits_all":"டவரில் கூட்டுத்தொகை {l} வரும் ஃப்ளாட்கள்: {n}. மாடியைப் பார்க்க ஒன்றைத் தொடுங்கள்.",
+"n_more":"மேலும் {n}.","n_none_best":"உங்கள் சிறந்த மாடிகளில் எந்த ஃப்ளாட்டின் கூட்டுத்தொகையும் {l} இல்லை. முழு டவரைப் பாருங்கள்.","n_none_all":"டவரில் எந்த ஃப்ளாட்டின் கூட்டுத்தொகையும் {l} இல்லை.","or":" அல்லது ",
+"chip_a":"ஃப்ளாட் {no}, {f}, கூட்டுத்தொகை {n}","then":", பிறகு ","c_bad":"இலக்கங்களுடன் எண்ணைத் தட்டச்சு செய்யுங்கள், உதா. 1203.","c_total":"கூட்டுத்தொகை {n}:",
+"c_lucky":"உங்கள் அதிர்ஷ்டக் கூட்டுத்தொகைகளில் ஒன்று.","c_avoid":"நீங்கள் தவிர்க்க விரும்பும் கூட்டுத்தொகை.","c_not":"உங்கள் அதிர்ஷ்டக் கூட்டுத்தொகை இல்லை.","c_none":"ஒப்பிட “என் விவரங்கள்” தாவலில் அதிர்ஷ்டக் கூட்டுத்தொகைகளை உள்ளிடுங்கள்.",
+"d_N":"வடக்கு","d_NE":"வடகிழக்கு","d_E":"கிழக்கு","d_SE":"தென்கிழக்கு","d_S":"தெற்கு","d_SW":"தென்மேற்கு","d_W":"மேற்கு","d_NW":"வடமேற்கு",
+"face_title":"{d} நோக்கிய வாசல், {b} நோக்கிய பால்கனி","face_any":"எந்தத் திசை வாசலும் சரி, {b} நோக்கிய பால்கனி",
+"face_flat":"உங்களுக்கு வாசல் திசையால் பெரிய வேறுபாடு இல்லை. பேரம் பேசும்போது இதைப் பயன்படுத்துங்கள்: தெற்கு, மேற்கு நோக்கிய ஃப்ளாட்கள் பெரும்பாலும் குறைந்த விலைக்குக் கிடைக்கும்.",
+"face_door":"தலைவாசலுக்கு {a} முன்னணியில், பிறகு {b}, {c}.","face_balc":"பால்கனிக்கும் பெரிய ஜன்னல்களுக்கும் {a} முன்னணியில், பிறகு {b}, {c}.",
+"dc_door":"{d} நோக்கிய வாசல்","dc_balc":"{d} நோக்கிய பால்கனி","step_out":"தலைவாசலிலிருந்து வெளியே அடியெடுத்தால் நீங்கள் {d} நோக்கி இருப்பீர்கள்.",
+"sun_N":"நாள் முழுவதும் மென்மையான, சீரான வெளிச்சம்; நேரடி வெயில் குறைவு.","sun_NE":"அதிகாலையின் இதமான வெயில், பிறகு மென்மையான வெளிச்சம்.","sun_E":"காலையில் பளிச்சென்ற வெயில், மதியத்துக்குப் பின் நிழல்.","sun_SE":"காலை வெயில், குளிர்காலத்தில் இன்னும் அதிக வெயில்.",
+"sun_S":"குளிர்காலத்தில் நாளின் பெரும்பகுதி வெயில்; கோடையில் சூரியன் தலைக்கு மேலே செல்கிறது.","sun_SW":"மதிய நேரச் சூடான வெயில், இலையுதிர் முதல் வசந்தம் வரை அதிகம்.","sun_W":"மதியமும் மாலையும் கடுமையான வெயில்; கோடையில் மிக வெப்பமான பக்கம்.","sun_NW":"கோடையில் மாலை வெயில், மற்ற காலங்களில் மிதமானது.",
+"dv_g":"பொதுவான வாஸ்து நடைமுறையில் தலைவாசலுக்கு விரும்பப்படும் திசை.","dv_b":"பல வாஸ்து பின்பற்றுபவர்கள் இந்தத் திசை வாசலைத் தவிர்க்கிறார்கள்; நிபுணர் பரிகாரம் சொல்லலாம்.",
+"dp_g":"தென்னிந்திய நகரங்களில் பொதுவாகக் காணப்படுவது போல், கிழக்கு அல்லது வடக்கு நோக்கிய ஃப்ளாட்களை விடக் குறைந்த விலை.","dp_b":"பல வாங்குபவர்கள் இதையே கேட்பதால் பொதுவாக விலை அதிகம்.",
+"dr_g":"மறுவிற்பனை எளிது: பெரும்பாலான வாங்குபவர்கள் இதையே கேட்கிறார்கள்.","dr_b":"குறைவானவர்களே இதைக் கேட்கிறார்கள்; விற்க நேரம் ஆகலாம்.",
+"bc_g":"கடுமையான வெயில் குறைவு, அறைகள் குளிர்ச்சியாக இருக்கும்.","bc_b":"மதியச் சூடான வெயில் படும்; AC அதிகம் தேவைப்படும்.","bm_g":"அறைகளுக்குள் காலை வெயில்.","bm_b":"காலை வெயில் குறைவு அல்லது இல்லவே இல்லை.",
+"be_g":"திரை வேலைக்குச் சீரான வெளிச்சம், கூச்சம் குறைவு.","be_b":"சில நேரம் சாய்வான வெயில் நேராக உள்ளே விழும்; திரை வேலைக்குத் திரைச்சீலை போடுங்கள்.",
+"bw_g":"குளிர்கால வெயில் அறைகளை இதமாக்கும்.","bw_b":"குளிர்கால வெயில் குறைவு; டிசம்பர், ஜனவரியில் அறைகள் குளிராக இருக்கும்.",
+"brn_g":"முக்கியப் பருவமழையிலிருந்து பாதுகாப்பு; பால்கனி உலர்ந்திருக்கும்.","brn_bne":"அக்டோபர் முதல் டிசம்பர் வரையிலான வடகிழக்குப் பருவமழை நேராக அடிக்கும்.","brn_bsw":"தென்மேற்குப் பருவமழை நேராக அடிக்கும்; பால்கனி நனையும்.",
+"bs_g":"மதியக் கடல் காற்று கிடைக்கும்.","bs_b":"கடல் காற்றிலிருந்து தொலைவு.","bv_g":"இந்தப் பக்கம் திறந்த பால்கனி வாஸ்துவில் சிறந்தது.","bv_b":"இந்தப் பக்கம் குறைவான திறப்புகளையே வாஸ்து விரும்புகிறது.",
+"door_line":"{d} நோக்கிய வாசல்: {t}","balc_line":"{d} நோக்கிய பால்கனி: {t}",
+"cmp_best":"உங்களுக்கு மிகப் பொருத்தமானது: {n}","cmp_one":"{n}: {p}% பொருத்தம்","cmp_none":"உங்கள் பட்டியல் ஃப்ளாட்களை ஒப்பிடுங்கள்","best_match":"சிறந்த பொருத்தம்",
+"meta_no":"ஃப்ளாட் {no} (கூட்டுத்தொகை {n}), G+{t} டவரில் {f}","meta_f":"G+{t} டவரில் {f}","meta_dirs":"{d} நோக்கிய வாசல், {b} நோக்கிய பால்கனி","price_l":"₹{p} லட்சம்",
+"edit":"மாற்று","remove":"நீக்கு","empty":"இன்னும் ஃப்ளாட்கள் இல்லை. நீங்கள் தேர்வு செய்பவற்றை மாடி, திசையுடன் சேருங்கள்.",
+"flat_lucky":"ஃப்ளாட் {no} கூட்டுத்தொகை {n}, உங்கள் அதிர்ஷ்டக் கூட்டுத்தொகைகளில் ஒன்று.","flat_avoid":"ஃப்ளாட் {no} கூட்டுத்தொகை {n}, நீங்கள் தவிர்க்க விரும்புவது.","flat_n":"ஃப்ளாட் {n}",
+"sf1":"டவர் A","sf2":"டவர் B","sf3":"டவர் A, மேல் மாடி","sf4":"டவர் C, தோட்ட ஃப்ளாட்",
+"t_reset":"பதில்கள் உதாரணத்துக்குத் திரும்பின.","t_copied":"நகலெடுக்கப்பட்டது. எந்த அரட்டையிலும் ஒட்டுங்கள்.","t_nocopy":"இங்கே நகலெடுக்க முடியாது. WhatsApp பொத்தானைப் பயன்படுத்துங்கள்.","t_removed":"{n} நீக்கப்பட்டது.",
+"sh_h":"என் மாடி, யூனிட் தேர்வு ({c}, G+{t} டவர்)","sh_best":"சிறந்த மாடிகள்: {r}. சிறந்த தேர்வு: {f}, {p}% பொருத்தம்.","sh_door":"தலைவாசல்: {d}.","sh_any":"எந்தத் திசையும் சரி","sh_then":"{a}, பிறகு {b}",
+"sh_balc":"பால்கனியும் ஜன்னல்களும்: {d}.","sh_lucky":"சிறந்த மாடிகளில் அதிர்ஷ்ட ஃப்ளாட்கள் (கூட்டுத்தொகை {l}): {list}.","sh_more":" மற்றும் பல","sh_why":"ஏன்: {w}","sh_made":"ஃப்ளோர் & யூனிட் பிக்கரில் உருவாக்கப்பட்டது",
+"c_blr":"பெங்களூரு","c_hyd":"ஹைதராபாத்","c_chn":"சென்னை","c_mum":"மும்பை","c_pune":"புனே","c_koc":"கொச்சி","c_vzg":"விசாகப்பட்டினம்","c_amd":"அகமதாபாத்","c_kol":"கொல்கத்தா","c_del":"டெல்லி NCR","c_jai":"ஜெய்ப்பூர்","c_lko":"லக்னோ",
+"c_oh":"வேறு நகரம், வெப்பம்","c_om":"வேறு நகரம், மிதமான காலநிலை","c_oc":"வேறு நகரம், கடும் குளிர்காலம்","c_other":"வேறு நகரம்",
+"w_elder":"முதியவர்கள்","w_wheel":"படியேற முடியாதவர்","w_kids":"சிறு குழந்தைகள்","w_pets":"செல்லப் பிராணிகள்","w_wfh":"வீட்டிலிருந்து வேலை",
+"p_cool":"குளிர்ச்சியான வீடு","p_quiet":"அமைதி","p_air":"வெளிச்சமும் காற்றும்","p_view":"காட்சி","p_budget":"குறைந்த விலை","p_resale":"மறுவிற்பனை மதிப்பு","p_mosq":"குறைவான கொசு","p_priv":"தனியுரிமையும் பாதுகாப்பும்","p_garden":"தோட்டம் அல்லது மொட்டைமாடி"}},
+"ml":{"name":"മലയാളം","en":"Malayalam","short":"മ","loc":"ml-IN","ui":{
+"app":"ഫ്ലോർ & യൂണിറ്റ് പിക്കർ","sub":"ഫ്ലോർ & യൂണിറ്റ് പിക്കർ","lang_h":"നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക","where_a":"നിങ്ങളുടെ വിവരങ്ങൾ മാറ്റുക",
+"notes_p":"ഏത് നില, ഏത് ഫ്ലാറ്റ് നമ്പർ, ഏത് ദിശ നിങ്ങളുടെ കുടുംബത്തിന് യോജിക്കും? കുറച്ച് ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുക; ഓരോ നിലയ്ക്കും ഫ്ലാറ്റിനും ദിശയ്ക്കും കാരണങ്ങൾ സഹിതം ഒരു പൊരുത്ത സ്കോർ ലഭിക്കും.",
+"fb_floor":"നില","ft_floor":"12 കാര്യങ്ങൾ തൂക്കിനോക്കുന്നു: കറന്റ് പോകുമ്പോൾ പടികൾ, റോഡ് ശബ്ദം, വെളിച്ചവും കാറ്റും, മേൽക്കൂരയുടെ ചൂട്, ഈർപ്പം, സ്വകാര്യത, കൊതുക്, ഫ്ലോർ-റൈസ് ചെലവ്, പുനർവിൽപ്പന തുടങ്ങിയവ.",
+"fb_num":"യൂണിറ്റ്","ft_num":"നിങ്ങളുടെ കെട്ടിടത്തിന്റെ നമ്പറിങ് രീതിയിൽ ഓരോ ഫ്ലാറ്റ് നമ്പറിന്റെയും തുക കണക്കാക്കി, ഭാഗ്യസംഖ്യ വരുന്ന ഫ്ലാറ്റുകൾ കാണിക്കുന്നു.",
+"fb_face":"ദിശ","ft_face":"പ്രധാന വാതിലിനും (വാസ്തു, വില, പുനർവിൽപ്പന) ബാൽക്കണിക്കും (വെയിൽ, ചൂട്, മഴക്കാലം, കടൽക്കാറ്റ്) വെവ്വേറെ സ്കോർ നൽകുന്നു.",
+"fb_cmp":"താരതമ്യം","ft_cmp":"നിങ്ങളുടെ ചുരുക്കപ്പട്ടികയിലെ ഓരോ ഫ്ലാറ്റിനും ഒരു പൊരുത്ത സ്കോർ.",
+"fb_note":"ശ്രദ്ധിക്കുക","ft_note":"വെയിലിന്റെയും മഴക്കാലത്തിന്റെയും ദിശകൾ ഇന്ത്യയ്ക്ക് പൊതുവായവയാണ്. വാസ്തു കാര്യങ്ങൾ പൊതു രീതി അനുസരിച്ച്.",
+"cta_h":"ഇവ ഉദാഹരണ ഉത്തരങ്ങളാണ്","cta_p":"നിങ്ങളുടെ കുടുംബ വിവരങ്ങൾ നൽകി, നിങ്ങൾക്ക് യോജിക്കുന്ന നില, ഫ്ലാറ്റ് നമ്പർ, ദിശ എന്നിവ കാണുക.","cta_btn":"നിങ്ങളുടെ വിവരങ്ങൾ നൽകുക",
+"mine_p":"നിങ്ങളുടെ വിവരങ്ങളുടെ അടിസ്ഥാനത്തിൽ.","mine_btn":"വിവരങ്ങൾ മാറ്റുക",
+"tab_you":"എന്റെ വിവരങ്ങൾ","tab_floor":"നില","tab_facing":"ദിശ","tab_compare":"താരതമ്യം",
+"you_h":"നിങ്ങളുടെ കുടുംബവും കെട്ടിടവും","you_lede":"ഓരോ ഉത്തരവും ഫലം ഉടൻ മാറ്റും. നിങ്ങളുടെ ഉത്തരങ്ങൾ ഈ ഉപകരണത്തിൽ മാത്രം സൂക്ഷിക്കും.",
+"l_city":"നഗരം","l_floors":"താഴത്തെ നിലയ്ക്ക് മുകളിലെ നിലകൾ","s_floors":"G+14 ടവറിൽ 15 നിലകളുണ്ട്","a_fewer":"കുറവ് നിലകൾ","a_more":"കൂടുതൽ നിലകൾ",
+"l_road":"തിരക്കുള്ള റോഡിനടുത്താണോ?","s_road":"പ്രധാന റോഡ്, ഹൈവേ അല്ലെങ്കിൽ മെട്രോ ലൈൻ","yes":"അതെ","no":"ഇല്ല",
+"l_backup":"ലിഫ്റ്റുകൾക്ക് പവർ ബാക്കപ്പ് ഉണ്ടോ?","b_full":"എല്ലാ ലിഫ്റ്റുകൾക്കും","b_part":"ചിലതിന്, അല്ലെങ്കിൽ അറിയില്ല",
+"h_who":"ഇവിടെ ആര് താമസിക്കും","h_want":"ഏറ്റവും പ്രധാനം എന്ത്","hint_want":"വ്യക്തമായ ഫലത്തിന് മൂന്നെണ്ണം വരെ തിരഞ്ഞെടുക്കുക.",
+"h_vastu":"വാസ്തു","l_vastu":"വാസ്തു എത്രത്തോളം പ്രധാനമാണ്?","v0":"ഒട്ടും ഇല്ല","v1":"കുറച്ച്","v2":"കർശനമായി",
+"h_rise":"ഫ്ലോർ-റൈസ് ചാർജ്","l_rate":"ഓരോ നിലയ്ക്കുമുള്ള നിരക്ക്","s_rate":"ചതുരശ്ര അടിക്ക് ₹, വിലപ്പട്ടികയിൽ നിന്ന്","l_start":"ഏത് നില മുതൽ ചാർജ്","s_start":"താഴത്തെ നിലയ്ക്ക് 0","l_size":"ഫ്ലാറ്റ് വിസ്തീർണ്ണം","s_size":"ചതുരശ്ര അടി, ബിൽഡർ കണക്കാക്കുന്നത് പോലെ",
+"rise_ex":"ഈ കണക്കുകൾ പ്രകാരം {f}: {x} അധികം; ഏറ്റവും മുകളിലെ നില: {y}. മുകളിലേക്കുള്ള ഓരോ നിലയ്ക്കും ഒരു പടി കൂടുതൽ.","rise_no":"ഫ്ലോർ-റൈസ് ഇല്ല, അതിനാൽ എല്ലാ നിലകൾക്കും ഒരേ വില.",
+"h_num":"ഫ്ലാറ്റ് നമ്പറുകളും സംഖ്യാശാസ്ത്രവും","l_style":"ഫ്ലാറ്റ് നമ്പറുകൾ എങ്ങനെ എഴുതുന്നു?","s_style":"3-ാം നിലയിലെ യൂണിറ്റ് 4 ഇങ്ങനെ എഴുതും",
+"st_uf":"ആദ്യം യൂണിറ്റ്, പിന്നെ നില","st_fu":"ആദ്യം നില, പിന്നെ യൂണിറ്റ്","st_fu2":"നില, പിന്നെ 2 അക്ക യൂണിറ്റ്",
+"l_units":"ഓരോ നിലയിലെയും ഫ്ലാറ്റുകൾ","a_ufewer":"നിലയിൽ കുറവ് ഫ്ലാറ്റുകൾ","a_umore":"നിലയിൽ കൂടുതൽ ഫ്ലാറ്റുകൾ",
+"l_luckyT":"ഭാഗ്യ തുകകൾ","s_luckyT":"സംഖ്യാശാസ്ത്ര സംഖ്യകൾ, ഉദാ. 1, 5","l_avoidT":"ഒഴിവാക്കേണ്ട തുകകൾ","s_avoidT":"ഉദാ. 4, 8",
+"l_skip":"നിങ്ങൾ എടുക്കാത്ത നിലകൾ","s_skip":"ഉദാ. 4, 13","l_lucky":"ഭാഗ്യ നില നമ്പറുകൾ","s_lucky":"ആ നിലകൾക്ക് ചെറിയ മുൻഗണന",
+"hint_num":"ഫ്ലാറ്റിന്റെ തുക എന്നാൽ നമ്പറിലെ അക്കങ്ങൾ ഒരക്കം ബാക്കിയാകുന്നത് വരെ കൂട്ടുന്നത്: 103 എന്നാൽ 1+0+3 = 4, 98 എന്നാൽ 9+8 = 17, പിന്നെ 1+7 = 8. അക്കങ്ങളുടെ ക്രമം തുക മാറ്റില്ല; അതിനാൽ നിങ്ങളുടെ കെട്ടിടം ഏത് രീതിയിൽ നമ്പർ നൽകിയാലും 43-ഉം 34-ഉം 7 തന്നെ.",
+"btn_see":"എന്റെ മികച്ച നില കാണുക","btn_reset":"ഉദാഹരണത്തിലേക്ക് മടങ്ങുക",
+"tower_a":"ടവർ ചിത്രം; ഓരോ നിലയുടെയും നിറം അത് നിങ്ങൾക്ക് എത്രത്തോളം യോജിക്കും എന്ന് കാണിക്കുന്നു. കാരണങ്ങൾ കാണാൻ നിലയിൽ തൊടുക.",
+"band_best":"ഏറ്റവും യോജിച്ചത്","band_good":"നല്ലത്","band_okay":"കുഴപ്പമില്ല","band_weak":"ദുർബലം","band_skip":"ഒഴിവാക്കിയത്",
+"h_lucky":"നിങ്ങളുടെ ഭാഗ്യ തുകയുള്ള ഫ്ലാറ്റുകൾ","ns_best":"മികച്ച നിലകളിൽ","ns_all":"മുഴുവൻ ടവർ",
+"l_check":"ഏത് ഫ്ലാറ്റ് നമ്പറും പരിശോധിക്കുക","s_check":"ബിൽഡർ എഴുതുന്നത് പോലെ ടൈപ്പ് ചെയ്യുക","h_ask":"ബിൽഡറോട് ചോദിക്കുക",
+"btn_copy":"എന്റെ ഫലം പകർത്തുക","btn_wa":"WhatsApp-ൽ അയയ്ക്കുക",
+"view_door":"പ്രധാന വാതിൽ","view_balc":"ബാൽക്കണിയും ജനലുകളും",
+"rose_a":"എട്ട് ദിശകളുടെ വടക്കുനോക്കി; ഓരോ ദിശയുടെയും നിറം അത് നിങ്ങൾക്ക് എത്രത്തോളം യോജിക്കും എന്ന് കാണിക്കുന്നു. കാരണങ്ങൾ കാണാൻ ദിശയിൽ തൊടുക.",
+"hint_rose":"ഒരു ഇതളിലോ വരിയിലോ തൊടുക. കുത്തുകളുള്ള വളവ് സൂര്യന്റെ പാതയാണ്: സൂര്യൻ കിഴക്ക് ഉദിച്ച് പടിഞ്ഞാറ് അസ്തമിക്കുന്നു; ഇന്ത്യയിൽ വർഷത്തിന്റെ ഭൂരിഭാഗവും തെക്ക് ഭാഗത്തുകൂടി കടന്നുപോകുന്നു.",
+"h_mean":"“ദിശ” എന്നാൽ എന്ത്","mean1b":"പ്രധാന വാതിലിന്റെ ദിശ:","mean1":"വാതിൽക്കൽ നിന്ന് പുറത്തേക്ക് നോക്കുക. നിങ്ങൾ നോക്കുന്ന ദിശയെയാണ് ബിൽഡർമാരും പരസ്യങ്ങളും ഫ്ലാറ്റിന്റെ ദർശനം എന്ന് പറയുന്നത്.",
+"mean2b":"ബാൽക്കണിയുടെ ദിശ:","mean2":"ബാൽക്കണിയിൽ നിന്നും സ്വീകരണമുറിയുടെ ജനലുകളിൽ നിന്നും പുറത്തേക്ക് നോക്കുന്ന ദിശ. വെയിലും ചൂടും മഴയും ഇതാണ് തീരുമാനിക്കുന്നത്.",
+"hint_face":"വെയിലിന്റെയും മഴക്കാലത്തിന്റെയും ദിശകൾ ഇന്ത്യയ്ക്ക് പൊതുവായവയാണ്. വാസ്തു കാര്യങ്ങൾ പൊതു രീതി അനുസരിച്ച്; നിങ്ങളുടെ വാസ്തു വിദഗ്ധന്റെ അഭിപ്രായം വ്യത്യസ്തമാകാം.",
+"cmp_lede":"നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ഫ്ലാറ്റുകൾ ചേർക്കുക. നിങ്ങളുടെ ഉത്തരങ്ങൾ അടിസ്ഥാനമാക്കി ഓരോന്നിനും നില, ഫ്ലാറ്റ് നമ്പർ, വാതിൽ, ബാൽക്കണി എന്നിവയിൽ നിന്ന് ഒരു പൊരുത്ത സ്കോർ ലഭിക്കും.","cmp_ex":"ഇവ ഉദാഹരണ ഫ്ലാറ്റുകളാണ്. മാറ്റുകയോ നീക്കം ചെയ്യുകയോ ചെയ്യുക.",
+"cf_add":"ഫ്ലാറ്റ് ചേർക്കുക","cf_edit":"ഫ്ലാറ്റ് മാറ്റുക","cf_name":"പേര്","cf_floor":"നില","cf_floor_s":"താഴത്തെ നിലയ്ക്ക് 0","cf_unit":"ആ നിലയിലെ യൂണിറ്റ്","cf_unit_s":"ഐച്ഛികം, തുകയ്ക്കായി",
+"cf_of":"ടവറിന്റെ ഉയരം","cf_of_s":"താഴത്തെ നിലയ്ക്ക് മുകളിലെ നിലകൾ","cf_door":"പ്രധാന വാതിലിന്റെ ദിശ","cf_balc":"ബാൽക്കണിയുടെ ദിശ","cf_price":"വില, ₹ ലക്ഷം","cf_price_s":"ഐച്ഛികം","cf_save":"ഫ്ലാറ്റ് സേവ് ചെയ്യുക","cf_cancel":"റദ്ദാക്കുക",
+"undo":"പഴയപടിയാക്കുക","ad_a":"പരസ്യം","ad_tag":"പരസ്യം","ad_txt":"ബാനർ പരസ്യ ഇടം, 320 × 50",
+"floor_n":"{o} നില","ground_floor":"താഴത്തെ നില","ground_o":"ഗ്രൗണ്ട്","rng":"{a} മുതൽ {b} വരെ നിലകൾ",
+"title_range":"നിങ്ങൾക്ക് മികച്ച നിലകൾ: {a} മുതൽ {b} വരെ","title_one":"നിങ്ങൾക്ക് മികച്ച നില: {f}",
+"f_lede":"മികച്ച തിരഞ്ഞെടുപ്പ്: G+{t} ടവറിലെ {f}, {p}% പൊരുത്തം. ഒരു നിലയും എല്ലാ കാര്യത്തിലും ശരിയാകില്ല; നിങ്ങൾ ചോദിച്ചതിൽ ഏറ്റവും കുറവ് വിട്ടുവീഴ്ച ഇതിനാണ്.",
+"rise_here":"ഈ നിലയിലെ ഫ്ലോർ-റൈസ്:","rise_extra":"{x} അധികം","rise_none":"ഇല്ല","a_down":"ഒരു നില താഴേക്ക്","a_up":"ഒരു നില മുകളിലേക്ക്",
+"match":"{b}, {p}% പൊരുത്തം","nothing":"ഇവിടെ എടുത്തുപറയാവുന്ന ഗുണമോ ദോഷമോ ഇല്ല.","svg_best":"മികച്ചത്","lakh":"ലക്ഷം","crore":"കോടി",
+"fa_g0":"നേരെ അകത്തേക്ക്, ലിഫ്റ്റ് വേണ്ട.","fa_g":"കറന്റ് പോയാലും ലിഫ്റ്റ് കേടായാലും പടികൾ വഴി എളുപ്പം എത്താം.","fa_bf":"ലിഫ്റ്റുകൾ അറ്റകുറ്റപ്പണിയിലാകുമ്പോൾ ഏറെ പടികൾ കയറണം.","fa_bp":"കറന്റ് പോയാൽ ഏറെ പടികൾ കയറണം; ലിഫ്റ്റുകൾക്ക് ബാക്കപ്പ് ഉണ്ടാകണമെന്നില്ല.",
+"fk_g":"താഴ്ന്ന ബാൽക്കണികൾ കൂടുതൽ സുരക്ഷിതമായി തോന്നും; കളിസ്ഥലം അടുത്താണ്.","fk_b":"ഉയർന്ന ബാൽക്കണികൾ: കുട്ടികൾക്ക് സുരക്ഷിതമായ ഗ്രില്ലുകളും ജനൽ പൂട്ടുകളും നിർബന്ധം.",
+"fq_gr":"റോഡ് ശബ്ദവും പൊടിയും കുറയാൻ മതിയായ ഉയരം.","fq_gc":"ഗേറ്റ്, പാർക്കിങ്, കളിസ്ഥലം എന്നിവയുടെ ശബ്ദത്തിൽ നിന്ന് അകലെ.","fq_br":"ഗതാഗത ശബ്ദത്തിനും റോഡ് പൊടിക്കും അടുത്ത്.","fq_bc":"ഗേറ്റ്, പാർക്കിങ്, കളിസ്ഥലം എന്നിവയുടെ ശബ്ദം കേൾക്കാം.",
+"fv_g":"ചുറ്റുപാടിന്റെ തുറന്ന കാഴ്ച.","fv_b":"കാഴ്ച കൂടുതലും ചുറ്റുമതിലും അടുത്തുള്ള കെട്ടിടങ്ങളും.",
+"fair_g":"അടുത്തുള്ള താഴ്ന്ന കെട്ടിടങ്ങളുടെ മേൽക്കൂരയ്ക്ക് മുകളിൽ; അതിനാൽ കൂടുതൽ വെളിച്ചവും കാറ്റും.","fair_b":"അടുത്തുള്ള കെട്ടിടങ്ങളും മരങ്ങളും വെളിച്ചവും കാറ്റും തടഞ്ഞേക്കാം.",
+"fm_g":"ഈ ഉയരത്തിൽ കൊതുക് കുറവാണെന്ന് താമസക്കാർ പലപ്പോഴും പറയുന്നു.","fm_b":"നിലത്തോട് ചേർന്ന് കൊതുക് കൂടുതലാണ്.",
+"fc_g":"തൊട്ടുമുകളിൽ വെയിലേറ്റ് ചൂടാകുന്ന മേൽക്കൂരയില്ല.","fc_b":"തൊട്ടുമുകളിൽ മേൽക്കൂര; വേനൽ ഉച്ചകളിൽ അത് നന്നായി ചൂടാകും.",
+"fp_g":"പുറത്തുള്ളവർക്ക് അകത്തേക്ക് കാണാനാകില്ല; കള്ളന്മാർക്കും പ്രയാസം.","fp_b0":"നടപ്പാതകളും വളപ്പും നിങ്ങളുടെ ജനലിന് തൊട്ടുപുറത്ത്.","fp_b1":"പുറത്തുള്ളവർക്ക് അകത്തേക്ക് കാണാവുന്നത്ര താഴ്ച.",
+"fd_g":"നിലത്തെ ഈർപ്പത്തിൽ നിന്നും മേൽക്കൂര ചോർച്ചയിൽ നിന്നും അകലെ.","fd_b0":"താഴത്തെ നിലയുടെ ചുവരുകളിൽ മണ്ണിൽ നിന്ന് ഈർപ്പം കയറാം; കനത്ത മഴയിൽ വെള്ളം കെട്ടിനിൽക്കാം.","fd_bt":"വാട്ടർപ്രൂഫിങ് നല്ലതല്ലെങ്കിൽ മേൽക്കൂര ചോർച്ച ആദ്യം കാണുന്നത് ഏറ്റവും മുകളിലെ നിലയിലാണ്.",
+"fb_gs":"കുറഞ്ഞ ഫ്ലോർ-റൈസ് ചാർജ്: {x}.","fb_gn":"ഈ നിലയ്ക്ക് ഫ്ലോർ-റൈസ് ചാർജില്ല.","fb_b":"ഫ്ലോർ-റൈസ് കാരണം വിലയിൽ {x} കൂടും.",
+"fr_g":"വിൽക്കുമ്പോൾ നടുവിലെ നിലകൾക്ക് വാങ്ങുന്നവരെ വേഗം കിട്ടും.","fr_b0":"താഴത്തെ നിലയിലെ ഫ്ലാറ്റുകൾ കുറച്ചുപേർ മാത്രമേ തേടൂ; വിൽക്കാൻ സമയമെടുക്കാം.","fr_bt":"ഏറ്റവും മുകളിലെ നിലയിലെ ഫ്ലാറ്റുകൾ കുറച്ചുപേർ മാത്രമേ തേടൂ; വിൽക്കാൻ സമയമെടുക്കാം.",
+"fg_g0":"താഴത്തെ നിലയിലെ ഫ്ലാറ്റുകൾക്ക് ചിലപ്പോൾ സ്വന്തം പൂന്തോട്ടം ലഭിക്കും; ബിൽഡറോട് ചോദിക്കുക.","fg_gt":"ഏറ്റവും മുകളിലെ നിലയിലെ ഫ്ലാറ്റുകൾക്ക് ചിലപ്പോൾ ടെറസ് അവകാശം ലഭിക്കും; ബിൽഡറോട് ചോദിക്കുക.","fg_b":"ഈ നിലയിൽ സ്വന്തം പൂന്തോട്ടമോ ടെറസോ ഇല്ല.",
+"lucky_floor":"നിങ്ങളുടെ ഭാഗ്യസംഖ്യകളിൽ ഒന്ന്.","skip_floor":"എടുക്കില്ലെന്ന് നിങ്ങൾ പറഞ്ഞ നില നമ്പർ.",
+"ask_rate":"ഫ്ലോർ-റൈസ് കാർപെറ്റ് ഏരിയയിലാണോ സൂപ്പർ ബിൽറ്റ്-അപ്പ് ഏരിയയിലാണോ, കൃത്യമായി ഏത് നില മുതൽ?","ask_norate":"ഫ്ലോർ-റൈസ് ചാർജ് ഉണ്ടോ? വിലപ്പട്ടികയ്ക്കൊപ്പം രേഖാമൂലം ചോദിക്കുക.",
+"ask_lifts":"ഓരോ ടവറിനും എത്ര ലിഫ്റ്റുകൾ ഉണ്ട്, എല്ലാം ജനറേറ്റർ ബാക്കപ്പിൽ പ്രവർത്തിക്കുമോ?","ask_water":"വെള്ളം ഓവർഹെഡ് ടാങ്കിൽ നിന്ന് ഗുരുത്വാകർഷണം വഴിയാണോ വരുന്നത്? ബൂസ്റ്റർ പമ്പില്ലെങ്കിൽ ടാങ്കിന് തൊട്ടുതാഴെയുള്ള നിലകളിൽ മർദ്ദം കുറവായിരിക്കാം.",
+"ask_roof":"മേൽക്കൂരയിൽ എന്ത് വാട്ടർപ്രൂഫിങ്ങും ചൂട് പ്രതിരോധവുമാണ് ഉള്ളത്, ടെറസ് ആർക്കൊക്കെ ഉപയോഗിക്കാം?","ask_plinth":"പ്ലിന്ത് റോഡിനേക്കാൾ എത്ര ഉയരത്തിലാണ്, കനത്ത മഴയിൽ ഇവിടെ എപ്പോഴെങ്കിലും വെള്ളം കയറിയിട്ടുണ്ടോ?",
+"ask_road":"ഏതൊക്കെ ഫ്ലാറ്റുകളാണ് റോഡിന് അഭിമുഖം, ആ ജനലുകൾക്ക് ഡബിൾ ഗ്ലേസിങ് ഇടാമോ?","ask_kids":"ബാൽക്കണി കൈവരിക്ക് എത്ര ഉയരമുണ്ട്, സുരക്ഷാ ഗ്രില്ലുകൾ ഇടാൻ അനുവാദമുണ്ടോ?",
+"ask_fire":"ഫയർ സ്റ്റെയർകേസുകൾ എവിടെയാണ്, മുകളിലെ നിലകൾക്ക് റെഫ്യൂജ് ഏരിയ ഉണ്ടോ?","ask_next":"അടുത്ത് ഉയരമുള്ള കെട്ടിടം വന്ന് ഈ നിലയുടെ വെളിച്ചമോ കാഴ്ചയോ മറയ്ക്കാൻ സാധ്യതയുണ്ടോ?",
+"n_style":"നമ്പറിങ്: {s}; അതിനാൽ {f}യിലെ യൂണിറ്റ് 4 = {n}.","n_lucky":"ഭാഗ്യ തുകകൾ: {l}.","n_nolucky":"ഇതുവരെ ഭാഗ്യ തുകകൾ തിരഞ്ഞെടുത്തിട്ടില്ല.","n_avoid":"ഒഴിവാക്കുന്നവ: {a}.","n_change":"മാറ്റുക",
+"n_on":"ഫ്ലാറ്റുകൾ: {f}","n_total":"തുക {n}","n_tag_l":"ഭാഗ്യം","n_tag_a":"ഒഴിവാക്കുക",
+"n_add":"ഏതൊക്കെ ഫ്ലാറ്റുകൾ യോജിക്കുമെന്ന് കാണാൻ “എന്റെ വിവരങ്ങൾ” ടാബിൽ “ഫ്ലാറ്റ് നമ്പറുകളും സംഖ്യാശാസ്ത്രവും” എന്നതിന് താഴെ നിങ്ങളുടെ ഭാഗ്യ തുകകൾ നൽകുക.",
+"n_hits_best":"മികച്ച നിലകളിൽ ({r}) തുക {l} വരുന്ന ഫ്ലാറ്റുകൾ: {n}. നില കാണാൻ ഒന്നിൽ തൊടുക.","n_hits_all":"ടവറിൽ തുക {l} വരുന്ന ഫ്ലാറ്റുകൾ: {n}. നില കാണാൻ ഒന്നിൽ തൊടുക.",
+"n_more":"ഇനിയും {n}.","n_none_best":"നിങ്ങളുടെ മികച്ച നിലകളിൽ ഒരു ഫ്ലാറ്റിന്റെയും തുക {l} അല്ല. മുഴുവൻ ടവർ നോക്കുക.","n_none_all":"ടവറിൽ ഒരു ഫ്ലാറ്റിന്റെയും തുക {l} അല്ല.","or":" അല്ലെങ്കിൽ ",
+"chip_a":"ഫ്ലാറ്റ് {no}, {f}, തുക {n}","then":", പിന്നെ ","c_bad":"അക്കങ്ങളുള്ള നമ്പർ ടൈപ്പ് ചെയ്യുക, ഉദാ. 1203.","c_total":"തുക {n}:",
+"c_lucky":"നിങ്ങളുടെ ഭാഗ്യ തുകകളിൽ ഒന്ന്.","c_avoid":"നിങ്ങൾ ഒഴിവാക്കാൻ ആഗ്രഹിക്കുന്ന തുക.","c_not":"നിങ്ങളുടെ ഭാഗ്യ തുകയല്ല.","c_none":"താരതമ്യം ചെയ്യാൻ “എന്റെ വിവരങ്ങൾ” ടാബിൽ ഭാഗ്യ തുകകൾ നൽകുക.",
+"d_N":"വടക്ക്","d_NE":"വടക്കുകിഴക്ക്","d_E":"കിഴക്ക്","d_SE":"തെക്കുകിഴക്ക്","d_S":"തെക്ക്","d_SW":"തെക്കുപടിഞ്ഞാറ്","d_W":"പടിഞ്ഞാറ്","d_NW":"വടക്കുപടിഞ്ഞാറ്",
+"face_title":"{d} ദർശനമുള്ള വാതിൽ, {b} ദർശനമുള്ള ബാൽക്കണി","face_any":"വാതിൽ ഏത് ദിശയിലായാലും മതി, {b} ദർശനമുള്ള ബാൽക്കണി",
+"face_flat":"നിങ്ങൾക്ക് വാതിലിന്റെ ദിശ കൊണ്ട് വലിയ വ്യത്യാസമില്ല. വിലപേശുമ്പോൾ ഇത് ഉപയോഗിക്കുക: തെക്ക്, പടിഞ്ഞാറ് ദർശനമുള്ള ഫ്ലാറ്റുകൾ പലപ്പോഴും കുറഞ്ഞ വിലയ്ക്ക് കിട്ടും.",
+"face_door":"പ്രധാന വാതിലിന് {a} മുന്നിൽ, പിന്നെ {b}, {c}.","face_balc":"ബാൽക്കണിക്കും വലിയ ജനലുകൾക്കും {a} മുന്നിൽ, പിന്നെ {b}, {c}.",
+"dc_door":"{d} ദർശനമുള്ള വാതിൽ","dc_balc":"{d} ദർശനമുള്ള ബാൽക്കണി","step_out":"പ്രധാന വാതിലിൽ നിന്ന് പുറത്തിറങ്ങുമ്പോൾ നിങ്ങൾ {d} അഭിമുഖമായിരിക്കും.",
+"sun_N":"ദിവസം മുഴുവൻ മൃദുവും സമവുമായ വെളിച്ചം; നേരിട്ടുള്ള വെയിൽ കുറവ്.","sun_NE":"അതിരാവിലെ ഇളം വെയിൽ, പിന്നെ മൃദുവായ വെളിച്ചം.","sun_E":"രാവിലെ തെളിഞ്ഞ വെയിൽ, ഉച്ചയ്ക്ക് ശേഷം തണൽ.","sun_SE":"രാവിലത്തെ വെയിൽ, ശൈത്യകാലത്ത് കൂടുതൽ വെയിൽ.",
+"sun_S":"ശൈത്യകാലത്ത് ദിവസത്തിന്റെ ഭൂരിഭാഗവും വെയിൽ; വേനലിൽ സൂര്യൻ തലയ്ക്ക് മുകളിലൂടെ പോകുന്നു.","sun_SW":"ഉച്ചകഴിഞ്ഞുള്ള ചൂടുള്ള വെയിൽ, ശരത്കാലം മുതൽ വസന്തം വരെ കൂടുതൽ.","sun_W":"ഉച്ചയ്ക്കും വൈകുന്നേരവും കടുത്ത വെയിൽ; വേനലിൽ ഏറ്റവും ചൂടുള്ള ഭാഗം.","sun_NW":"വേനലിൽ വൈകുന്നേരത്തെ വെയിൽ, ബാക്കി സമയം മിതം.",
+"dv_g":"പൊതുവായ വാസ്തു രീതിയിൽ പ്രധാന വാതിലിന് ഇഷ്ടപ്പെട്ട ദിശ.","dv_b":"പല വാസ്തു വിശ്വാസികളും ഈ ദിശയിലെ വാതിൽ ഒഴിവാക്കുന്നു; വിദഗ്ധൻ പരിഹാരം നിർദേശിച്ചേക്കാം.",
+"dp_g":"ദക്ഷിണേന്ത്യൻ നഗരങ്ങളിൽ പൊതുവെ കാണുന്നത് പോലെ, കിഴക്ക് അല്ലെങ്കിൽ വടക്ക് ദർശനമുള്ള ഫ്ലാറ്റുകളേക്കാൾ വില കുറവ്.","dp_b":"ധാരാളം വാങ്ങുന്നവർ ഇതുതന്നെ ചോദിക്കുന്നതിനാൽ സാധാരണ വില കൂടുതൽ.",
+"dr_g":"പുനർവിൽപ്പന എളുപ്പം: മിക്ക വാങ്ങുന്നവരും ഇതാണ് ചോദിക്കുന്നത്.","dr_b":"കുറച്ചുപേർ മാത്രമേ ഇത് ചോദിക്കൂ; വിൽക്കാൻ സമയമെടുക്കാം.",
+"bc_g":"കടുത്ത വെയിൽ കുറവ്, മുറികൾ തണുത്തിരിക്കും.","bc_b":"ഉച്ചകഴിഞ്ഞുള്ള ചൂടുവെയിൽ കൊള്ളും; AC കൂടുതൽ വേണ്ടിവരും.","bm_g":"മുറികളിലേക്ക് രാവിലത്തെ വെയിൽ.","bm_b":"രാവിലത്തെ വെയിൽ കുറവ് അല്ലെങ്കിൽ ഇല്ല.",
+"be_g":"സ്ക്രീൻ ജോലിക്ക് സ്ഥിരമായ വെളിച്ചം, തിളക്കം കുറവ്.","be_b":"ചിലപ്പോൾ ചരിഞ്ഞ വെയിൽ നേരെ അകത്തേക്ക് വീഴും; സ്ക്രീൻ ജോലിക്ക് ബ്ലൈൻഡുകൾ ഇടുക.",
+"bw_g":"ശൈത്യകാല വെയിൽ മുറികൾക്ക് ചൂട് നൽകും.","bw_b":"ശൈത്യകാലത്ത് വെയിൽ കുറവ്; ഡിസംബറിലും ജനുവരിയിലും മുറികൾ തണുത്തിരിക്കും.",
+"brn_g":"പ്രധാന മഴക്കാലത്തെ മഴയിൽ നിന്ന് സംരക്ഷണം; ബാൽക്കണി ഉണങ്ങിയിരിക്കും.","brn_bne":"ഒക്ടോബർ മുതൽ ഡിസംബർ വരെയുള്ള തുലാവർഷ മഴ നേരിട്ട് അടിക്കും.","brn_bsw":"കാലവർഷ (തെക്കുപടിഞ്ഞാറൻ മൺസൂൺ) മഴ നേരിട്ട് അടിക്കും; ബാൽക്കണി നനയും.",
+"bs_g":"ഉച്ചകഴിഞ്ഞ് കടൽക്കാറ്റ് കിട്ടും.","bs_b":"കടൽക്കാറ്റിൽ നിന്ന് അകലെ.","bv_g":"ഈ ഭാഗത്ത് തുറന്ന ബാൽക്കണി വാസ്തുവിൽ ഉത്തമം.","bv_b":"ഈ ഭാഗത്ത് കുറഞ്ഞ തുറസ്സാണ് വാസ്തു ഇഷ്ടപ്പെടുന്നത്.",
+"door_line":"{d} ദർശനമുള്ള വാതിൽ: {t}","balc_line":"{d} ദർശനമുള്ള ബാൽക്കണി: {t}",
+"cmp_best":"നിങ്ങൾക്ക് ഏറ്റവും യോജിച്ചത്: {n}","cmp_one":"{n}: {p}% പൊരുത്തം","cmp_none":"നിങ്ങളുടെ ചുരുക്കപ്പട്ടികയിലെ ഫ്ലാറ്റുകൾ താരതമ്യം ചെയ്യുക","best_match":"ഏറ്റവും നല്ല പൊരുത്തം",
+"meta_no":"ഫ്ലാറ്റ് {no} (തുക {n}), G+{t} ടവറിലെ {f}","meta_f":"G+{t} ടവറിലെ {f}","meta_dirs":"{d} ദർശനമുള്ള വാതിൽ, {b} ദർശനമുള്ള ബാൽക്കണി","price_l":"₹{p} ലക്ഷം",
+"edit":"മാറ്റുക","remove":"നീക്കുക","empty":"ഇതുവരെ ഫ്ലാറ്റുകളില്ല. നിങ്ങൾ തിരഞ്ഞെടുക്കുന്നവ നിലയും ദിശയും സഹിതം ചേർക്കുക.",
+"flat_lucky":"ഫ്ലാറ്റ് {no}-ന്റെ തുക {n}, നിങ്ങളുടെ ഭാഗ്യ തുകകളിൽ ഒന്ന്.","flat_avoid":"ഫ്ലാറ്റ് {no}-ന്റെ തുക {n}, നിങ്ങൾ ഒഴിവാക്കാൻ ആഗ്രഹിക്കുന്നത്.","flat_n":"ഫ്ലാറ്റ് {n}",
+"sf1":"ടവർ A","sf2":"ടവർ B","sf3":"ടവർ A, ഏറ്റവും മുകളിലെ നില","sf4":"ടവർ C, പൂന്തോട്ടമുള്ള ഫ്ലാറ്റ്",
+"t_reset":"ഉത്തരങ്ങൾ ഉദാഹരണത്തിലേക്ക് മടങ്ങി.","t_copied":"പകർത്തി. ഏത് ചാറ്റിലും ഒട്ടിക്കുക.","t_nocopy":"ഇവിടെ പകർത്താനാകില്ല. WhatsApp ബട്ടൺ ഉപയോഗിക്കുക.","t_removed":"{n} നീക്കം ചെയ്തു.",
+"sh_h":"എന്റെ നില, യൂണിറ്റ് തിരഞ്ഞെടുപ്പ് ({c}, G+{t} ടവർ)","sh_best":"മികച്ച നിലകൾ: {r}. മികച്ച തിരഞ്ഞെടുപ്പ്: {f}, {p}% പൊരുത്തം.","sh_door":"പ്രധാന വാതിൽ: {d}.","sh_any":"ഏത് ദിശയും മതി","sh_then":"{a}, പിന്നെ {b}",
+"sh_balc":"ബാൽക്കണിയും ജനലുകളും: {d}.","sh_lucky":"മികച്ച നിലകളിലെ ഭാഗ്യ ഫ്ലാറ്റുകൾ (തുക {l}): {list}.","sh_more":" തുടങ്ങിയവ","sh_why":"എന്തുകൊണ്ട്: {w}","sh_made":"ഫ്ലോർ & യൂണിറ്റ് പിക്കർ ഉപയോഗിച്ച് തയ്യാറാക്കിയത്",
+"c_blr":"ബെംഗളൂരു","c_hyd":"ഹൈദരാബാദ്","c_chn":"ചെന്നൈ","c_mum":"മുംബൈ","c_pune":"പുണെ","c_koc":"കൊച്ചി","c_vzg":"വിശാഖപട്ടണം","c_amd":"അഹമ്മദാബാദ്","c_kol":"കൊൽക്കത്ത","c_del":"ഡൽഹി NCR","c_jai":"ജയ്പൂർ","c_lko":"ലഖ്നൗ",
+"c_oh":"മറ്റ് നഗരം, ചൂട്","c_om":"മറ്റ് നഗരം, മിതമായ കാലാവസ്ഥ","c_oc":"മറ്റ് നഗരം, കടുത്ത തണുപ്പ്","c_other":"മറ്റ് നഗരം",
+"w_elder":"മുതിർന്നവർ","w_wheel":"പടി കയറാൻ കഴിയാത്തവർ","w_kids":"ചെറിയ കുട്ടികൾ","w_pets":"വളർത്തുമൃഗങ്ങൾ","w_wfh":"വീട്ടിലിരുന്ന് ജോലി",
+"p_cool":"തണുപ്പുള്ള വീട്","p_quiet":"ശാന്തത","p_air":"വെളിച്ചവും കാറ്റും","p_view":"കാഴ്ച","p_budget":"കുറഞ്ഞ വില","p_resale":"പുനർവിൽപ്പന മൂല്യം","p_mosq":"കുറവ് കൊതുക്","p_priv":"സ്വകാര്യതയും സുരക്ഷയും","p_garden":"പൂന്തോട്ടം അല്ലെങ്കിൽ ടെറസ്"}},
+"_end":1}
+</script>
 
 <script>
 {
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
-const K='ffp-v1',TABS=['you','floor','facing','compare'];
+const K='ffp-v1',TABS=['you','floor','facing','compare'],LANGS=['en','hi','te','kn','ta','ml'];
+const I18N=JSON.parse($('#i18n').textContent);
+let lang='en';
+const fill=(s,v)=>{s=String(s);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const t=(k,v)=>fill((I18N[lang]&&I18N[lang].ui[k])??I18N.en.ui[k]??k,v);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const clone=o=>JSON.parse(JSON.stringify(o));
-const cap=s=>s[0].toUpperCase()+s.slice(1),lc=s=>/^(Vastu|East|West|North|South)/.test(s)?s:s[0].toLowerCase()+s.slice(1);
-const ord=f=>{if(f===0)return 'ground';const t=f%100,u=f%10;return f+(t>10&&t<14?'th':u===1?'st':u===2?'nd':u===3?'rd':'th')};
-const ordF=f=>f===0?'ground floor':ord(f)+' floor';
-const inr=x=>x>=1e7?`₹${(x/1e7).toFixed(2)} crore`:x>=1e5?`₹${(x/1e5).toFixed(1)} lakh`:`₹${Math.round(x).toLocaleString('en-IN')}`;
+const EN=()=>lang==='en';
+const cap=s=>EN()&&s?s[0].toUpperCase()+s.slice(1):s;
+const lcx=s=>!EN()||/^(Vastu|East|West|North|South)/.test(s)?s:s[0].toLowerCase()+s.slice(1);
+const low=s=>EN()?s.toLowerCase():s;
+// Ordinals: English 5th; Hindi 5वीं (पहली to चौथी); Telugu 5వ; Kannada 5ನೇ; Tamil 5வது; Malayalam 5-ാം
+const ORD={en:f=>{const a=f%100,u=f%10;return f+(a>10&&a<14?'th':u===1?'st':u===2?'nd':u===3?'rd':'th')},hi:f=>({1:'पहली',2:'दूसरी',3:'तीसरी',4:'चौथी'})[f]||f+'वीं',te:f=>f+'వ',kn:f=>f+'ನೇ',ta:f=>f+'வது',ml:f=>f+'-ാം'};
+const ordW=f=>f===0?t('ground_o'):(ORD[lang]||ORD.en)(f);
+const ordF=f=>f===0?t('ground_floor'):t('floor_n',{o:(ORD[lang]||ORD.en)(f)});
+const ordS=f=>f===0?'G':(ORD[lang]||ORD.en)(f);
+const rangeW=(a,b)=>a===b?ordF(a):t('rng',{a:ordW(a),b:ordW(b)});
+const inr=x=>x>=1e7?`₹${(x/1e7).toFixed(2)} ${t('crore')}`:x>=1e5?`₹${(x/1e5).toFixed(1)} ${t('lakh')}`:`₹${Math.round(x).toLocaleString('en-IN')}`;
 const nums=s=>{s=String(s||'');const a=(s.match(/\d+/g)||[]).map(Number);if(/(^|[^a-z])g([^a-z]|$)/i.test(s))a.push(0);return a};
 const rise=(f,c)=>Math.max(0,f-c.start+1)*c.rate*c.size;
 
-const DIRS=[['N','North',0],['NE','North-east',45],['E','East',90],['SE','South-east',135],['S','South',180],['SW','South-west',225],['W','West',270],['NW','North-west',315]];
-const DN=Object.fromEntries(DIRS.map(d=>[d[0],d[1]])),DA=Object.fromEntries(DIRS.map(d=>[d[0],d[2]]));
-// name, summer heat (1 mild to 2 hot), cold winters, monsoon rain side, sea side
-const CITY={blr:['Bengaluru',1,0,'W',''],hyd:['Hyderabad',2,0,'W',''],chn:['Chennai',2,0,'NE','E'],mum:['Mumbai',1.5,0,'W','W'],pune:['Pune',1,0,'W',''],koc:['Kochi',1.5,0,'W','W'],vzg:['Visakhapatnam',1.5,0,'','E'],amd:['Ahmedabad',2,0,'W',''],kol:['Kolkata',2,0,'',''],del:['Delhi NCR',2,1,'',''],jai:['Jaipur',2,1,'',''],lko:['Lucknow',2,1,'',''],oh:['Other city, hot',2,0,'',''],om:['Other city, mild',1,0,'',''],oc:['Other city, cold winters',2,1,'','']};
-const WHO=[['elder','Elders'],['wheel','Someone who can’t use stairs'],['kids','Small children'],['pets','Pets'],['wfh','Work from home']];
-const WANT=[['cool','Cool home'],['quiet','Quiet'],['air','Light and breeze'],['view','View'],['budget','Lower price'],['resale','Resale value'],['mosq','Fewer mosquitoes'],['priv','Privacy and safety'],['garden','Garden or terrace']];
-const BN={best:'Best fit',good:'Good',okay:'Okay',weak:'Weak',skip:'Skipped'};
+const DIRS=[['N',0],['NE',45],['E',90],['SE',135],['S',180],['SW',225],['W',270],['NW',315]];
+const DA=Object.fromEntries(DIRS),isDir=d=>d in DA,dn=d=>t('d_'+d);
+// summer heat (1 mild to 2 hot), cold winters, monsoon rain side, sea side
+const CITY={blr:[1,0,'W',''],hyd:[2,0,'W',''],chn:[2,0,'NE','E'],mum:[1.5,0,'W','W'],pune:[1,0,'W',''],koc:[1.5,0,'W','W'],vzg:[1.5,0,'','E'],amd:[2,0,'W',''],kol:[2,0,'',''],del:[2,1,'',''],jai:[2,1,'',''],lko:[2,1,'',''],oh:[2,0,'',''],om:[1,0,'',''],oc:[2,1,'','']};
+const WHO=['elder','wheel','kids','pets','wfh'],WANT=['cool','quiet','air','view','budget','resale','mosq','priv','garden'];
 const bandOf=(s,b)=>s>=b-4?'best':s>=b-10?'good':s>=b-18?'okay':'weak';
-const DEF={city:'blr',floors:14,road:true,backup:'full',who:['elder','wfh'],want:['cool','quiet','budget'],vastu:1,rate:30,start:2,size:1250,skip:'13',lucky:'',style:'fu',units:4,luckyT:'1, 5',avoidT:'',nscope:'best',mine:false,tab:'floor',fsel:null,view:'door',dsel:{door:null,balc:null},sample:true,
-  flats:[{id:1,name:'Tower A',floor:7,unit:3,of:14,door:'E',balc:'N',price:92},{id:2,name:'Tower B',floor:12,unit:3,of:14,door:'W',balc:'W',price:96},{id:3,name:'Tower A, top floor',floor:14,unit:4,of:14,door:'NE',balc:'E',price:101},{id:4,name:'Tower C, garden flat',floor:0,unit:2,of:10,door:'S',balc:'S',price:78}]};
+const DEF={city:'blr',floors:14,road:true,backup:'full',who:['elder','wfh'],want:['cool','quiet','budget'],vastu:1,rate:30,start:2,size:1250,skip:'13',lucky:'',style:'fu',units:4,luckyT:'1, 5',avoidT:'',nscope:'best',mine:false,tab:'floor',fsel:null,view:'door',dsel:{door:null,balc:null},sample:true,lang:null,
+  flats:[{id:1,nk:'sf1',name:'Tower A',floor:7,unit:3,of:14,door:'E',balc:'N',price:92},{id:2,nk:'sf2',name:'Tower B',floor:12,unit:3,of:14,door:'W',balc:'W',price:96},{id:3,nk:'sf3',name:'Tower A, top floor',floor:14,unit:4,of:14,door:'NE',balc:'E',price:101},{id:4,nk:'sf4',name:'Tower C, garden flat',floor:0,unit:2,of:10,door:'S',balc:'S',price:78}]};
+const fname=fl=>fl.nk?t(fl.nk):fl.name;
 
 // Flat numbers and numerology. The digit total ignores order and zeros, so every numbering style gives the same total.
-const STYN={uf:'unit, then floor',fu:'floor, then unit',fu2:'floor, then 2-digit unit'};
 const pad2=u=>String(u).padStart(2,'0');
 const flatNo=(f,u)=>f===0?`G${st.style==='fu2'?pad2(u):u}`:st.style==='uf'?`${u}${f}`:st.style==='fu2'?`${f}${pad2(u)}`:`${f}${u}`;
 const dsum=s=>[...s].reduce((a,c)=>a+Number(c),0);
 function numer(x){
   const d=String(x).replace(/\D/g,'');if(!d)return null;
-  const full=dsum(d);let t=full,work=d.length>1?`${[...d].join('+')} = ${full}`:'';
-  while(t>9){const n=dsum(String(t));work+=`, then ${[...String(t)].join('+')} = ${n}`;t=n}
-  return {full,root:t,work};
+  const full=dsum(d);let r=full,work=d.length>1?`${[...d].join('+')} = ${full}`:'';
+  while(r>9){const n=dsum(String(r));work+=`${t('then')}${[...String(r)].join('+')} = ${n}`;r=n}
+  return {full,root:r,work};
 }
 const ntag=n=>{if(!n)return '';const a=nums(st.avoidT),l=nums(st.luckyT);return a.includes(n.root)||a.includes(n.full)?'avoid':l.includes(n.root)||l.includes(n.full)?'lucky':''};
 function luckyHits(all){
@@ -339,21 +977,22 @@ function luckyHits(all){
   return hits;
 }
 
-// Floor factors: key, goodness 0..1, good line, weak line
+// Floor factors: key, goodness 0..1, good line key, weak line key
 const FF=[
- ['access',(f,T,c)=>1-f/T*(c.backup==='full'?.55:.9),f=>f===0?'Step straight in, with no lift needed.':'Easy to manage by the stairs in a power cut or lift breakdown.',(f,T,c)=>c.backup==='full'?'A long climb whenever the lifts are down for repairs.':'A long climb in a power cut, as the lifts may not be on backup.'],
- ['kids',(f,T)=>1-.7*f/T,'Low balconies feel safer, and the play area is a quick trip down.','High balconies: insist on child-safe grills and window locks.'],
- ['quiet',(f,T,c)=>{const q=Math.max(3,Math.round(T*.4));return c.road?clamp(.15+.85*f/q):clamp(.6+.4*f/q)},(f,T,c)=>c.road?'High enough to soften road noise and dust.':'Away from gate, parking and play-area noise.',(f,T,c)=>c.road?'Close to traffic noise and road dust.':'Hears the gate, parking and play area.'],
- ['view',(f,T)=>.15+.85*Math.sqrt(f/T),'Open view over the neighbourhood.','The view is mostly the compound wall and nearby buildings.'],
- ['air',(f,T)=>clamp(.2+.8*f/Math.min(T,6)),'Above most nearby low-rise roofs, so more daylight and breeze.','Nearby buildings and trees may block light and breeze.'],
- ['mosq',f=>clamp(.2+.8*f/8),'Residents commonly report fewer mosquitoes this high.','Mosquitoes are more common close to the ground.'],
- ['cool',(f,T,c)=>f===T?(c.heat>=2?.15:.3):f===T-1?.9:1,'No sun-baked roof slab right above you.','Right under the roof slab, which heats up on summer afternoons.'],
- ['priv',f=>[.3,.65,.85][f]??1,'People outside can’t see in, and it is harder for intruders.',f=>f===0?'Walkways and the compound are right outside your windows.':'Low enough for people outside to look in.'],
- ['dry',(f,T)=>f===0?.4:f===T?.55:1,'Away from ground damp and roof leaks.',f=>f===0?'Ground floors can get damp walls from the soil, and water-logging in heavy rain.':'Roof leaks show up first on the top floor unless the waterproofing is good.'],
- ['budget',(f,T,c)=>{const m=rise(T,c);return m>0?1-.9*rise(f,c)/m:1},(f,T,c)=>rise(f,c)?`Small floor-rise charge of ${inr(rise(f,c))}.`:'No floor-rise charge on this floor.',(f,T,c)=>`Floor-rise adds ${inr(rise(f,c))} to the price.`],
- ['resale',(f,T)=>f===0?.45:f===T?.55:clamp(1-.7*Math.abs(f/T-.45)),'Mid floors usually find buyers fastest when you sell.',f=>`Fewer buyers look for ${f===0?'ground':'top'}-floor flats, so resale can take longer.`],
- ['garden',(f,T)=>f===0||f===T?1:.15,f=>f===0?'Ground-floor flats sometimes come with a private garden; ask the builder.':'Top-floor flats sometimes come with terrace rights; ask the builder.','No private garden or terrace at this level.']];
+ ['access',(f,T,c)=>1-f/T*(c.backup==='full'?.55:.9),f=>f===0?'fa_g0':'fa_g',(f,T,c)=>c.backup==='full'?'fa_bf':'fa_bp'],
+ ['kids',(f,T)=>1-.7*f/T,'fk_g','fk_b'],
+ ['quiet',(f,T,c)=>{const q=Math.max(3,Math.round(T*.4));return c.road?clamp(.15+.85*f/q):clamp(.6+.4*f/q)},(f,T,c)=>c.road?'fq_gr':'fq_gc',(f,T,c)=>c.road?'fq_br':'fq_bc'],
+ ['view',(f,T)=>.15+.85*Math.sqrt(f/T),'fv_g','fv_b'],
+ ['air',(f,T)=>clamp(.2+.8*f/Math.min(T,6)),'fair_g','fair_b'],
+ ['mosq',f=>clamp(.2+.8*f/8),'fm_g','fm_b'],
+ ['cool',(f,T,c)=>f===T?(c.heat>=2?.15:.3):f===T-1?.9:1,'fc_g','fc_b'],
+ ['priv',f=>[.3,.65,.85][f]??1,'fp_g',f=>f===0?'fp_b0':'fp_b1'],
+ ['dry',(f,T)=>f===0?.4:f===T?.55:1,'fd_g',f=>f===0?'fd_b0':'fd_bt'],
+ ['budget',(f,T,c)=>{const m=rise(T,c);return m>0?1-.9*rise(f,c)/m:1},(f,T,c)=>rise(f,c)?['fb_gs',{x:inr(rise(f,c))}]:'fb_gn',(f,T,c)=>['fb_b',{x:inr(rise(f,c))}]],
+ ['resale',(f,T)=>f===0?.45:f===T?.55:clamp(1-.7*Math.abs(f/T-.45)),'fr_g',f=>f===0?'fr_b0':'fr_bt'],
+ ['garden',(f,T)=>f===0||f===T?1:.15,f=>f===0?'fg_g0':'fg_gt','fg_b']];
 const FX=Object.fromEntries(FF.map(F=>[F[0],F]));
+const tx=(x,f,T,c)=>{const r=typeof x==='function'?x(f,T,c):x;return Array.isArray(r)?t(r[0],r[1]):t(r)};
 
 function fw(c){
   const w={access:1,kids:0,quiet:1,view:.5,air:1,mosq:.5,cool:1,priv:1,dry:1,budget:c.rate>0&&c.size>0?1:0,resale:.7,garden:0},h=k=>c.who.includes(k);
@@ -367,7 +1006,7 @@ function fw(c){
   return w;
 }
 function floorScores(c0){
-  const c={...c0,heat:(CITY[c0.city]||CITY.blr)[1]},T=Math.max(1,c.floors|0),w=fw(c),tw=Object.values(w).reduce((a,b)=>a+b,0),sk=nums(c.skip),lk=nums(c.lucky),rows=[];
+  const c={...c0,heat:(CITY[c0.city]||CITY.blr)[0]},T=Math.max(1,c.floors|0),w=fw(c),tw=Object.values(w).reduce((a,b)=>a+b,0),sk=nums(c.skip),lk=nums(c.lucky),rows=[];
   for(let f=0;f<=T;f++){
     const parts=FF.map(F=>({k:F[0],v:F[1](f,T,c),w:w[F[0]]}));
     let sc=Math.round(parts.reduce((a,p)=>a+p.w*p.v,0)/tw*100);
@@ -386,11 +1025,11 @@ function floorScores(c0){
 }
 // Reasons are where this floor beats, or falls behind, the typical floor of the same tower
 function floorPC(row,R){
-  const m=R.means,t=x=>typeof x==='function'?x(row.f,R.T,R.c):x,L=row.parts.filter(p=>p.w>=1);
-  const pro=L.filter(p=>p.v>=.8&&p.v-m[p.k]>=.08).sort((a,b)=>b.w*(b.v-m[b.k])-a.w*(a.v-m[a.k])).map(p=>t(FX[p.k][2]));
-  const con=L.filter(p=>p.v<=.5&&m[p.k]-p.v>=.08).sort((a,b)=>b.w*(m[b.k]-b.v)-a.w*(m[a.k]-a.v)).map(p=>t(FX[p.k][3]));
-  if(row.lucky)pro.unshift('One of your lucky numbers.');
-  if(row.skip)con.unshift('A floor number you said you would not take.');
+  const m=R.means,L=row.parts.filter(p=>p.w>=1),say=x=>tx(x,row.f,R.T,R.c);
+  const pro=L.filter(p=>p.v>=.8&&p.v-m[p.k]>=.08).sort((a,b)=>b.w*(b.v-m[b.k])-a.w*(a.v-m[a.k])).map(p=>say(FX[p.k][2]));
+  const con=L.filter(p=>p.v<=.5&&m[p.k]-p.v>=.08).sort((a,b)=>b.w*(m[b.k]-b.v)-a.w*(m[a.k]-a.v)).map(p=>say(FX[p.k][3]));
+  if(row.lucky)pro.unshift(t('lucky_floor'));
+  if(row.skip)con.unshift(t('skip_floor'));
   return {pro,con};
 }
 
@@ -398,21 +1037,14 @@ function floorPC(row,R){
 const VD={N:.9,NE:1,E:1,SE:.5,S:.35,SW:.15,W:.65,NW:.6},PR={N:.35,NE:.2,E:.25,SE:.7,S:1,SW:1,W:.8,NW:.7},RS={N:.9,NE:1,E:1,SE:.5,S:.45,SW:.35,W:.6,NW:.6};
 const CO={N:1,NE:.9,E:.7,SE:.65,S:.55,SW:.25,W:.15,NW:.4},MO={N:.45,NE:.85,E:1,SE:.85,S:.45,SW:.15,W:.05,NW:.15},ST={N:1,NE:.85,E:.55,SE:.6,S:.65,SW:.35,W:.25,NW:.5};
 const WI={N:0,NE:.2,E:.55,SE:.85,S:1,SW:.8,W:.45,NW:.15},RW={N:.9,NE:1,E:.95,SE:.7,S:.45,SW:.1,W:.2,NW:.45},RN={N:.35,NE:.15,E:.35,SE:.6,S:.8,SW:1,W:1,NW:.75},VB={N:.9,NE:1,E:.9,SE:.5,S:.35,SW:.15,W:.45,NW:.6};
-const SUN={N:'Soft, even daylight most of the day, with little direct sun.',NE:'Gentle early-morning sun, then soft light.',E:'Bright morning sun, and shade after noon.',SE:'Morning sun, and more sun in the winter months.',S:'Sun for much of the day in winter; in summer it passes high overhead.',SW:'Hot afternoon sun, strongest from autumn to spring.',W:'Strong afternoon and evening sun; the hottest side in summer.',NW:'Evening sun in summer, and mild the rest of the year.'};
 function doorF(c){const w=k=>c.want.includes(k);
-  return [['vastu',VD,[0,2,5][c.vastu],'Preferred for the main door in common Vastu practice.','Many Vastu followers avoid this door direction; a consultant may suggest remedies.'],
-   ['price',PR,w('budget')?1.5:.5,'Often priced lower than East or North-facing flats, as commonly seen in South Indian cities.','Usually costs more, because so many buyers ask for it.'],
-   ['resale',RS,w('resale')?2.5:.8,'Easy to resell: it is what most buyers ask for.','Fewer buyers ask for it, so resale can take longer.']].filter(x=>x[2]>0)}
+  return [['vastu',VD,[0,2,5][c.vastu],'dv_g','dv_b'],['price',PR,w('budget')?1.5:.5,'dp_g','dp_b'],['resale',RS,w('resale')?2.5:.8,'dr_g','dr_b']].filter(x=>x[2]>0)}
 function balcF(c){
-  const C=CITY[c.city]||CITY.blr,w=k=>c.want.includes(k),h=k=>c.who.includes(k),sea=C[4],rain=C[3]==='W'?RW:C[3]==='NE'?RN:null;
-  const SEA=sea?Object.fromEntries(DIRS.map(([d,,a])=>[d,.5+.5*Math.cos((a-DA[sea])*Math.PI/180)])):null;
-  return [['cool',CO,C[1]+(w('cool')?3:0)+(h('elder')?1:0),'Little harsh sun, so rooms stay cooler.','Takes the hot afternoon sun; expect more AC use.'],
-   ['morn',MO,.8+(w('air')?2.5:0),'Morning sun into your rooms.','Little or no morning sun.'],
-   ['even',ST,h('wfh')?2.5:.4,'Steady light for screen work, with little glare.','Low sun shines straight in at times; plan blinds for screen work.'],
-   ['wint',WI,C[2]?2.5:0,'Welcome winter sun warms the rooms.','Little winter sun, so rooms stay cold in December and January.'],
-   ['rain',rain,rain?1:0,'Sheltered from the main monsoon rain, so the balcony stays drier.',C[3]==='NE'?'Faces the north-east monsoon rain of October to December.':'Faces the south-west monsoon rain; expect a wet balcony.'],
-   ['sea',SEA,sea?(w('air')?2:1):0,'Catches the afternoon sea breeze.','Away from the sea breeze.'],
-   ['vastu',VB,[0,1,2.5][c.vastu],'Open balconies on this side are favoured in Vastu.','Vastu prefers fewer openings on this side.']].filter(x=>x[1]&&x[2]>0)}
+  const C=CITY[c.city]||CITY.blr,w=k=>c.want.includes(k),h=k=>c.who.includes(k),sea=C[3],rain=C[2]==='W'?RW:C[2]==='NE'?RN:null;
+  const SEA=sea?Object.fromEntries(DIRS.map(([d,a])=>[d,.5+.5*Math.cos((a-DA[sea])*Math.PI/180)])):null;
+  return [['cool',CO,C[0]+(w('cool')?3:0)+(h('elder')?1:0),'bc_g','bc_b'],['morn',MO,.8+(w('air')?2.5:0),'bm_g','bm_b'],['even',ST,h('wfh')?2.5:.4,'be_g','be_b'],
+   ['wint',WI,C[1]?2.5:0,'bw_g','bw_b'],['rain',rain,rain?1:0,'brn_g',C[2]==='NE'?'brn_bne':'brn_bsw'],['sea',SEA,sea?(w('air')?2:1):0,'bs_g','bs_b'],
+   ['vastu',VB,[0,1,2.5][c.vastu],'bv_g','bv_b']].filter(x=>x[1]&&x[2]>0)}
 function dirScores(F){
   const tw=F.reduce((a,x)=>a+x[2],0)||1,sc={},band={};
   DIRS.forEach(([d])=>{sc[d]=Math.round(F.reduce((a,x)=>a+x[2]*x[1][d],0)/tw*100)});
@@ -420,16 +1052,17 @@ function dirScores(F){
   DIRS.forEach(([d])=>{band[d]=bandOf(sc[d],best)});
   return {F,sc,band,order:DIRS.map(d=>d[0]).sort((a,b)=>sc[b]-sc[a]),flat:best-Math.min(...v)<12};
 }
-function dirPC(D,d){const L=D.F.filter(x=>x[2]>=.8).sort((a,b)=>b[2]-a[2]);return {pro:L.filter(x=>x[1][d]>=.75).map(x=>x[3]),con:L.filter(x=>x[1][d]<=.4).map(x=>x[4])}}
+function dirPC(D,d){const L=D.F.filter(x=>x[2]>=.8).sort((a,b)=>b[2]-a[2]);return {pro:L.filter(x=>x[1][d]>=.75).map(x=>t(x[3])),con:L.filter(x=>x[1][d]<=.4).map(x=>t(x[4]))}}
 function flatEval(fl){
   const of=Math.max(1,fl.of|0),f=clamp(fl.floor|0,0,of),R=floorScores({...st,floors:of}),row=R.rows[f];
   const d=DS.door.sc[fl.door],b=DS.balc.sc[fl.balc],dw=[.12,.2,.35][st.vastu],bw=.28;
-  const no=fl.unit?flatNo(f,fl.unit):'',n=no?numer(no):null,t=ntag(n);
-  const sc=clamp(Math.round((1-dw-bw)*row.sc+dw*d+bw*b)+(t==='lucky'?3:t==='avoid'?-5:0),0,100);
-  const fp=floorPC(row,R),dp=dirPC(DS.door,fl.door),bp=dirPC(DS.balc,fl.balc),D=t=>`${DN[fl.door]} door: ${lc(t)}`,B=t=>`${DN[fl.balc]} balcony: ${lc(t)}`;
+  const no=fl.unit?flatNo(f,fl.unit):'',n=no?numer(no):null,g=ntag(n);
+  const sc=clamp(Math.round((1-dw-bw)*row.sc+dw*d+bw*b)+(g==='lucky'?3:g==='avoid'?-5:0),0,100);
+  const fp=floorPC(row,R),dp=dirPC(DS.door,fl.door),bp=dirPC(DS.balc,fl.balc);
+  const D=x=>t('door_line',{d:dn(fl.door),t:lcx(x)}),B=x=>t('balc_line',{d:dn(fl.balc),t:lcx(x)});
   const pro=[...fp.pro.slice(0,2),...dp.pro.slice(0,1).map(D),...bp.pro.slice(0,1).map(B)],con=[...fp.con.slice(0,1),...dp.con.slice(0,1).map(D),...bp.con.slice(0,1).map(B)];
-  if(t==='lucky')pro.unshift(`Flat ${no} adds up to ${n.root}, one of your lucky totals.`);
-  if(t==='avoid')con.unshift(`Flat ${no} adds up to ${n.root}, a total you want to avoid.`);
+  if(g==='lucky')pro.unshift(t('flat_lucky',{no,n:n.root}));
+  if(g==='avoid')con.unshift(t('flat_avoid',{no,n:n.root}));
   return {sc,f,of,no,n,pro:pro.slice(0,3),con};
 }
 
@@ -438,7 +1071,7 @@ const CHD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/><
 const SEG={road:v=>v==='1',backup:v=>v,vastu:Number,view:v=>v,style:v=>v,nscope:v=>v};
 const selF=()=>st.fsel==null||st.fsel>FR.T?FR.pick:st.fsel;
 const selD=()=>st.dsel[st.view]||DS[st.view].order[0];
-const pcHTML=(pro,con)=>pro.length||con.length?`<ul class="pc">${pro.map(t=>`<li class="pro">${esc(t)}</li>`).join('')}${con.map(t=>`<li class="con">${esc(t)}</li>`).join('')}</ul>`:'<p class="hint">Nothing stands out here either way.</p>';
+const pcHTML=(pro,con)=>pro.length||con.length?`<ul class="pc">${pro.map(x=>`<li class="pro">${esc(x)}</li>`).join('')}${con.map(x=>`<li class="con">${esc(x)}</li>`).join('')}</ul>`:`<p class="hint">${t('nothing')}</p>`;
 
 function compute(){FR=floorScores(st);DS={door:dirScores(doorF(st)),balc:dirScores(balcF(st))}}
 function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
@@ -447,16 +1080,16 @@ function fix(s){
   const o=Object.assign(clone(DEF),s||{});
   if(!CITY[o.city])o.city='blr';
   o.floors=clamp(parseInt(o.floors,10)||14,1,80);
-  o.who=Array.isArray(o.who)?o.who.filter(k=>WHO.some(w=>w[0]===k)):[];
-  o.want=Array.isArray(o.want)?o.want.filter(k=>WANT.some(w=>w[0]===k)):[];
+  o.who=Array.isArray(o.who)?o.who.filter(k=>WHO.includes(k)):[];
+  o.want=Array.isArray(o.want)?o.want.filter(k=>WANT.includes(k)):[];
   o.vastu=[0,1,2].includes(+o.vastu)?+o.vastu:1;o.road=!!o.road;o.backup=o.backup==='part'?'part':'full';
   ['rate','start','size'].forEach(k=>{o[k]=Math.max(0,+o[k]||0)});
   ['skip','lucky','luckyT','avoidT'].forEach(k=>{o[k]=String(o[k]||'').slice(0,40)});
   if(s&&s.mine&&!('luckyT' in s))o.luckyT='';
-  o.style=STYN[o.style]?o.style:'fu';o.units=clamp(parseInt(o.units,10)||4,1,30);o.nscope=o.nscope==='all'?'all':'best';
-  o.view=o.view==='balc'?'balc':'door';o.fsel=Number.isInteger(o.fsel)?o.fsel:null;
-  const ds=o.dsel||{};o.dsel={door:DN[ds.door]?ds.door:null,balc:DN[ds.balc]?ds.balc:null};
-  o.flats=Array.isArray(o.flats)?o.flats.filter(x=>x&&DN[x.door]&&DN[x.balc]).map(x=>({id:+x.id||Date.now()+Math.random(),name:String(x.name||'Flat').slice(0,40),floor:clamp(parseInt(x.floor,10)||0,0,80),unit:clamp(parseInt(x.unit,10)||0,0,99),of:clamp(parseInt(x.of,10)||14,1,80),door:x.door,balc:x.balc,price:Math.max(0,+x.price||0)})):[];
+  o.style=['uf','fu','fu2'].includes(o.style)?o.style:'fu';o.units=clamp(parseInt(o.units,10)||4,1,30);o.nscope=o.nscope==='all'?'all':'best';
+  o.view=o.view==='balc'?'balc':'door';o.fsel=Number.isInteger(o.fsel)?o.fsel:null;o.lang=LANGS.includes(o.lang)?o.lang:null;
+  const ds=o.dsel||{};o.dsel={door:isDir(ds.door)?ds.door:null,balc:isDir(ds.balc)?ds.balc:null};
+  o.flats=Array.isArray(o.flats)?o.flats.filter(x=>x&&isDir(x.door)&&isDir(x.balc)).map(x=>({id:+x.id||Date.now()+Math.random(),...(/^sf[1-4]$/.test(x.nk)?{nk:x.nk}:{}),name:String(x.name||'Flat').slice(0,40),floor:clamp(parseInt(x.floor,10)||0,0,80),unit:clamp(parseInt(x.unit,10)||0,0,99),of:clamp(parseInt(x.of,10)||14,1,80),door:x.door,balc:x.balc,price:Math.max(0,+x.price||0)})):[];
   return o;
 }
 
@@ -466,9 +1099,7 @@ function drawTower(){
   const T=FR.T,sel=selF(),gy=H-(st.road?26:14),top=54,fh=(gy-top)/(T+1),gap=fh>7?1.5:.6;
   const tw=Math.round(Math.min(200,Math.max(116,W*.43))),x0=42,x1=x0+tw,yF=f=>gy-(f+1)*fh;
   let o=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky)"/></linearGradient><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--weak)"/><rect width="1.6" height="6" fill="var(--mute)" opacity=".55"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#sk)"/>`;
-  // sun over the roof
   const sx=W-34,sy=32;o+=`<g stroke="var(--sun)" stroke-width="2.4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${sx+17*Math.cos(r)}" y1="${sy+17*Math.sin(r)}" x2="${sx+23*Math.cos(r)}" y2="${sy+23*Math.sin(r)}"/>`}).join('')}</g><circle cx="${sx}" cy="${sy}" r="12" fill="var(--sun)"/>`;
-  // low-rise neighbours and trees
   const hx=x1+86,n=Math.max(1,Math.floor((W-10-hx)/62));
   if(W-10-hx>=46)for(let i=0;i<n;i++){
     const w=Math.min(56,(W-10-hx)/n-6),x=hx+i*((W-10-hx)/n),lv=[4,3,4,2][i%4],h=Math.max(18,Math.min(lv*fh,(gy-top)*.5));
@@ -476,10 +1107,8 @@ function drawTower(){
     if(h>30)for(let r=0;r<Math.floor(h/14)-1;r++)o+=`<rect x="${x+w*.18}" y="${gy-h+8+r*14}" width="${w*.22}" height="6" fill="var(--win)"/><rect x="${x+w*.52}" y="${gy-h+8+r*14}" width="${w*.22}" height="6" fill="var(--win)"/>`;
     o+=`<rect x="${x-9}" y="${gy-14}" width="3" height="14" fill="var(--conc)"/><circle cx="${x-7.5}" cy="${gy-19}" r="9" fill="var(--tree)"/>`;
   }
-  // roof: parapet, lift room and tank
   const ry=yF(T);
   o+=`<rect x="${x0+tw*.16}" y="${ry-24}" width="${tw*.3}" height="18" fill="var(--conc)"/><rect x="${x0+tw*.2}" y="${ry-34}" width="${tw*.18}" height="10" fill="var(--conc)"/><rect x="${x0-3}" y="${ry-6}" width="${tw+6}" height="6" fill="var(--conc)"/>`;
-  // floors
   for(const r of FR.rows){
     const y=yF(r.f),fill=r.band==='skip'?'url(#ht)':`var(--${r.band})`;
     o+=`<g class="fl-g" data-f="${r.f}"><rect x="${x0}" y="${y+gap/2}" width="${tw}" height="${fh-gap}" fill="${fill}"/>`;
@@ -488,18 +1117,14 @@ function drawTower(){
     o+='</g>';
   }
   o+=`<rect x="${x1-tw*.1}" y="${ry}" width="${tw*.1}" height="${gy-ry}" fill="#000" opacity=".08" pointer-events="none"/><rect x="${x0}" y="${ry}" width="2" height="${gy-ry}" fill="#fff" opacity=".35" pointer-events="none"/>`;
-  // ground or road
   o+=st.road?`<rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="var(--road)"/><line x1="${x0}" y1="${gy+(H-gy)/2}" x2="${W}" y2="${gy+(H-gy)/2}" stroke="#fff" stroke-width="2" stroke-dasharray="10 9" opacity=".55"/><rect x="${W*.58}" y="${gy+5}" width="26" height="11" rx="4" fill="var(--sun)"/><rect x="${W*.22}" y="${gy+12}" width="24" height="10" rx="4" fill="#e9edf1"/>`:`<rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="var(--grass)"/>`;
-  // selected floor
   const ys=yF(sel);o+=`<rect x="${x0-3}" y="${ys+gap/2-2}" width="${tw+6}" height="${fh-gap+4}" rx="2" fill="none" stroke="var(--pick)" stroke-width="3" pointer-events="none"/>`;
-  // floor numbers, placed without overlap
   const step=fh>=15?1:fh>=8?2:fh>=4?5:10,want=[sel,T,0];for(let f=0;f<=T;f+=step)want.push(f);
   const placed=[];
   for(const f of want){const y=yF(f)+fh/2+4.5;if(placed.some(p=>p.f===f||Math.abs(p.y-y)<15))continue;placed.push({f,y});
     o+=`<text x="${x0-9}" y="${y}" text-anchor="end" font-size="${f===sel?15:13}" font-weight="${f===sel?800:600}" fill="var(${f===sel?'--pick':'--mute'})">${f===0?'G':f}</text>`}
-  // best range bracket
   const bt=yF(FR.hi)+3,bb=yF(FR.lo)+fh-3,bx=x1+10,my=(bt+bb)/2;
-  o+=`<path d="M${bx-5} ${bt}H${bx}V${bb}H${bx-5}" fill="none" stroke="var(--best)" stroke-width="2.5" stroke-linejoin="round"/><text class="halo" x="${bx+8}" y="${my-3}" font-size="14" font-weight="800" fill="var(--ink)">Best</text><text class="halo" x="${bx+8}" y="${my+14}" font-size="13" font-weight="600" fill="var(--mute)">${FR.lo===FR.hi?(FR.lo?ord(FR.lo):'G'):`${FR.lo?ord(FR.lo):'G'}–${ord(FR.hi)}`}</text>`;
+  o+=`<path d="M${bx-5} ${bt}H${bx}V${bb}H${bx-5}" fill="none" stroke="var(--best)" stroke-width="2.5" stroke-linejoin="round"/><text class="halo" x="${bx+8}" y="${my-3}" font-size="14" font-weight="800" fill="var(--ink)">${esc(t('svg_best'))}</text><text class="halo" x="${bx+8}" y="${my+14}" font-size="13" font-weight="600" fill="var(--mute)">${esc(FR.lo===FR.hi?ordS(FR.lo):`${ordS(FR.lo)}–${ordS(FR.hi)}`)}</text>`;
   s.innerHTML=o;
 }
 
@@ -510,83 +1135,83 @@ function drawRose(){
   const P=(r,a)=>{a=a*Math.PI/180;return [(cx+r*Math.sin(a)).toFixed(1),(cy-r*Math.cos(a)).toFixed(1)]};
   const [ax,ay]=P(ra,78),[bx,by]=P(ra,282),[sx,sy]=P(ra,157);
   let o=`<circle cx="${cx}" cy="${cy}" r="${R+6}" fill="var(--card)"/><path d="M${ax} ${ay}A${ra} ${ra} 0 1 1 ${bx} ${by}" fill="none" stroke="var(--sun)" stroke-width="2" stroke-dasharray="5 6"/><circle cx="${sx}" cy="${sy}" r="8" fill="var(--sun)"/>`;
-  for(const [d,,a] of DIRS){
+  for(const [d,a] of DIRS){
     const [x1,y1]=P(r0,a-21.5),[x2,y2]=P(R,a-21.5),[x3,y3]=P(R,a+21.5),[x4,y4]=P(r0,a+21.5),b=D.band[d];
     o+=`<path class="wd" data-d="${d}" d="M${x1} ${y1}L${x2} ${y2}A${R} ${R} 0 0 1 ${x3} ${y3}L${x4} ${y4}A${r0} ${r0} 0 0 0 ${x1} ${y1}Z" fill="var(--${b})"/>`;
-    if(R>=90){const [tx,ty]=P((r0+R)/2+4,a);o+=`<text class="ws" x="${tx}" y="${+ty+5}" text-anchor="middle" font-size="15" fill="var(--on-${b})">${D.sc[d]}</text>`}
+    if(R>=90){const [px,py]=P((r0+R)/2+4,a);o+=`<text class="ws" x="${px}" y="${+py+5}" text-anchor="middle" font-size="15" fill="var(--on-${b})">${D.sc[d]}</text>`}
     const [lx,ly]=P(R+16,a);o+=`<text class="wl" x="${lx}" y="${+ly+5}" text-anchor="middle" font-size="14" fill="var(${d==='N'?'--pick':'--ink'})">${d}</text>`;
   }
   const a=DA[sel],[p1,q1]=P(r0,a-21.5),[p2,q2]=P(R,a-21.5),[p3,q3]=P(R,a+21.5),[p4,q4]=P(r0,a+21.5);
   o+=`<path d="M${p1} ${q1}L${p2} ${q2}A${R} ${R} 0 0 1 ${p3} ${q3}L${p4} ${q4}A${r0} ${r0} 0 0 0 ${p1} ${q1}Z" fill="none" stroke="var(--pick)" stroke-width="3.5" stroke-linejoin="round" pointer-events="none"/>`;
-  // the flat in the middle turns to the chosen direction
   const q=r0*1.05;
   o+=`<g transform="translate(${cx} ${cy}) rotate(${a})" pointer-events="none"><rect x="${-q/2}" y="${-q/2}" width="${q}" height="${q}" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><path d="M${-q/2} ${q*.08}H${q*.06}V${q/2}M${q*.06} ${-q*.12}H${q/2}" fill="none" stroke="var(--mute)" stroke-width="1"/>${st.view==='door'?`<rect x="${-q*.15}" y="${-q/2-2.5}" width="${q*.3}" height="5" fill="var(--pick)"/><path d="M0 ${-q/2-6}V${-q/2-17}M-5 ${-q/2-12}L0 ${-q/2-18}L5 ${-q/2-12}" fill="none" stroke="var(--pick)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`:`<rect x="${-q*.42}" y="${-q/2-8}" width="${q*.84}" height="8" fill="var(--sun)"/>`}</g>`;
   s.innerHTML=o;
 }
 
 function asks(){
-  const T=FR.T,p=selF(),h=k=>st.who.includes(k),q=[];
-  q.push(st.rate>0?'Is the floor-rise charged on carpet area or super built-up area, and from which floor exactly?':'Is there a floor-rise charge? Ask for it in writing with the price sheet.');
-  if(T>=8)q.push('How many lifts serve each tower, and do all of them run on generator backup?');
-  if(p>=T-2)q.push('Is water fed by gravity from an overhead tank? Floors just below the tank can get low pressure without a booster pump.');
-  if(p===T)q.push('What waterproofing and heat insulation is on the roof, and who may use the terrace?');
-  if(p<=1)q.push('How high is the plinth above the road, and has the site ever flooded in heavy rain?');
-  if(st.road)q.push('Which flats face the road, and can those windows take double glazing?');
-  if(h('kids'))q.push('How high are the balcony railings, and are safety grills allowed?');
-  if(T>=10)q.push('Where are the fire staircases, and is there a refuge area for the upper floors?');
-  q.push('Can anything taller come up next door and block light or view from this floor?');
-  return q.slice(0,6);
+  const T=FR.T,p=selF(),h=k=>st.who.includes(k),q=[st.rate>0?'ask_rate':'ask_norate'];
+  if(T>=8)q.push('ask_lifts');
+  if(p>=T-2)q.push('ask_water');
+  if(p===T)q.push('ask_roof');
+  if(p<=1)q.push('ask_plinth');
+  if(st.road)q.push('ask_road');
+  if(h('kids'))q.push('ask_kids');
+  if(T>=10)q.push('ask_fire');
+  q.push('ask_next');
+  return q.slice(0,6).map(k=>t(k));
 }
 function shareText(){
-  const R=FR,Do=DS.door,Ba=DS.balc,why=floorPC(R.rows[R.pick],R).pro.slice(0,2),lh=luckyHits(false);
-  return [`My floor and facing pick (${CITY[st.city][0]}, G+${R.T} tower)`,
-    `Best floors: ${R.lo===R.hi?ord(R.lo):ord(R.lo)+' to '+ord(R.hi)}. Top pick: ${ordF(R.pick)}, ${R.rows[R.pick].sc}% match.`,
-    `Main door: ${Do.flat?'any direction works':DN[Do.order[0]]+', then '+DN[Do.order[1]]}.`,
-    `Balcony and windows: ${DN[Ba.order[0]]}, then ${DN[Ba.order[1]]}.`,
-    ...(lh.length?[`Lucky flats on the best floors (total ${nums(st.luckyT).join(' or ')}): ${lh.slice(0,8).map(x=>x.no).join(', ')}${lh.length>8?' and more':''}.`]:[]),
-    ...(why.length?['Why: '+why.join(' ')]:[]),'Made with Floor and Facing Picker'].join('\n');
+  const R=FR,Do=DS.door,Ba=DS.balc,why=floorPC(R.rows[R.pick],R).pro.slice(0,2),lh=luckyHits(false),r=R.lo===R.hi?ordW(R.lo):`${ordW(R.lo)} – ${ordW(R.hi)}`;
+  return [t('sh_h',{c:cityName(st.city),t:R.T}),t('sh_best',{r,f:ordF(R.pick),p:R.rows[R.pick].sc}),
+    t('sh_door',{d:Do.flat?t('sh_any'):t('sh_then',{a:dn(Do.order[0]),b:dn(Do.order[1])})}),
+    t('sh_balc',{d:t('sh_then',{a:dn(Ba.order[0]),b:dn(Ba.order[1])})}),
+    ...(lh.length?[t('sh_lucky',{l:nums(st.luckyT).join(t('or')),list:lh.slice(0,8).map(x=>x.no).join(', ')+(lh.length>8?t('sh_more'):'')})]:[]),
+    ...(why.length?[t('sh_why',{w:why.join(' ')})]:[]),t('sh_made')].join('\n');
 }
+const cityName=k=>t('c_'+k);
 
 function renderFloor(){
   const R=FR,T=R.T,s=selF(),r=R.rows[s],p=floorPC(r,R);
-  $('#fTitle').textContent=R.lo===R.hi?`Best floor for you: the ${ordF(R.lo)}`:`Best floors for you: ${ord(R.lo)} to ${ord(R.hi)}`;
-  $('#fLede').textContent=`Top pick is the ${ordF(R.pick)} of a G+${T} tower, a ${R.rows[R.pick].sc}% match. No floor gets everything right; this one gives up the least of what you asked for.`;
-  const rs=st.rate>0&&st.size>0?`<p class="rise">Floor-rise on this floor: <b>${rise(s,st)?inr(rise(s,st))+' extra':'none'}</b></p>`:'';
-  $('#fCard').innerHTML=`<div class="fhead"><button type="button" class="step" data-act="sdown" aria-label="One floor down"${s===0?' disabled':''}>${CHD}</button><div class="fname"><b>${cap(ordF(s))}</b><span class="badge b-${r.band}">${BN[r.band]}, ${r.sc}% match</span></div><button type="button" class="step" data-act="sup" aria-label="One floor up"${s===T?' disabled':''}>${CHU}</button></div>${rs}${pcHTML(p.pro.slice(0,4),p.con.slice(0,3))}`;
+  $('#fTitle').textContent=R.lo===R.hi?t('title_one',{f:ordF(R.lo)}):t('title_range',{a:ordW(R.lo),b:ordW(R.hi)});
+  $('#fLede').textContent=t('f_lede',{f:ordF(R.pick),t:T,p:R.rows[R.pick].sc});
+  const rs=st.rate>0&&st.size>0?`<p class="rise">${t('rise_here')} <b>${rise(s,st)?t('rise_extra',{x:inr(rise(s,st))}):t('rise_none')}</b></p>`:'';
+  $('#fCard').innerHTML=`<div class="fhead"><button type="button" class="step" data-act="sdown" aria-label="${esc(t('a_down'))}"${s===0?' disabled':''}>${CHD}</button><div class="fname"><b>${esc(cap(ordF(s)))}</b><span class="badge b-${r.band}">${esc(t('match',{b:t('band_'+r.band),p:r.sc}))}</span></div><button type="button" class="step" data-act="sup" aria-label="${esc(t('a_up'))}"${s===T?' disabled':''}>${CHU}</button></div>${rs}${pcHTML(p.pro.slice(0,4),p.con.slice(0,3))}`;
   $('#ask').innerHTML=asks().map(q=>`<li>${esc(q)}</li>`).join('');
   renderNum();drawTower();
 }
 function renderNum(){
   const s=selF(),L=nums(st.luckyT),A=nums(st.avoidT),cells=[];
-  for(let u=1;u<=st.units;u++){const no=flatNo(s,u),n=numer(no),t=ntag(n);cells.push(`<div class="un ${t}"><b>${no}</b><small>total ${n.root}${t==='lucky'?', lucky':t==='avoid'?', avoid':''}</small></div>`)}
-  $('#nTop').innerHTML=`<p class="nsub">Numbered ${STYN[st.style]}, so unit 4 on the 3rd floor is ${flatNo(3,4)}. ${L.length?`Lucky totals: ${L.join(', ')}.`:'No lucky totals set yet.'}${A.length?` Avoiding: ${A.join(', ')}.`:''} <button type="button" class="lnk" data-act="go-num">Change</button></p><h3 class="nh">Flats on the ${ordF(s)}</h3><div class="units">${cells.join('')}</div>`;
-  const all=st.nscope==='all',hits=luckyHits(all),R=FR;
-  $('#nList').innerHTML=!L.length?'<p class="nsub">Add your lucky totals under "Flat numbers and numerology" on the You tab to see which flats match.</p>':hits.length?`<p class="nsub">${hits.length} flat${hits.length>1?'s':''} ${all?'in the tower':`on the ${R.lo===R.hi?ordF(R.lo):ord(R.lo)+' to '+ordF(R.hi)}`} add${hits.length>1?'':'s'} up to ${L.join(' or ')}. Tap one to see its floor.</p><div class="units">${hits.slice(0,60).map(h=>`<button type="button" class="un" data-f="${h.f}" aria-label="Flat ${h.no}, ${ordF(h.f)}, total ${h.n.root}"><b>${h.no}</b><small>${h.f?ord(h.f)+' floor':'Ground'}, total ${h.n.root}</small></button>`).join('')}</div>${hits.length>60?`<p class="nsub">And ${hits.length-60} more.</p>`:''}`:`<p class="nsub">No flat ${all?'in the tower':'on your best floors'} adds up to ${L.join(' or ')}.${all?'':' Try the whole tower.'}</p>`;
+  for(let u=1;u<=st.units;u++){const no=flatNo(s,u),n=numer(no),g=ntag(n);cells.push(`<div class="un ${g}"><b>${no}</b><small>${esc(t('n_total',{n:n.root}))}${g?', '+esc(t(g==='lucky'?'n_tag_l':'n_tag_a')):''}</small></div>`)}
+  $('#nTop').innerHTML=`<p class="nsub">${esc(t('n_style',{s:low(t('st_'+st.style)),f:ordF(3),n:flatNo(3,4)}))} ${esc(L.length?t('n_lucky',{l:L.join(', ')}):t('n_nolucky'))}${A.length?' '+esc(t('n_avoid',{a:A.join(', ')})):''} <button type="button" class="lnk" data-act="go-num">${esc(t('n_change'))}</button></p><h3 class="nh">${esc(t('n_on',{f:ordF(s)}))}</h3><div class="units">${cells.join('')}</div>`;
+  const all=st.nscope==='all',hits=luckyHits(all),R=FR,l=L.join(t('or'));
+  $('#nList').innerHTML=!L.length?`<p class="nsub">${esc(t('n_add'))}</p>`:hits.length?`<p class="nsub">${esc(all?t('n_hits_all',{l,n:hits.length}):t('n_hits_best',{r:rangeW(R.lo,R.hi),l,n:hits.length}))}</p><div class="units">${hits.slice(0,60).map(h=>`<button type="button" class="un" data-f="${h.f}" aria-label="${esc(t('chip_a',{no:h.no,f:ordF(h.f),n:h.n.root}))}"><b>${h.no}</b><small>${esc(cap(ordF(h.f)))}, ${esc(t('n_total',{n:h.n.root}))}</small></button>`).join('')}</div>${hits.length>60?`<p class="nsub">${esc(t('n_more',{n:hits.length-60}))}</p>`:''}`:`<p class="nsub">${esc(all?t('n_none_all',{l}):t('n_none_best',{l}))}</p>`;
   renderCheck();
 }
 function renderCheck(){
-  const v=$('#ncheck').value,n=numer(v),t=ntag(n);
-  $('#nRes').innerHTML=!v.trim()?'':!n?'Type a number with digits, like 1203.':`${n.work?esc(n.work)+'. ':''}Total <b>${n.root}</b>: ${t==='lucky'?'one of your lucky totals.':t==='avoid'?'a total you want to avoid.':nums(st.luckyT).length?'not one of your lucky totals.':'add your lucky totals on the You tab to compare.'}`;
+  const v=$('#ncheck').value,n=numer(v),g=ntag(n);
+  $('#nRes').innerHTML=!v.trim()?'':!n?esc(t('c_bad')):`${n.work?esc(n.work)+'. ':''}${esc(t('c_total',{n:'\u0000'})).replace('\u0000',`<b>${n.root}</b>`)} ${esc(t(g==='lucky'?'c_lucky':g==='avoid'?'c_avoid':nums(st.luckyT).length?'c_not':'c_none'))}`;
 }
 function renderFacing(){
   const v=st.view,D=DS[v],d=selD(),Do=DS.door,Ba=DS.balc,o=D.order,p=dirPC(D,d);
-  $('#dTitle').textContent=Do.flat?`Any door direction, ${DN[Ba.order[0]].toLowerCase()}-facing balcony`:`${DN[Do.order[0]]}-facing door, ${DN[Ba.order[0]].toLowerCase()}-facing balcony`;
-  $('#dLede').textContent=v==='door'&&Do.flat?'The door direction hardly changes things for you. Use that when you bargain: South and West-facing flats are often priced lower.':`For the ${v==='door'?'main door':'balcony and big windows'}, ${DN[o[0]]} leads, then ${DN[o[1]]} and ${DN[o[2]]}.`;
-  $('#bars').innerHTML=o.map(k=>`<button type="button" class="bar" data-d="${k}" aria-pressed="${k===d}"><span>${DN[k]}</span><span class="track"><i style="width:${D.sc[k]}%;background:var(--${D.band[k]})"></i></span><b>${D.sc[k]}</b></button>`).join('');
-  $('#dCard').innerHTML=`<div class="fname"><b>${DN[d]}-facing ${v==='door'?'door':'balcony'}</b><span class="badge b-${D.band[d]}">${BN[D.band[d]]}, ${D.sc[d]}% match</span></div><p>${v==='door'?`Step out of the main door and you face ${DN[d].toLowerCase()}.`:SUN[d]}</p>${pcHTML(p.pro,p.con)}`;
+  $('#dTitle').textContent=Do.flat?t('face_any',{b:low(dn(Ba.order[0]))}):t('face_title',{d:dn(Do.order[0]),b:low(dn(Ba.order[0]))});
+  $('#dLede').textContent=v==='door'&&Do.flat?t('face_flat'):t(v==='door'?'face_door':'face_balc',{a:dn(o[0]),b:dn(o[1]),c:dn(o[2])});
+  $('#bars').innerHTML=o.map(k=>`<button type="button" class="bar" data-d="${k}" aria-pressed="${k===d}"><span>${esc(dn(k))}</span><span class="track"><i style="width:${D.sc[k]}%;background:var(--${D.band[k]})"></i></span><b>${D.sc[k]}</b></button>`).join('');
+  $('#dCard').innerHTML=`<div class="fname"><b>${esc(t(v==='door'?'dc_door':'dc_balc',{d:dn(d)}))}</b><span class="badge b-${D.band[d]}">${esc(t('match',{b:t('band_'+D.band[d]),p:D.sc[d]}))}</span></div><p>${esc(v==='door'?t('step_out',{d:low(dn(d))}):t('sun_'+d))}</p>${pcHTML(p.pro,p.con)}`;
   drawRose();
 }
 function renderCompare(){
   const L=st.flats.map(fl=>Object.assign({fl},flatEval(fl))).sort((a,b)=>b.sc-a.sc),top=L.length?L[0].sc:0;
-  $('#cTitle').textContent=L.length>1?`${L[0].fl.name} fits you best`:L.length?`${L[0].fl.name} is a ${L[0].sc}% match`:'Compare the flats on your shortlist';
+  $('#cTitle').textContent=L.length>1?t('cmp_best',{n:fname(L[0].fl)}):L.length?t('cmp_one',{n:fname(L[0].fl),p:L[0].sc}):t('cmp_none');
   $('#cEx').hidden=!st.sample||!L.length;
-  $('#flats').innerHTML=L.length?L.map((x,i)=>{const fl=x.fl,b=bandOf(x.sc,top);return `<article class="fl"><div class="ring" style="--p:${x.sc};--c:var(--${b})"><b>${x.sc}</b></div><div class="fb"><h3>${esc(fl.name)}${i===0&&L.length>1?'<span class="badge b-best">Best match</span>':''}</h3><p class="meta">${x.no?`Flat ${esc(x.no)} (total ${x.n.root}) on the ${ordF(x.f)}`:cap(ordF(x.f))} of G+${x.of}, ${DN[fl.door]} door, ${DN[fl.balc]} balcony${fl.price?`, <span style="white-space:nowrap">₹${esc(fl.price)} lakh</span>`:''}</p>${pcHTML(x.pro,x.con)}<div class="btns sm"><button type="button" class="btn" data-act="cedit" data-id="${esc(fl.id)}">Edit</button><button type="button" class="btn" data-act="cdel" data-id="${esc(fl.id)}">Remove</button></div></div></article>`}).join(''):'<div class="empty">No flats yet. Add the ones you are choosing between, with their floor and facing.</div>';
+  $('#flats').innerHTML=L.length?L.map((x,i)=>{const fl=x.fl,b=bandOf(x.sc,top);
+    const meta=esc(x.no?t('meta_no',{no:x.no,n:x.n.root,f:ordF(x.f),t:x.of}):t('meta_f',{f:cap(ordF(x.f)),t:x.of}))+', '+esc(t('meta_dirs',{d:dn(fl.door),b:dn(fl.balc)}))+(fl.price?`, <span class="nw">${esc(t('price_l',{p:fl.price}))}</span>`:'');
+    return `<article class="fl"><div class="ring" style="--p:${x.sc};--c:var(--${b})"><b>${x.sc}</b></div><div class="fb"><h3>${esc(fname(fl))}${i===0&&L.length>1?`<span class="badge b-best">${esc(t('best_match'))}</span>`:''}</h3><p class="meta">${meta}</p>${pcHTML(x.pro,x.con)}<div class="btns sm"><button type="button" class="btn" data-act="cedit" data-id="${esc(fl.id)}">${esc(t('edit'))}</button><button type="button" class="btn" data-act="cdel" data-id="${esc(fl.id)}">${esc(t('remove'))}</button></div></div></article>`}).join(''):`<div class="empty">${esc(t('empty'))}</div>`;
 }
 function renderAll(){
-  $('#where').textContent=`${CITY[st.city][0].replace('Other city, ','')}, G+${st.floors}`;
-  $('#fEx').hidden=$('#dEx').hidden=st.mine;
+  $('#whereTxt').textContent=/^o[hmc]$/.test(st.city)?t('c_other'):cityName(st.city);
+  $$('.cta').forEach(c=>c.hidden=st.mine);$$('.mine').forEach(c=>c.hidden=!st.mine);$('#tdot').hidden=st.mine;
   const T=st.floors,f=Math.min(T,Math.max(st.start,Math.round(T/2)));
-  $('#riseEx').textContent=st.rate>0&&st.size>0?`With these numbers the ${ordF(f)} pays ${inr(rise(f,st))} extra and the top floor ${inr(rise(T,st))}. Each floor up pays one step more.`:'No floor-rise set, so price does not change from floor to floor.';
+  $('#riseEx').textContent=st.rate>0&&st.size>0?t('rise_ex',{f:ordF(f),x:inr(rise(f,st)),y:inr(rise(T,st))}):t('rise_no');
   $$('.seg[data-k=view] button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
   renderFloor();renderFacing();renderCompare();
   const href='https://wa.me/?text='+encodeURIComponent(shareText());$$('.wa').forEach(a=>a.href=href);
@@ -594,10 +1219,10 @@ function renderAll(){
 function update(){compute();renderAll();save()}
 function changed(){st.mine=true;st.fsel=null;st.dsel={door:null,balc:null};update()}
 function buildForm(){
-  $('#city').innerHTML=Object.entries(CITY).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
-  $('#who').innerHTML=WHO.map(([k,l])=>`<button type="button" class="chip" data-who="${k}">${l}</button>`).join('');
-  $('#want').innerHTML=WANT.map(([k,l])=>`<button type="button" class="chip" data-want="${k}">${l}</button>`).join('');
-  const opts=DIRS.map(([d,n])=>`<option value="${d}">${n}</option>`).join('');$('#cf-door').innerHTML=opts;$('#cf-balc').innerHTML=opts;
+  $('#city').innerHTML=Object.keys(CITY).map(k=>`<option value="${k}">${esc(cityName(k))}</option>`).join('');
+  $('#who').innerHTML=WHO.map(k=>`<button type="button" class="chip" data-who="${k}">${esc(t('w_'+k))}</button>`).join('');
+  $('#want').innerHTML=WANT.map(k=>`<button type="button" class="chip" data-want="${k}">${esc(t('p_'+k))}</button>`).join('');
+  const opts=DIRS.map(([d])=>`<option value="${d}">${esc(dn(d))}</option>`).join('');$('#cf-door').innerHTML=opts;$('#cf-balc').innerHTML=opts;
 }
 function syncForm(){
   $('#city').value=st.city;['floors','rate','start','size','skip','lucky','units','luckyT','avoidT'].forEach(k=>{$('#'+k).value=st[k]});
@@ -605,42 +1230,59 @@ function syncForm(){
   $$('[data-want]').forEach(b=>b.setAttribute('aria-pressed',st.want.includes(b.dataset.want)));
   $$('.seg').forEach(g=>{const k=g.dataset.k;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(SEG[k](b.dataset.v))===String(st[k])))});
 }
-function show(t){
-  if(!TABS.includes(t))t='floor';st.tab=t;
-  TABS.forEach(x=>{$('#p-'+x).hidden=x!==t;$('#t-'+x).setAttribute('aria-selected',x===t)});
+const FONTS={hi:'Noto+Sans+Devanagari',te:'Noto+Sans+Telugu',kn:'Noto+Sans+Kannada',ta:'Noto+Sans+Tamil',ml:'Noto+Sans+Malayalam'},fontDone={};
+function loadFont(l){const f=FONTS[l];if(!f||fontDone[l])return;fontDone[l]=1;const k=document.createElement('link');k.rel='stylesheet';k.href=`https://fonts.googleapis.com/css2?family=${f}:wght@400;600;700;800&display=swap`;document.head.append(k)}
+function applyLang(){
+  const M=I18N[lang]||I18N.en;document.documentElement.lang=M.loc;loadFont(lang);document.title=t('app');
+  $$('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
+  $$('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
+  $('#langshort').textContent=M.short;$('#langbtn').setAttribute('aria-label',`${t('lang_h')}: ${M.name}`);
+  $('#lopts').innerHTML=LANGS.filter(l=>I18N[l]).map(l=>`<button type="button" class="lopt" data-lang="${l}" aria-pressed="${l===lang}" lang="${I18N[l].loc}"><span>${esc(I18N[l].name)}</span><small>${esc(I18N[l].en)}</small></button>`).join('');
+  if(!$('#cForm').hidden)$('#cfH').textContent=t(editId?'cf_edit':'cf_add');
+  buildForm();syncForm();
+}
+function setLang(l){if(!I18N[l])return;lang=l;st.lang=l;applyLang();update();$('#lsheet').hidden=true}
+function detectLang(){for(const l of (navigator.languages||[navigator.language||''])){const c=String(l).slice(0,2).toLowerCase();if(LANGS.includes(c)&&I18N[c])return c}return 'en'}
+function show(t1){
+  if(!TABS.includes(t1))t1='floor';st.tab=t1;
+  TABS.forEach(x=>{$('#p-'+x).hidden=x!==t1;$('#t-'+x).setAttribute('aria-selected',x===t1)});
   $('#scr').scrollTop=0;save();drawTower();drawRose();
   if(jump){const el=$('#'+jump);jump=null;if(el&&!el.closest('[hidden]'))el.scrollIntoView({block:'start'})}
 }
-function go(t){if(location.hash.slice(1)===t)show(t);else location.hash=t}
+function go(t1){if(location.hash.slice(1)===t1)show(t1);else location.hash=t1}
 function toast(m,fn){undoFn=fn||null;$('#toastMsg').textContent=m;$('#toastUndo').hidden=!fn;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},6000)}
 function openForm(id){
-  editId=id;const fl=id?st.flats.find(x=>x.id===id):{name:`Flat ${st.flats.length+1}`,floor:Math.min(5,st.floors),unit:'',of:st.floors,door:'E',balc:'N',price:''};if(!fl)return;
-  $('#cfH').textContent=id?'Edit flat':'Add a flat';
-  $('#cf-name').value=fl.name;$('#cf-floor').value=fl.floor;$('#cf-unit').value=fl.unit||'';$('#cf-of').value=fl.of;$('#cf-door').value=fl.door;$('#cf-balc').value=fl.balc;$('#cf-price').value=fl.price||'';
+  editId=id;const fl=id?st.flats.find(x=>x.id===id):{name:t('flat_n',{n:st.flats.length+1}),floor:Math.min(5,st.floors),unit:'',of:st.floors,door:'E',balc:'N',price:''};if(!fl)return;
+  $('#cfH').textContent=t(id?'cf_edit':'cf_add');
+  $('#cf-name').value=id?fname(fl):fl.name;$('#cf-floor').value=fl.floor;$('#cf-unit').value=fl.unit||'';$('#cf-of').value=fl.of;$('#cf-door').value=fl.door;$('#cf-balc').value=fl.balc;$('#cf-price').value=fl.price||'';
   $('#cForm').hidden=false;$('#cForm').scrollIntoView({block:'nearest'});$('#cf-name').focus();
 }
 function saveFlat(){
   const f=clamp(parseInt($('#cf-floor').value,10)||0,0,80),of=Math.max(f,clamp(parseInt($('#cf-of').value,10)||st.floors,1,80));
-  const fl={id:editId||Date.now(),name:$('#cf-name').value.trim().slice(0,40)||`Flat ${st.flats.length+1}`,floor:f,unit:clamp(parseInt($('#cf-unit').value,10)||0,0,99),of,door:$('#cf-door').value,balc:$('#cf-balc').value,price:Math.max(0,parseFloat($('#cf-price').value)||0)};
+  const old=editId?st.flats.find(x=>x.id===editId):null,nm=$('#cf-name').value.trim().slice(0,40)||t('flat_n',{n:st.flats.length+1});
+  const fl={id:editId||Date.now(),...(old&&old.nk&&nm===t(old.nk)?{nk:old.nk}:{}),name:nm,floor:f,unit:clamp(parseInt($('#cf-unit').value,10)||0,0,99),of,door:$('#cf-door').value,balc:$('#cf-balc').value,price:Math.max(0,parseFloat($('#cf-price').value)||0)};
   st.flats=editId?st.flats.map(x=>x.id===editId?fl:x):[...st.flats,fl];
   st.sample=false;editId=null;$('#cForm').hidden=true;update();
 }
 
 $('#p-you').addEventListener('input',e=>{
-  const t=e.target,id=t.id;
-  if(id==='city')st.city=t.value;
-  else if(id==='floors'){const n=parseInt(t.value,10);if(!(n>=1))return;st.floors=Math.min(80,n)}
-  else if(id==='rate'||id==='start'||id==='size'){const n=parseFloat(t.value);st[id]=n>=0?n:0}
-  else if(id==='units'){const n=parseInt(t.value,10);if(!(n>=1))return;st.units=Math.min(30,n)}
-  else if(['skip','lucky','luckyT','avoidT'].includes(id))st[id]=t.value.slice(0,40);
+  const el=e.target,id=el.id;
+  if(id==='city')st.city=el.value;
+  else if(id==='floors'){const n=parseInt(el.value,10);if(!(n>=1))return;st.floors=Math.min(80,n)}
+  else if(id==='rate'||id==='start'||id==='size'){const n=parseFloat(el.value);st[id]=n>=0?n:0}
+  else if(id==='units'){const n=parseInt(el.value,10);if(!(n>=1))return;st.units=Math.min(30,n)}
+  else if(['skip','lucky','luckyT','avoidT'].includes(id))st[id]=el.value.slice(0,40);
   else return;
   changed();
 });
 $('#floors').addEventListener('change',()=>{$('#floors').value=st.floors});
 $('#units').addEventListener('change',()=>{$('#units').value=st.units});
 $('#ncheck').addEventListener('input',renderCheck);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lsheet').hidden){$('#lsheet').hidden=true;$('#langbtn').focus()}});
 document.addEventListener('click',e=>{
+  if(e.target.id==='lsheet'){$('#lsheet').hidden=true;return}
   const b=e.target.closest('button,[data-f],[data-d]');if(!b||!st)return;
+  if(b.dataset.lang){setLang(b.dataset.lang);return}
   if(b.dataset.tab){go(b.dataset.tab);return}
   const seg=b.closest('.seg');
   if(seg&&b.dataset.v!=null){const k=seg.dataset.k;st[k]=SEG[k](b.dataset.v);syncForm();if(k==='view'||k==='nscope')update();else changed();return}
@@ -648,26 +1290,29 @@ document.addEventListener('click',e=>{
   if(b.dataset.f!=null){st.fsel=+b.dataset.f;update();return}
   if(b.dataset.d){st.dsel[st.view]=b.dataset.d;update();return}
   const act=b.dataset.act,id=Number(b.dataset.id);
-  if(act==='go-you')go('you');
+  if(act==='lopen'){$('#lsheet').hidden=false;($('.lopt[aria-pressed=true]')||$('.lopt')).focus()}
+  else if(act==='lclose'){$('#lsheet').hidden=true;$('#langbtn').focus()}
+  else if(act==='go-you')go('you');
   else if(act==='go-floor')go('floor');
   else if(act==='go-num'){jump='numH';go('you')}
   else if(act==='tdown'||act==='tup'){st.floors=clamp(st.floors+(act==='tup'?1:-1),1,80);syncForm();changed()}
   else if(act==='udown'||act==='uup'){st.units=clamp(st.units+(act==='uup'?1:-1),1,30);syncForm();changed()}
   else if(act==='sdown'||act==='sup'){st.fsel=clamp(selF()+(act==='sup'?1:-1),0,FR.T);update()}
-  else if(act==='reset'){const prev=clone(st);st=fix({...clone(DEF),flats:st.flats,sample:st.sample,tab:'you'});syncForm();update();toast('Answers set back to the example.',()=>{st=fix(prev);syncForm();update()})}
-  else if(act==='copy'){const t=shareText();try{navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into any chat.'),()=>toast('Copying is blocked here. Use Send on WhatsApp instead.'))}catch(err){toast('Copying is blocked here. Use Send on WhatsApp instead.')}}
+  else if(act==='reset'){const prev=clone(st);st=fix({...clone(DEF),flats:st.flats,sample:st.sample,tab:'you',lang});syncForm();update();toast(t('t_reset'),()=>{st=fix(prev);syncForm();update()})}
+  else if(act==='copy'){const s=shareText();try{navigator.clipboard.writeText(s).then(()=>toast(t('t_copied')),()=>toast(t('t_nocopy')))}catch(err){toast(t('t_nocopy'))}}
   else if(act==='add')openForm(null);
   else if(act==='cedit')openForm(id);
   else if(act==='ccancel'){$('#cForm').hidden=true;editId=null}
   else if(act==='csave')saveFlat();
-  else if(act==='cdel'){const i=st.flats.findIndex(x=>x.id===id);if(i<0)return;const gone=st.flats[i];st.flats.splice(i,1);st.sample=false;update();toast(`Removed ${gone.name}.`,()=>{st.flats.splice(i,0,gone);update()})}
+  else if(act==='cdel'){const i=st.flats.findIndex(x=>x.id===id);if(i<0)return;const gone=st.flats[i];st.flats.splice(i,1);st.sample=false;update();toast(t('t_removed',{n:fname(gone)}),()=>{st.flats.splice(i,0,gone);update()})}
   else if(act==='undo'){const fn=undoFn;$('#toast').hidden=true;undoFn=null;if(fn)fn()}
 });
 addEventListener('hashchange',()=>{if(st)show(location.hash.slice(1))});
 const roT=new ResizeObserver(()=>drawTower());roT.observe($('#tower').parentNode);
 const roR=new ResizeObserver(()=>drawRose());roR.observe($('#rose').parentNode);
 function start(d){
-  st=fix(d&&d.city?d:load());buildForm();syncForm();update();
+  st=fix(d&&d.city?d:load());lang=st.lang||detectLang();st.lang=lang;
+  applyLang();update();
   const h=location.hash.slice(1);show(TABS.includes(h)?h:st.tab);
 }
 window.claude?.hot?.snapshot?.(()=>st);
