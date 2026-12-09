@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor and Facing Picker</title>
+<meta name="claude:search" content="A phone app for home buyers that suggests which floor of an apartment tower and which direction to face. Answer a few questions about your city, family, priorities, floor-rise charge and Vastu, then see a tower drawing with every floor coloured by fit, a compass of main-door and balcony directions with the sun's path, flat-number totals checked against lucky numbers, and a ranked comparison of shortlisted flats. Crimson app bar, four tabs and a small banner ad slot. Also called a floor selector or flat facing guide.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="brand/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+/* VOICE everyday: a home buyer's pocket adviser. Plain, exact, one thumb.
+   IDEA the elevation drawing and north arrow from a builder's brochure, marked up for one family.
+   PICTURE a tower elevation with every floor coloured by fit (sun over the roof, road below, low-rise next door); an 8-petal compass under the sun's path.
+   COLOUR white ground, crimson brand bar and selections, a sand-to-sea-blue fit scale, amber sun.
+   TYPE Archivo, condensed for titles and floor numbers; Archivo regular for text.
+   LAYOUT app bar, scrolling page, 320 x 50 ad strip, four-tab bar; a framed phone with notes beside it on wide screens, full screen on phones. */
+:root{color-scheme:light dark;
+  --desk:light-dark(#e7e2da,#08090b);--bezel:light-dark(#16191d,#2b3036);
+  --bg:light-dark(#ffffff,#111418);--card:light-dark(#f4f1ec,#1a1e23);--ink:light-dark(#16191d,#eceef0);--mute:light-dark(#5a6067,#a3aab1);--line:light-dark(#e2ddd4,#2c3238);
+  --brand:linear-gradient(270deg,#d5004c 54.84%,#7d002c);--pick:light-dark(#c8004a,#ff6a9a);--on-pick:light-dark(#ffffff,#2a0012);--pick-bg:light-dark(#fde6ee,#3a1522);
+  --best:light-dark(#0d5e8c,#62c2f2);--good:light-dark(#4f9fcb,#2f80b0);--okay:light-dark(#b7d6e8,#25506b);--weak:light-dark(#ebe5da,#2c3137);
+  --on-best:light-dark(#ffffff,#04263a);--on-good:light-dark(#05263a,#ffffff);--on-okay:light-dark(#123246,#e5f1f8);--on-weak:var(--ink);
+  --sky:light-dark(#d7eaf6,#132230);--sky2:light-dark(#f7fbfe,#0c141c);--sun:#f4a417;--win:light-dark(rgba(255,255,255,.55),rgba(6,10,14,.45));
+  --conc:light-dark(#cdc4b6,#4a5058);--conc2:light-dark(#e6dfd3,#353b42);--road:light-dark(#4a4f57,#24282d);--grass:light-dark(#8fb57a,#2d4a2f);--tree:light-dark(#5f8f4e,#3f6b3b);--adbg:light-dark(#f6f4f1,#14171b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 Archivo,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+[hidden]{display:none!important}
+.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:64px}
+.notes{display:none;max-width:360px}
+.notes h1{font-size:46px;font-weight:800;font-stretch:85%;letter-spacing:-.02em}
+.notes p{margin:0;color:var(--mute)}
+.nbrand{justify-self:start;padding:12px 16px;border-radius:12px;background:var(--brand)}
+.nbrand img{display:block;height:26px;width:auto}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px}
+.facts b{color:var(--ink)}
+.app{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.abar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--brand);color:#fff}
+.abar :focus-visible{outline-color:#fff}
+.brand{display:grid;gap:3px}
+.brand img{display:block;height:22px;width:auto}
+.brand span{font-size:13px;font-weight:700;color:rgba(255,255,255,.9)}
+.where{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.scr{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 16px 28px}
+.page{max-width:620px;margin:0 auto}
+.st{font-size:clamp(28px,7.4vw,34px);font-weight:800;font-stretch:85%;letter-spacing:-.02em;margin:10px 0 8px}
+.lede{margin:0 0 12px;color:var(--mute);font-size:15px;line-height:1.45}
+.ex{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:-4px 0 12px;font-size:13px;color:var(--mute)}
+.lnk{min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-weight:700;font-size:13px;cursor:pointer;color:var(--pick)}
+.ex button{min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-weight:700;font-size:13px;cursor:pointer}
+.h3{font-size:18px;font-weight:800;margin:24px 2px 8px}
+.hint{font-size:13px;color:var(--mute);margin:6px 2px 0;line-height:1.45}
+.fig{position:relative;height:clamp(330px,50vh,440px);border-radius:22px;overflow:hidden;background:var(--sky)}
+.fig.sq{height:auto;aspect-ratio:1/1;max-width:430px;margin:12px auto 0;background:none;overflow:visible}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fl-g{cursor:pointer}
+.wd{cursor:pointer}
+.ws,.wl{pointer-events:none;font-weight:800;font-variant-numeric:tabular-nums}
+svg text{font-family:Archivo,"Segoe UI",sans-serif}
+.halo{paint-order:stroke;stroke:var(--sky);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:10px 2px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lg-skip{background:repeating-linear-gradient(45deg,var(--weak) 0 3px,var(--mute) 3px 4px)}
+.b-best{background:var(--best);color:var(--on-best)}.b-good{background:var(--good);color:var(--on-good)}.b-okay{background:var(--okay);color:var(--on-okay)}.b-weak{background:var(--weak);color:var(--on-weak);box-shadow:inset 0 0 0 1px var(--line)}.b-skip{background:var(--weak);color:var(--ink)}
+.card{background:var(--card);border-radius:20px;padding:14px 16px 16px;margin-top:14px}
+.card h3{font-size:18px;font-weight:800}
+.card p{margin:8px 0 0;font-size:15px}
+.fhead{display:flex;align-items:center;gap:10px}
+.fname{flex:1;display:grid;gap:5px;justify-items:start}
+.fname b{font-size:24px;font-weight:800;font-stretch:85%;line-height:1.05}
+.step{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+.step:disabled{opacity:.35;cursor:default}
+.step svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.rise{color:var(--mute)}.rise b{color:var(--ink);white-space:nowrap}
+.pc{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.pc li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px;font-size:15px;line-height:1.4}
+.pc li::before{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1}
+.pc .pro::before{content:"+";background:var(--best);color:var(--on-best)}
+.pc .con::before{content:"\2212";background:var(--pick-bg);color:var(--pick)}
+.ask{margin:0;padding:0 0 0 20px;display:grid;gap:8px;font-size:15px}
+.ask li::marker{color:var(--pick);font-weight:800}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btns.sm{margin-top:12px;gap:8px}
+.pill,.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:999px;font-weight:700;cursor:pointer;text-decoration:none}
+.pill{border:0;background:var(--pick);color:var(--on-pick)}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btns.sm .btn{min-height:44px;padding:0 14px;font-size:14px}
+.segw{display:flex;margin:4px 0 0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border-radius:13px;background:var(--bg);border:1px solid var(--line)}
+.segw .seg{width:100%;background:var(--card)}
+.segw .seg button{flex:1}
+.seg button{min-height:44px;padding:0 12px;border:0;border-radius:11px;background:none;font-weight:700;font-size:15px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--pick);color:var(--on-pick)}
+.grp{background:var(--card);border-radius:20px;padding:2px 14px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.rl{font-weight:600;line-height:1.3}
+.rl small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+input,select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.num{width:96px;text-align:right;font-variant-numeric:tabular-nums}
+.num.sm{width:70px;text-align:center}
+.txt{width:120px}
+.stepper{display:flex;align-items:center;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--on-pick)}
+.bars{display:grid;gap:2px;margin-top:14px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;gap:10px;align-items:center;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer;font-weight:600;font-size:15px}
+.bar[aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--pick)}
+.track{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.fl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px;border-radius:20px;background:var(--card);margin-top:10px}
+.ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-size:20px;font-weight:800;font-stretch:85%}
+.fb h3{font-size:19px;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.meta{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.fl .pc{margin-top:10px;gap:6px}
+.fl .pc li{font-size:14px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.fgrid label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.fgrid input,.fgrid select{width:100%}
+.fgrid small{font-weight:400;font-size:13px;color:var(--mute)}
+.fgrid .full{grid-column:1/-1}
+.row.col{flex-direction:column;align-items:stretch}
+.seg.sty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+.seg.sty button{display:grid;align-content:center;gap:2px;min-height:60px;padding:6px;font-size:13px;font-weight:600;line-height:1.2}
+.seg.sty b{font-size:20px;font-weight:800;font-stretch:85%}
+.nh{font-size:16px;font-weight:800;margin:18px 0 8px}
+.nsub{margin:0;font-size:14px;color:var(--mute)}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin-top:10px}
+.un{display:grid;gap:1px;align-content:start;padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-align:left;font:inherit;color:inherit}
+button.un{cursor:pointer;min-height:44px}
+.un b{font-size:20px;font-weight:800;font-stretch:85%;font-variant-numeric:tabular-nums;line-height:1.1}
+.un small{font-size:13px;color:var(--mute);line-height:1.3}
+.un.lucky{background:var(--pick);border-color:var(--pick);color:var(--on-pick)}
+.un.lucky small{color:inherit}
+.un.avoid{background:repeating-linear-gradient(45deg,var(--bg) 0 6px,var(--card) 6px 12px)}
+.un.avoid b{text-decoration:line-through;color:var(--mute)}
+.nchk{margin-top:14px;border-top:1px solid var(--line);border-bottom:0}
+.nres{margin:2px 0 0;font-size:15px;min-height:1.5em}
+.nres b{font-size:18px}
+.empty{padding:20px;border:1px dashed var(--line);border-radius:20px;color:var(--mute);margin-top:10px}
+.ad{flex:none;display:flex;justify-content:center;padding:6px 8px;background:var(--adbg);border-top:1px solid var(--line)}
+.ad-slot{width:320px;max-width:100%;height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--line);border-radius:6px;font-size:13px;color:var(--mute)}
+.ad-tag{font-weight:700;padding:0 6px;border:1px solid var(--line);border-radius:4px}
+.nav{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{min-height:58px;display:grid;justify-items:center;align-content:center;gap:2px;border:0;background:none;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav [aria-selected=true]{color:var(--pick)}
+#toast{position:absolute;left:12px;right:12px;bottom:132px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:15px}
+#toast button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+@media (min-width:760px) and (min-height:620px){.app{width:400px;height:min(880px,calc(100% - 48px));border:10px solid var(--bezel);border-radius:40px;box-shadow:0 24px 48px -28px rgba(0,0,0,.5)}}
+@media (min-width:1040px){.notes{display:grid;gap:18px}}
+@media (max-width:380px){.bar{grid-template-columns:84px minmax(0,1fr) 30px;padding:0 6px}.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.track i,.ring{transition:width .35s ease-out}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="notes">
+    <span class="nbrand"><img src="brand/logo-white.webp" alt="Logo" width="139" height="26"></span>
+    <h1>Floor and facing picker</h1>
+    <p>Which floor of the tower, and which direction, suits your family? Answer a few questions and every floor and direction gets a match score, with the reasons.</p>
+    <ul class="facts">
+      <li><b>Floor</b>Weighs 12 things: stairs in a power cut, road noise, light and breeze, roof heat, damp, privacy, mosquitoes, floor-rise cost, resale and more.</li>
+      <li><b>Facing</b>Scores the main door (Vastu, price, resale) and the balcony (sun, heat, monsoon rain, sea breeze) separately.</li>
+      <li><b>Numbers</b>Adds up each flat number, in your building's numbering style, and picks out the flats whose total is one of your lucky numbers.</li>
+      <li><b>Compare</b>One match score for each flat on your shortlist.</li>
+      <li><b>Note</b>Sun and monsoon directions are general for India. Vastu points follow common practice.</li>
+    </ul>
+  </aside>
+
+  <div class="app" id="app">
+    <header class="abar">
+      <div class="brand"><img src="brand/logo-white.webp" alt="Logo" width="118" height="22"><span>Floor &amp; facing picker</span></div>
+      <button type="button" class="where" id="where" data-act="go-you" aria-label="Change city and tower"></button>
+    </header>
+
+    <main class="scr" id="scr">
+      <section class="page" id="p-you" hidden>
+        <h1 class="st">About you and the building</h1>
+        <p class="lede">Every answer changes the result straight away. Your answers stay on this device.</p>
+        <div class="grp">
+          <div class="row"><label class="rl" for="city">City</label><select id="city"></select></div>
+          <div class="row"><div class="rl">Floors above ground<small>A G+14 tower has 15 levels</small></div><div class="stepper"><button type="button" class="step" data-act="tdown" aria-label="Fewer floors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input id="floors" class="num sm" type="number" inputmode="numeric" min="1" max="80" aria-label="Floors above ground"><button type="button" class="step" data-act="tup" aria-label="More floors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+          <div class="row"><div class="rl">Next to a busy road?<small>Main road, highway or metro line</small></div><div class="seg" data-k="road"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div></div>
+          <div class="row"><div class="rl">Lifts on power backup?</div><div class="seg" data-k="backup"><button type="button" data-v="full">All lifts</button><button type="button" data-v="part">Some, or not sure</button></div></div>
+        </div>
+        <h2 class="h3">Who will live here</h2>
+        <div class="chips" id="who"></div>
+        <h2 class="h3">What matters most</h2>
+        <div class="chips" id="want"></div>
+        <p class="hint">Pick up to three for a sharper answer.</p>
+        <h2 class="h3">Vastu</h2>
+        <div class="grp"><div class="row"><div class="rl">How much does Vastu matter?</div><div class="seg" data-k="vastu"><button type="button" data-v="0">Not at all</button><button type="button" data-v="1">Somewhat</button><button type="button" data-v="2">Strictly</button></div></div></div>
+        <h2 class="h3">Floor-rise charge</h2>
+        <div class="grp">
+          <div class="row"><label class="rl" for="rate">Rate per floor<small>₹ per sq ft, from the price sheet</small></label><input id="rate" class="num" type="number" inputmode="decimal" min="0" step="5"></div>
+          <div class="row"><label class="rl" for="start">First floor that pays it<small>0 for ground</small></label><input id="start" class="num" type="number" inputmode="numeric" min="0" max="80"></div>
+          <div class="row"><label class="rl" for="size">Flat size<small>sq ft, as the builder charges it</small></label><input id="size" class="num" type="number" inputmode="numeric" min="0" step="50"></div>
+        </div>
+        <p class="hint" id="riseEx"></p>
+        <h2 class="h3" id="numH">Flat numbers and numerology</h2>
+        <div class="grp">
+          <div class="row col"><div class="rl">How are flats numbered?<small>Unit 4 on the 3rd floor is written as</small></div><div class="seg sty" data-k="style"><button type="button" data-v="uf"><b>43</b>Unit, then floor</button><button type="button" data-v="fu"><b>34</b>Floor, then unit</button><button type="button" data-v="fu2"><b>304</b>Floor, then 2-digit unit</button></div></div>
+          <div class="row"><div class="rl">Flats on each floor</div><div class="stepper"><button type="button" class="step" data-act="udown" aria-label="Fewer flats per floor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input id="units" class="num sm" type="number" inputmode="numeric" min="1" max="30" aria-label="Flats on each floor"><button type="button" class="step" data-act="uup" aria-label="More flats per floor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+          <div class="row"><label class="rl" for="luckyT">Lucky totals<small>Numerology numbers, for example 1, 5</small></label><input id="luckyT" class="txt" type="text" inputmode="numeric" maxlength="40" autocomplete="off"></div>
+          <div class="row"><label class="rl" for="avoidT">Totals to avoid<small>For example 4, 8</small></label><input id="avoidT" class="txt" type="text" inputmode="numeric" maxlength="40" autocomplete="off"></div>
+          <div class="row"><label class="rl" for="skip">Floors you won't take<small>For example 4, 13</small></label><input id="skip" class="txt" type="text" maxlength="40" autocomplete="off"></div>
+          <div class="row"><label class="rl" for="lucky">Lucky floor numbers<small>Those floors get a small boost</small></label><input id="lucky" class="txt" type="text" maxlength="40" autocomplete="off"></div>
+        </div>
+        <p class="hint">A flat's total adds the digits of its number until one digit is left: 103 is 1+0+3 = 4, and 98 is 9+8 = 17, then 1+7 = 8. The order of the digits never changes the total, so 43 and 34 both come to 7 whichever way your building numbers its flats.</p>
+        <div class="btns"><button type="button" class="pill" data-act="go-floor">See my best floor</button><button type="button" class="btn" data-act="reset">Reset to example</button></div>
+      </section>
+
+      <section class="page" id="p-floor" hidden>
+        <h1 class="st" id="fTitle"></h1>
+        <p class="lede" id="fLede"></p>
+        <p class="ex" id="fEx">These are example answers. <button type="button" data-act="go-you">Enter yours</button></p>
+        <div class="fig"><svg id="tower" role="img" aria-label="Tower drawing with each floor coloured by how well it suits you. Tap a floor to see why."></svg></div>
+        <div class="legend"><span><i class="b-best"></i>Best fit</span><span><i class="b-good"></i>Good</span><span><i class="b-okay"></i>Okay</span><span><i class="b-weak"></i>Weak</span><span><i class="lg-skip"></i>Skipped</span></div>
+        <div class="card" id="fCard"></div>
+        <h2 class="h3">Flat numbers and numerology</h2>
+        <div class="card">
+          <div id="nTop"></div>
+          <h3 class="nh">Flats with your lucky totals</h3>
+          <div class="segw"><div class="seg" data-k="nscope"><button type="button" data-v="best">In your best floors</button><button type="button" data-v="all">Whole tower</button></div></div>
+          <div id="nList"></div>
+          <div class="row nchk"><label class="rl" for="ncheck">Check any flat number<small>Type it as the builder writes it</small></label><input id="ncheck" class="txt" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="1203"></div>
+          <p class="nres" id="nRes" aria-live="polite"></p>
+        </div>
+        <h2 class="h3">Ask the builder</h2>
+        <ol class="ask" id="ask"></ol>
+        <div class="btns"><button type="button" class="pill" data-act="copy">Copy my result</button><a class="btn wa" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+      </section>
+
+      <section class="page" id="p-facing" hidden>
+        <h1 class="st" id="dTitle"></h1>
+        <p class="lede" id="dLede"></p>
+        <p class="ex" id="dEx">These are example answers. <button type="button" data-act="go-you">Enter yours</button></p>
+        <div class="segw"><div class="seg" data-k="view"><button type="button" data-v="door">Main door</button><button type="button" data-v="balc">Balcony and windows</button></div></div>
+        <div class="fig sq"><svg id="rose" role="img" aria-label="Compass of eight directions coloured by how well each suits you. Tap a direction to see why."></svg></div>
+        <p class="hint">Tap a petal or a row. The dashed arc is the sun's path: it rises in the east, sets in the west and, across India, passes to the south for most of the year.</p>
+        <div class="bars" id="bars"></div>
+        <div class="card" id="dCard"></div>
+        <div class="card"><h3>What "facing" means</h3><p><b>Main door facing:</b> stand in your doorway looking out. The direction you face is what builders and listings call the flat's facing.</p><p><b>Balcony facing:</b> the direction you look out from the balcony and living-room windows. This one decides sun, heat and rain.</p></div>
+        <p class="hint">Sun and monsoon directions are general for India. Vastu points follow common practice; your own Vastu consultant may read a plan differently.</p>
+        <div class="btns"><button type="button" class="pill" data-act="copy">Copy my result</button><a class="btn wa" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+      </section>
+
+      <section class="page" id="p-compare" hidden>
+        <h1 class="st" id="cTitle"></h1>
+        <p class="lede">Add the flats you are choosing between. Each gets one match score from its floor, door and balcony, using your answers.</p>
+        <p class="ex" id="cEx">These are example flats. Edit or remove them.</p>
+        <div class="card" id="cForm" hidden>
+          <h3 id="cfH">Add a flat</h3>
+          <div class="fgrid">
+            <label class="full">Name<input id="cf-name" type="text" maxlength="40" autocomplete="off"></label>
+            <label>Floor<input id="cf-floor" type="number" inputmode="numeric" min="0" max="80"><small>0 for ground</small></label>
+            <label>Unit on that floor<input id="cf-unit" type="number" inputmode="numeric" min="0" max="99"><small>Optional, for the total</small></label>
+            <label>Tower height<input id="cf-of" type="number" inputmode="numeric" min="1" max="80"><small>Floors above ground</small></label>
+            <label>Main door faces<select id="cf-door"></select></label>
+            <label>Balcony faces<select id="cf-balc"></select></label>
+            <label>Price, ₹ lakh<input id="cf-price" type="number" inputmode="decimal" min="0" step="0.5"><small>Optional</small></label>
+          </div>
+          <div class="btns sm"><button type="button" class="pill" data-act="csave">Save flat</button><button type="button" class="btn" data-act="ccancel">Cancel</button></div>
+        </div>
+        <div id="flats"></div>
+        <div class="btns"><button type="button" class="pill" data-act="add">Add a flat</button></div>
+      </section>
+    </main>
+
+    <div id="toast" role="status" hidden><span id="toastMsg"></span><button type="button" id="toastUndo" data-act="undo">Undo</button></div>
+
+    <aside class="ad" aria-label="Advertisement">
+      <!-- Ad slot: one 320 x 50 mobile banner. In the live app, the ad network's banner tag goes here. -->
+      <div class="ad-slot"><span class="ad-tag">Ad</span><span>Banner ad space, 320 × 50</span></div>
+    </aside>
+
+    <nav class="nav" role="tablist" aria-label="Pages">
+      <button type="button" role="tab" id="t-you" data-tab="you" aria-controls="p-you"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></svg>You</button>
+      <button type="button" role="tab" id="t-floor" data-tab="floor" aria-controls="p-floor"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M6 9h12M6 15h12M10 21v-3h4v3"/></svg>Floor</button>
+      <button type="button" role="tab" id="t-facing" data-tab="facing" aria-controls="p-facing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 5l2.5 7h-5zM12 19l-2.5-7h5z"/></svg>Facing</button>
+      <button type="button" role="tab" id="t-compare" data-tab="compare" aria-controls="p-compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Compare</button>
+    </nav>
+  </div>
+</div>
+
+<script>
+{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const K='ffp-v1',TABS=['you','floor','facing','compare'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const cap=s=>s[0].toUpperCase()+s.slice(1),lc=s=>/^(Vastu|East|West|North|South)/.test(s)?s:s[0].toLowerCase()+s.slice(1);
+const ord=f=>{if(f===0)return 'ground';const t=f%100,u=f%10;return f+(t>10&&t<14?'th':u===1?'st':u===2?'nd':u===3?'rd':'th')};
+const ordF=f=>f===0?'ground floor':ord(f)+' floor';
+const inr=x=>x>=1e7?`₹${(x/1e7).toFixed(2)} crore`:x>=1e5?`₹${(x/1e5).toFixed(1)} lakh`:`₹${Math.round(x).toLocaleString('en-IN')}`;
+const nums=s=>{s=String(s||'');const a=(s.match(/\d+/g)||[]).map(Number);if(/(^|[^a-z])g([^a-z]|$)/i.test(s))a.push(0);return a};
+const rise=(f,c)=>Math.max(0,f-c.start+1)*c.rate*c.size;
+
+const DIRS=[['N','North',0],['NE','North-east',45],['E','East',90],['SE','South-east',135],['S','South',180],['SW','South-west',225],['W','West',270],['NW','North-west',315]];
+const DN=Object.fromEntries(DIRS.map(d=>[d[0],d[1]])),DA=Object.fromEntries(DIRS.map(d=>[d[0],d[2]]));
+// name, summer heat (1 mild to 2 hot), cold winters, monsoon rain side, sea side
+const CITY={blr:['Bengaluru',1,0,'W',''],hyd:['Hyderabad',2,0,'W',''],chn:['Chennai',2,0,'NE','E'],mum:['Mumbai',1.5,0,'W','W'],pune:['Pune',1,0,'W',''],koc:['Kochi',1.5,0,'W','W'],vzg:['Visakhapatnam',1.5,0,'','E'],amd:['Ahmedabad',2,0,'W',''],kol:['Kolkata',2,0,'',''],del:['Delhi NCR',2,1,'',''],jai:['Jaipur',2,1,'',''],lko:['Lucknow',2,1,'',''],oh:['Other city, hot',2,0,'',''],om:['Other city, mild',1,0,'',''],oc:['Other city, cold winters',2,1,'','']};
+const WHO=[['elder','Elders'],['wheel','Someone who can’t use stairs'],['kids','Small children'],['pets','Pets'],['wfh','Work from home']];
+const WANT=[['cool','Cool home'],['quiet','Quiet'],['air','Light and breeze'],['view','View'],['budget','Lower price'],['resale','Resale value'],['mosq','Fewer mosquitoes'],['priv','Privacy and safety'],['garden','Garden or terrace']];
+const BN={best:'Best fit',good:'Good',okay:'Okay',weak:'Weak',skip:'Skipped'};
+const bandOf=(s,b)=>s>=b-4?'best':s>=b-10?'good':s>=b-18?'okay':'weak';
+const DEF={city:'blr',floors:14,road:true,backup:'full',who:['elder','wfh'],want:['cool','quiet','budget'],vastu:1,rate:30,start:2,size:1250,skip:'13',lucky:'',style:'fu',units:4,luckyT:'1, 5',avoidT:'',nscope:'best',mine:false,tab:'floor',fsel:null,view:'door',dsel:{door:null,balc:null},sample:true,
+  flats:[{id:1,name:'Tower A',floor:7,unit:3,of:14,door:'E',balc:'N',price:92},{id:2,name:'Tower B',floor:12,unit:3,of:14,door:'W',balc:'W',price:96},{id:3,name:'Tower A, top floor',floor:14,unit:4,of:14,door:'NE',balc:'E',price:101},{id:4,name:'Tower C, garden flat',floor:0,unit:2,of:10,door:'S',balc:'S',price:78}]};
+
+// Flat numbers and numerology. The digit total ignores order and zeros, so every numbering style gives the same total.
+const STYN={uf:'unit, then floor',fu:'floor, then unit',fu2:'floor, then 2-digit unit'};
+const pad2=u=>String(u).padStart(2,'0');
+const flatNo=(f,u)=>f===0?`G${st.style==='fu2'?pad2(u):u}`:st.style==='uf'?`${u}${f}`:st.style==='fu2'?`${f}${pad2(u)}`:`${f}${u}`;
+const dsum=s=>[...s].reduce((a,c)=>a+Number(c),0);
+function numer(x){
+  const d=String(x).replace(/\D/g,'');if(!d)return null;
+  const full=dsum(d);let t=full,work=d.length>1?`${[...d].join('+')} = ${full}`:'';
+  while(t>9){const n=dsum(String(t));work+=`, then ${[...String(t)].join('+')} = ${n}`;t=n}
+  return {full,root:t,work};
+}
+const ntag=n=>{if(!n)return '';const a=nums(st.avoidT),l=nums(st.luckyT);return a.includes(n.root)||a.includes(n.full)?'avoid':l.includes(n.root)||l.includes(n.full)?'lucky':''};
+function luckyHits(all){
+  const R=FR,from=all?0:R.lo,to=all?R.T:R.hi,hits=[];if(!nums(st.luckyT).length)return hits;
+  for(let f=from;f<=to;f++){if(R.rows[f].skip)continue;for(let u=1;u<=st.units;u++){const no=flatNo(f,u),n=numer(no);if(ntag(n)==='lucky')hits.push({f,no,n})}}
+  return hits;
+}
+
+// Floor factors: key, goodness 0..1, good line, weak line
+const FF=[
+ ['access',(f,T,c)=>1-f/T*(c.backup==='full'?.55:.9),f=>f===0?'Step straight in, with no lift needed.':'Easy to manage by the stairs in a power cut or lift breakdown.',(f,T,c)=>c.backup==='full'?'A long climb whenever the lifts are down for repairs.':'A long climb in a power cut, as the lifts may not be on backup.'],
+ ['kids',(f,T)=>1-.7*f/T,'Low balconies feel safer, and the play area is a quick trip down.','High balconies: insist on child-safe grills and window locks.'],
+ ['quiet',(f,T,c)=>{const q=Math.max(3,Math.round(T*.4));return c.road?clamp(.15+.85*f/q):clamp(.6+.4*f/q)},(f,T,c)=>c.road?'High enough to soften road noise and dust.':'Away from gate, parking and play-area noise.',(f,T,c)=>c.road?'Close to traffic noise and road dust.':'Hears the gate, parking and play area.'],
+ ['view',(f,T)=>.15+.85*Math.sqrt(f/T),'Open view over the neighbourhood.','The view is mostly the compound wall and nearby buildings.'],
+ ['air',(f,T)=>clamp(.2+.8*f/Math.min(T,6)),'Above most nearby low-rise roofs, so more daylight and breeze.','Nearby buildings and trees may block light and breeze.'],
+ ['mosq',f=>clamp(.2+.8*f/8),'Residents commonly report fewer mosquitoes this high.','Mosquitoes are more common close to the ground.'],
+ ['cool',(f,T,c)=>f===T?(c.heat>=2?.15:.3):f===T-1?.9:1,'No sun-baked roof slab right above you.','Right under the roof slab, which heats up on summer afternoons.'],
+ ['priv',f=>[.3,.65,.85][f]??1,'People outside can’t see in, and it is harder for intruders.',f=>f===0?'Walkways and the compound are right outside your windows.':'Low enough for people outside to look in.'],
+ ['dry',(f,T)=>f===0?.4:f===T?.55:1,'Away from ground damp and roof leaks.',f=>f===0?'Ground floors can get damp walls from the soil, and water-logging in heavy rain.':'Roof leaks show up first on the top floor unless the waterproofing is good.'],
+ ['budget',(f,T,c)=>{const m=rise(T,c);return m>0?1-.9*rise(f,c)/m:1},(f,T,c)=>rise(f,c)?`Small floor-rise charge of ${inr(rise(f,c))}.`:'No floor-rise charge on this floor.',(f,T,c)=>`Floor-rise adds ${inr(rise(f,c))} to the price.`],
+ ['resale',(f,T)=>f===0?.45:f===T?.55:clamp(1-.7*Math.abs(f/T-.45)),'Mid floors usually find buyers fastest when you sell.',f=>`Fewer buyers look for ${f===0?'ground':'top'}-floor flats, so resale can take longer.`],
+ ['garden',(f,T)=>f===0||f===T?1:.15,f=>f===0?'Ground-floor flats sometimes come with a private garden; ask the builder.':'Top-floor flats sometimes come with terrace rights; ask the builder.','No private garden or terrace at this level.']];
+const FX=Object.fromEntries(FF.map(F=>[F[0],F]));
+
+function fw(c){
+  const w={access:1,kids:0,quiet:1,view:.5,air:1,mosq:.5,cool:1,priv:1,dry:1,budget:c.rate>0&&c.size>0?1:0,resale:.7,garden:0},h=k=>c.who.includes(k);
+  if(h('elder')){w.access+=3;w.cool+=1}
+  if(h('wheel'))w.access+=5;
+  if(h('kids')){w.kids+=2;w.access+=.5;w.mosq+=1}
+  if(h('pets'))w.access+=1;
+  if(h('wfh')){w.quiet+=2;w.air+=1}
+  const add={quiet:3,view:3,air:3,cool:3,budget:3,resale:3,mosq:3,priv:2.5,garden:3};
+  for(const k of c.want)if(add[k]&&(k!=='budget'||w.budget>0))w[k]+=add[k];
+  return w;
+}
+function floorScores(c0){
+  const c={...c0,heat:(CITY[c0.city]||CITY.blr)[1]},T=Math.max(1,c.floors|0),w=fw(c),tw=Object.values(w).reduce((a,b)=>a+b,0),sk=nums(c.skip),lk=nums(c.lucky),rows=[];
+  for(let f=0;f<=T;f++){
+    const parts=FF.map(F=>({k:F[0],v:F[1](f,T,c),w:w[F[0]]}));
+    let sc=Math.round(parts.reduce((a,p)=>a+p.w*p.v,0)/tw*100);
+    const lucky=lk.includes(f);if(lucky)sc=Math.min(100,sc+4);
+    rows.push({f,sc,parts,lucky,skip:sk.includes(f)});
+  }
+  let ok=rows.filter(r=>!r.skip);if(!ok.length){ok=rows;rows.forEach(r=>r.skip=false)}
+  const best=Math.max(...ok.map(r=>r.sc));
+  rows.forEach(r=>r.band=r.skip?'skip':bandOf(r.sc,best));
+  const tops=ok.filter(r=>r.sc===best).map(r=>r.f),pick=tops[Math.floor((tops.length-1)/2)];
+  const inRun=f=>rows[f].band==='best'||rows[f].band==='skip';
+  let lo=pick,hi=pick;while(lo>0&&inRun(lo-1))lo--;while(hi<T&&inRun(hi+1))hi++;
+  while(rows[lo].skip)lo++;while(rows[hi].skip)hi--;
+  const means={};FF.forEach((F,i)=>{means[F[0]]=rows.reduce((a,r)=>a+r.parts[i].v,0)/rows.length});
+  return {rows,T,pick,lo,hi,best,c,means};
+}
+// Reasons are where this floor beats, or falls behind, the typical floor of the same tower
+function floorPC(row,R){
+  const m=R.means,t=x=>typeof x==='function'?x(row.f,R.T,R.c):x,L=row.parts.filter(p=>p.w>=1);
+  const pro=L.filter(p=>p.v>=.8&&p.v-m[p.k]>=.08).sort((a,b)=>b.w*(b.v-m[b.k])-a.w*(a.v-m[a.k])).map(p=>t(FX[p.k][2]));
+  const con=L.filter(p=>p.v<=.5&&m[p.k]-p.v>=.08).sort((a,b)=>b.w*(m[b.k]-b.v)-a.w*(m[a.k]-a.v)).map(p=>t(FX[p.k][3]));
+  if(row.lucky)pro.unshift('One of your lucky numbers.');
+  if(row.skip)con.unshift('A floor number you said you would not take.');
+  return {pro,con};
+}
+
+// Direction tables, 0..1. Vastu values follow common practice; sun, rain and sea values are general for India.
+const VD={N:.9,NE:1,E:1,SE:.5,S:.35,SW:.15,W:.65,NW:.6},PR={N:.35,NE:.2,E:.25,SE:.7,S:1,SW:1,W:.8,NW:.7},RS={N:.9,NE:1,E:1,SE:.5,S:.45,SW:.35,W:.6,NW:.6};
+const CO={N:1,NE:.9,E:.7,SE:.65,S:.55,SW:.25,W:.15,NW:.4},MO={N:.45,NE:.85,E:1,SE:.85,S:.45,SW:.15,W:.05,NW:.15},ST={N:1,NE:.85,E:.55,SE:.6,S:.65,SW:.35,W:.25,NW:.5};
+const WI={N:0,NE:.2,E:.55,SE:.85,S:1,SW:.8,W:.45,NW:.15},RW={N:.9,NE:1,E:.95,SE:.7,S:.45,SW:.1,W:.2,NW:.45},RN={N:.35,NE:.15,E:.35,SE:.6,S:.8,SW:1,W:1,NW:.75},VB={N:.9,NE:1,E:.9,SE:.5,S:.35,SW:.15,W:.45,NW:.6};
+const SUN={N:'Soft, even daylight most of the day, with little direct sun.',NE:'Gentle early-morning sun, then soft light.',E:'Bright morning sun, and shade after noon.',SE:'Morning sun, and more sun in the winter months.',S:'Sun for much of the day in winter; in summer it passes high overhead.',SW:'Hot afternoon sun, strongest from autumn to spring.',W:'Strong afternoon and evening sun; the hottest side in summer.',NW:'Evening sun in summer, and mild the rest of the year.'};
+function doorF(c){const w=k=>c.want.includes(k);
+  return [['vastu',VD,[0,2,5][c.vastu],'Preferred for the main door in common Vastu practice.','Many Vastu followers avoid this door direction; a consultant may suggest remedies.'],
+   ['price',PR,w('budget')?1.5:.5,'Often priced lower than East or North-facing flats, as commonly seen in South Indian cities.','Usually costs more, because so many buyers ask for it.'],
+   ['resale',RS,w('resale')?2.5:.8,'Easy to resell: it is what most buyers ask for.','Fewer buyers ask for it, so resale can take longer.']].filter(x=>x[2]>0)}
+function balcF(c){
+  const C=CITY[c.city]||CITY.blr,w=k=>c.want.includes(k),h=k=>c.who.includes(k),sea=C[4],rain=C[3]==='W'?RW:C[3]==='NE'?RN:null;
+  const SEA=sea?Object.fromEntries(DIRS.map(([d,,a])=>[d,.5+.5*Math.cos((a-DA[sea])*Math.PI/180)])):null;
+  return [['cool',CO,C[1]+(w('cool')?3:0)+(h('elder')?1:0),'Little harsh sun, so rooms stay cooler.','Takes the hot afternoon sun; expect more AC use.'],
+   ['morn',MO,.8+(w('air')?2.5:0),'Morning sun into your rooms.','Little or no morning sun.'],
+   ['even',ST,h('wfh')?2.5:.4,'Steady light for screen work, with little glare.','Low sun shines straight in at times; plan blinds for screen work.'],
+   ['wint',WI,C[2]?2.5:0,'Welcome winter sun warms the rooms.','Little winter sun, so rooms stay cold in December and January.'],
+   ['rain',rain,rain?1:0,'Sheltered from the main monsoon rain, so the balcony stays drier.',C[3]==='NE'?'Faces the north-east monsoon rain of October to December.':'Faces the south-west monsoon rain; expect a wet balcony.'],
+   ['sea',SEA,sea?(w('air')?2:1):0,'Catches the afternoon sea breeze.','Away from the sea breeze.'],
+   ['vastu',VB,[0,1,2.5][c.vastu],'Open balconies on this side are favoured in Vastu.','Vastu prefers fewer openings on this side.']].filter(x=>x[1]&&x[2]>0)}
+function dirScores(F){
+  const tw=F.reduce((a,x)=>a+x[2],0)||1,sc={},band={};
+  DIRS.forEach(([d])=>{sc[d]=Math.round(F.reduce((a,x)=>a+x[2]*x[1][d],0)/tw*100)});
+  const v=Object.values(sc),best=Math.max(...v);
+  DIRS.forEach(([d])=>{band[d]=bandOf(sc[d],best)});
+  return {F,sc,band,order:DIRS.map(d=>d[0]).sort((a,b)=>sc[b]-sc[a]),flat:best-Math.min(...v)<12};
+}
+function dirPC(D,d){const L=D.F.filter(x=>x[2]>=.8).sort((a,b)=>b[2]-a[2]);return {pro:L.filter(x=>x[1][d]>=.75).map(x=>x[3]),con:L.filter(x=>x[1][d]<=.4).map(x=>x[4])}}
+function flatEval(fl){
+  const of=Math.max(1,fl.of|0),f=clamp(fl.floor|0,0,of),R=floorScores({...st,floors:of}),row=R.rows[f];
+  const d=DS.door.sc[fl.door],b=DS.balc.sc[fl.balc],dw=[.12,.2,.35][st.vastu],bw=.28;
+  const no=fl.unit?flatNo(f,fl.unit):'',n=no?numer(no):null,t=ntag(n);
+  const sc=clamp(Math.round((1-dw-bw)*row.sc+dw*d+bw*b)+(t==='lucky'?3:t==='avoid'?-5:0),0,100);
+  const fp=floorPC(row,R),dp=dirPC(DS.door,fl.door),bp=dirPC(DS.balc,fl.balc),D=t=>`${DN[fl.door]} door: ${lc(t)}`,B=t=>`${DN[fl.balc]} balcony: ${lc(t)}`;
+  const pro=[...fp.pro.slice(0,2),...dp.pro.slice(0,1).map(D),...bp.pro.slice(0,1).map(B)],con=[...fp.con.slice(0,1),...dp.con.slice(0,1).map(D),...bp.con.slice(0,1).map(B)];
+  if(t==='lucky')pro.unshift(`Flat ${no} adds up to ${n.root}, one of your lucky totals.`);
+  if(t==='avoid')con.unshift(`Flat ${no} adds up to ${n.root}, a total you want to avoid.`);
+  return {sc,f,of,no,n,pro:pro.slice(0,3),con};
+}
+
+let st=null,FR=null,DS=null,undoFn=null,tt=0,editId=null,jump=null;
+const CHD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',CHU='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+const SEG={road:v=>v==='1',backup:v=>v,vastu:Number,view:v=>v,style:v=>v,nscope:v=>v};
+const selF=()=>st.fsel==null||st.fsel>FR.T?FR.pick:st.fsel;
+const selD=()=>st.dsel[st.view]||DS[st.view].order[0];
+const pcHTML=(pro,con)=>pro.length||con.length?`<ul class="pc">${pro.map(t=>`<li class="pro">${esc(t)}</li>`).join('')}${con.map(t=>`<li class="con">${esc(t)}</li>`).join('')}</ul>`:'<p class="hint">Nothing stands out here either way.</p>';
+
+function compute(){FR=floorScores(st);DS={door:dirScores(doorF(st)),balc:dirScores(balcF(st))}}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&typeof s==='object')return s}catch(e){}return null}
+function fix(s){
+  const o=Object.assign(clone(DEF),s||{});
+  if(!CITY[o.city])o.city='blr';
+  o.floors=clamp(parseInt(o.floors,10)||14,1,80);
+  o.who=Array.isArray(o.who)?o.who.filter(k=>WHO.some(w=>w[0]===k)):[];
+  o.want=Array.isArray(o.want)?o.want.filter(k=>WANT.some(w=>w[0]===k)):[];
+  o.vastu=[0,1,2].includes(+o.vastu)?+o.vastu:1;o.road=!!o.road;o.backup=o.backup==='part'?'part':'full';
+  ['rate','start','size'].forEach(k=>{o[k]=Math.max(0,+o[k]||0)});
+  ['skip','lucky','luckyT','avoidT'].forEach(k=>{o[k]=String(o[k]||'').slice(0,40)});
+  if(s&&s.mine&&!('luckyT' in s))o.luckyT='';
+  o.style=STYN[o.style]?o.style:'fu';o.units=clamp(parseInt(o.units,10)||4,1,30);o.nscope=o.nscope==='all'?'all':'best';
+  o.view=o.view==='balc'?'balc':'door';o.fsel=Number.isInteger(o.fsel)?o.fsel:null;
+  const ds=o.dsel||{};o.dsel={door:DN[ds.door]?ds.door:null,balc:DN[ds.balc]?ds.balc:null};
+  o.flats=Array.isArray(o.flats)?o.flats.filter(x=>x&&DN[x.door]&&DN[x.balc]).map(x=>({id:+x.id||Date.now()+Math.random(),name:String(x.name||'Flat').slice(0,40),floor:clamp(parseInt(x.floor,10)||0,0,80),unit:clamp(parseInt(x.unit,10)||0,0,99),of:clamp(parseInt(x.of,10)||14,1,80),door:x.door,balc:x.balc,price:Math.max(0,+x.price||0)})):[];
+  return o;
+}
+
+function drawTower(){
+  if(!FR)return;
+  const s=$('#tower'),box=s.parentNode,W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+  const T=FR.T,sel=selF(),gy=H-(st.road?26:14),top=54,fh=(gy-top)/(T+1),gap=fh>7?1.5:.6;
+  const tw=Math.round(Math.min(200,Math.max(116,W*.43))),x0=42,x1=x0+tw,yF=f=>gy-(f+1)*fh;
+  let o=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky)"/></linearGradient><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--weak)"/><rect width="1.6" height="6" fill="var(--mute)" opacity=".55"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#sk)"/>`;
+  // sun over the roof
+  const sx=W-34,sy=32;o+=`<g stroke="var(--sun)" stroke-width="2.4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${sx+17*Math.cos(r)}" y1="${sy+17*Math.sin(r)}" x2="${sx+23*Math.cos(r)}" y2="${sy+23*Math.sin(r)}"/>`}).join('')}</g><circle cx="${sx}" cy="${sy}" r="12" fill="var(--sun)"/>`;
+  // low-rise neighbours and trees
+  const hx=x1+86,n=Math.max(1,Math.floor((W-10-hx)/62));
+  if(W-10-hx>=46)for(let i=0;i<n;i++){
+    const w=Math.min(56,(W-10-hx)/n-6),x=hx+i*((W-10-hx)/n),lv=[4,3,4,2][i%4],h=Math.max(18,Math.min(lv*fh,(gy-top)*.5));
+    o+=`<rect x="${x}" y="${gy-h}" width="${w}" height="${h}" fill="var(--conc2)"/><rect x="${x+w*.78}" y="${gy-h}" width="${w*.22}" height="${h}" fill="#000" opacity=".07"/>`;
+    if(h>30)for(let r=0;r<Math.floor(h/14)-1;r++)o+=`<rect x="${x+w*.18}" y="${gy-h+8+r*14}" width="${w*.22}" height="6" fill="var(--win)"/><rect x="${x+w*.52}" y="${gy-h+8+r*14}" width="${w*.22}" height="6" fill="var(--win)"/>`;
+    o+=`<rect x="${x-9}" y="${gy-14}" width="3" height="14" fill="var(--conc)"/><circle cx="${x-7.5}" cy="${gy-19}" r="9" fill="var(--tree)"/>`;
+  }
+  // roof: parapet, lift room and tank
+  const ry=yF(T);
+  o+=`<rect x="${x0+tw*.16}" y="${ry-24}" width="${tw*.3}" height="18" fill="var(--conc)"/><rect x="${x0+tw*.2}" y="${ry-34}" width="${tw*.18}" height="10" fill="var(--conc)"/><rect x="${x0-3}" y="${ry-6}" width="${tw+6}" height="6" fill="var(--conc)"/>`;
+  // floors
+  for(const r of FR.rows){
+    const y=yF(r.f),fill=r.band==='skip'?'url(#ht)':`var(--${r.band})`;
+    o+=`<g class="fl-g" data-f="${r.f}"><rect x="${x0}" y="${y+gap/2}" width="${tw}" height="${fh-gap}" fill="${fill}"/>`;
+    if(fh>=11&&r.f>0){const k=Math.max(3,Math.floor(tw/30)),ww=tw/k;for(let i=0;i<k;i++)o+=`<rect x="${x0+i*ww+ww*.26}" y="${y+fh*.28}" width="${ww*.48}" height="${fh*.44}" rx="1" fill="var(--win)"/>`}
+    if(r.f===0)o+=`<rect x="${x0+tw*.41}" y="${y+fh*.25}" width="${tw*.18}" height="${fh*.75}" fill="var(--road)" opacity=".75"/>`;
+    o+='</g>';
+  }
+  o+=`<rect x="${x1-tw*.1}" y="${ry}" width="${tw*.1}" height="${gy-ry}" fill="#000" opacity=".08" pointer-events="none"/><rect x="${x0}" y="${ry}" width="2" height="${gy-ry}" fill="#fff" opacity=".35" pointer-events="none"/>`;
+  // ground or road
+  o+=st.road?`<rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="var(--road)"/><line x1="${x0}" y1="${gy+(H-gy)/2}" x2="${W}" y2="${gy+(H-gy)/2}" stroke="#fff" stroke-width="2" stroke-dasharray="10 9" opacity=".55"/><rect x="${W*.58}" y="${gy+5}" width="26" height="11" rx="4" fill="var(--sun)"/><rect x="${W*.22}" y="${gy+12}" width="24" height="10" rx="4" fill="#e9edf1"/>`:`<rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="var(--grass)"/>`;
+  // selected floor
+  const ys=yF(sel);o+=`<rect x="${x0-3}" y="${ys+gap/2-2}" width="${tw+6}" height="${fh-gap+4}" rx="2" fill="none" stroke="var(--pick)" stroke-width="3" pointer-events="none"/>`;
+  // floor numbers, placed without overlap
+  const step=fh>=15?1:fh>=8?2:fh>=4?5:10,want=[sel,T,0];for(let f=0;f<=T;f+=step)want.push(f);
+  const placed=[];
+  for(const f of want){const y=yF(f)+fh/2+4.5;if(placed.some(p=>p.f===f||Math.abs(p.y-y)<15))continue;placed.push({f,y});
+    o+=`<text x="${x0-9}" y="${y}" text-anchor="end" font-size="${f===sel?15:13}" font-weight="${f===sel?800:600}" fill="var(${f===sel?'--pick':'--mute'})">${f===0?'G':f}</text>`}
+  // best range bracket
+  const bt=yF(FR.hi)+3,bb=yF(FR.lo)+fh-3,bx=x1+10,my=(bt+bb)/2;
+  o+=`<path d="M${bx-5} ${bt}H${bx}V${bb}H${bx-5}" fill="none" stroke="var(--best)" stroke-width="2.5" stroke-linejoin="round"/><text class="halo" x="${bx+8}" y="${my-3}" font-size="14" font-weight="800" fill="var(--ink)">Best</text><text class="halo" x="${bx+8}" y="${my+14}" font-size="13" font-weight="600" fill="var(--mute)">${FR.lo===FR.hi?(FR.lo?ord(FR.lo):'G'):`${FR.lo?ord(FR.lo):'G'}–${ord(FR.hi)}`}</text>`;
+  s.innerHTML=o;
+}
+
+function drawRose(){
+  if(!DS)return;
+  const s=$('#rose'),box=s.parentNode,W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+  const D=DS[st.view],sel=selD(),cx=W/2,cy=H/2,R=Math.min(W,H)/2-42,r0=R*.36,ra=R+29;
+  const P=(r,a)=>{a=a*Math.PI/180;return [(cx+r*Math.sin(a)).toFixed(1),(cy-r*Math.cos(a)).toFixed(1)]};
+  const [ax,ay]=P(ra,78),[bx,by]=P(ra,282),[sx,sy]=P(ra,157);
+  let o=`<circle cx="${cx}" cy="${cy}" r="${R+6}" fill="var(--card)"/><path d="M${ax} ${ay}A${ra} ${ra} 0 1 1 ${bx} ${by}" fill="none" stroke="var(--sun)" stroke-width="2" stroke-dasharray="5 6"/><circle cx="${sx}" cy="${sy}" r="8" fill="var(--sun)"/>`;
+  for(const [d,,a] of DIRS){
+    const [x1,y1]=P(r0,a-21.5),[x2,y2]=P(R,a-21.5),[x3,y3]=P(R,a+21.5),[x4,y4]=P(r0,a+21.5),b=D.band[d];
+    o+=`<path class="wd" data-d="${d}" d="M${x1} ${y1}L${x2} ${y2}A${R} ${R} 0 0 1 ${x3} ${y3}L${x4} ${y4}A${r0} ${r0} 0 0 0 ${x1} ${y1}Z" fill="var(--${b})"/>`;
+    if(R>=90){const [tx,ty]=P((r0+R)/2+4,a);o+=`<text class="ws" x="${tx}" y="${+ty+5}" text-anchor="middle" font-size="15" fill="var(--on-${b})">${D.sc[d]}</text>`}
+    const [lx,ly]=P(R+16,a);o+=`<text class="wl" x="${lx}" y="${+ly+5}" text-anchor="middle" font-size="14" fill="var(${d==='N'?'--pick':'--ink'})">${d}</text>`;
+  }
+  const a=DA[sel],[p1,q1]=P(r0,a-21.5),[p2,q2]=P(R,a-21.5),[p3,q3]=P(R,a+21.5),[p4,q4]=P(r0,a+21.5);
+  o+=`<path d="M${p1} ${q1}L${p2} ${q2}A${R} ${R} 0 0 1 ${p3} ${q3}L${p4} ${q4}A${r0} ${r0} 0 0 0 ${p1} ${q1}Z" fill="none" stroke="var(--pick)" stroke-width="3.5" stroke-linejoin="round" pointer-events="none"/>`;
+  // the flat in the middle turns to the chosen direction
+  const q=r0*1.05;
+  o+=`<g transform="translate(${cx} ${cy}) rotate(${a})" pointer-events="none"><rect x="${-q/2}" y="${-q/2}" width="${q}" height="${q}" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><path d="M${-q/2} ${q*.08}H${q*.06}V${q/2}M${q*.06} ${-q*.12}H${q/2}" fill="none" stroke="var(--mute)" stroke-width="1"/>${st.view==='door'?`<rect x="${-q*.15}" y="${-q/2-2.5}" width="${q*.3}" height="5" fill="var(--pick)"/><path d="M0 ${-q/2-6}V${-q/2-17}M-5 ${-q/2-12}L0 ${-q/2-18}L5 ${-q/2-12}" fill="none" stroke="var(--pick)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`:`<rect x="${-q*.42}" y="${-q/2-8}" width="${q*.84}" height="8" fill="var(--sun)"/>`}</g>`;
+  s.innerHTML=o;
+}
+
+function asks(){
+  const T=FR.T,p=selF(),h=k=>st.who.includes(k),q=[];
+  q.push(st.rate>0?'Is the floor-rise charged on carpet area or super built-up area, and from which floor exactly?':'Is there a floor-rise charge? Ask for it in writing with the price sheet.');
+  if(T>=8)q.push('How many lifts serve each tower, and do all of them run on generator backup?');
+  if(p>=T-2)q.push('Is water fed by gravity from an overhead tank? Floors just below the tank can get low pressure without a booster pump.');
+  if(p===T)q.push('What waterproofing and heat insulation is on the roof, and who may use the terrace?');
+  if(p<=1)q.push('How high is the plinth above the road, and has the site ever flooded in heavy rain?');
+  if(st.road)q.push('Which flats face the road, and can those windows take double glazing?');
+  if(h('kids'))q.push('How high are the balcony railings, and are safety grills allowed?');
+  if(T>=10)q.push('Where are the fire staircases, and is there a refuge area for the upper floors?');
+  q.push('Can anything taller come up next door and block light or view from this floor?');
+  return q.slice(0,6);
+}
+function shareText(){
+  const R=FR,Do=DS.door,Ba=DS.balc,why=floorPC(R.rows[R.pick],R).pro.slice(0,2),lh=luckyHits(false);
+  return [`My floor and facing pick (${CITY[st.city][0]}, G+${R.T} tower)`,
+    `Best floors: ${R.lo===R.hi?ord(R.lo):ord(R.lo)+' to '+ord(R.hi)}. Top pick: ${ordF(R.pick)}, ${R.rows[R.pick].sc}% match.`,
+    `Main door: ${Do.flat?'any direction works':DN[Do.order[0]]+', then '+DN[Do.order[1]]}.`,
+    `Balcony and windows: ${DN[Ba.order[0]]}, then ${DN[Ba.order[1]]}.`,
+    ...(lh.length?[`Lucky flats on the best floors (total ${nums(st.luckyT).join(' or ')}): ${lh.slice(0,8).map(x=>x.no).join(', ')}${lh.length>8?' and more':''}.`]:[]),
+    ...(why.length?['Why: '+why.join(' ')]:[]),'Made with Floor and Facing Picker'].join('\n');
+}
+
+function renderFloor(){
+  const R=FR,T=R.T,s=selF(),r=R.rows[s],p=floorPC(r,R);
+  $('#fTitle').textContent=R.lo===R.hi?`Best floor for you: the ${ordF(R.lo)}`:`Best floors for you: ${ord(R.lo)} to ${ord(R.hi)}`;
+  $('#fLede').textContent=`Top pick is the ${ordF(R.pick)} of a G+${T} tower, a ${R.rows[R.pick].sc}% match. No floor gets everything right; this one gives up the least of what you asked for.`;
+  const rs=st.rate>0&&st.size>0?`<p class="rise">Floor-rise on this floor: <b>${rise(s,st)?inr(rise(s,st))+' extra':'none'}</b></p>`:'';
+  $('#fCard').innerHTML=`<div class="fhead"><button type="button" class="step" data-act="sdown" aria-label="One floor down"${s===0?' disabled':''}>${CHD}</button><div class="fname"><b>${cap(ordF(s))}</b><span class="badge b-${r.band}">${BN[r.band]}, ${r.sc}% match</span></div><button type="button" class="step" data-act="sup" aria-label="One floor up"${s===T?' disabled':''}>${CHU}</button></div>${rs}${pcHTML(p.pro.slice(0,4),p.con.slice(0,3))}`;
+  $('#ask').innerHTML=asks().map(q=>`<li>${esc(q)}</li>`).join('');
+  renderNum();drawTower();
+}
+function renderNum(){
+  const s=selF(),L=nums(st.luckyT),A=nums(st.avoidT),cells=[];
+  for(let u=1;u<=st.units;u++){const no=flatNo(s,u),n=numer(no),t=ntag(n);cells.push(`<div class="un ${t}"><b>${no}</b><small>total ${n.root}${t==='lucky'?', lucky':t==='avoid'?', avoid':''}</small></div>`)}
+  $('#nTop').innerHTML=`<p class="nsub">Numbered ${STYN[st.style]}, so unit 4 on the 3rd floor is ${flatNo(3,4)}. ${L.length?`Lucky totals: ${L.join(', ')}.`:'No lucky totals set yet.'}${A.length?` Avoiding: ${A.join(', ')}.`:''} <button type="button" class="lnk" data-act="go-num">Change</button></p><h3 class="nh">Flats on the ${ordF(s)}</h3><div class="units">${cells.join('')}</div>`;
+  const all=st.nscope==='all',hits=luckyHits(all),R=FR;
+  $('#nList').innerHTML=!L.length?'<p class="nsub">Add your lucky totals under "Flat numbers and numerology" on the You tab to see which flats match.</p>':hits.length?`<p class="nsub">${hits.length} flat${hits.length>1?'s':''} ${all?'in the tower':`on the ${R.lo===R.hi?ordF(R.lo):ord(R.lo)+' to '+ordF(R.hi)}`} add${hits.length>1?'':'s'} up to ${L.join(' or ')}. Tap one to see its floor.</p><div class="units">${hits.slice(0,60).map(h=>`<button type="button" class="un" data-f="${h.f}" aria-label="Flat ${h.no}, ${ordF(h.f)}, total ${h.n.root}"><b>${h.no}</b><small>${h.f?ord(h.f)+' floor':'Ground'}, total ${h.n.root}</small></button>`).join('')}</div>${hits.length>60?`<p class="nsub">And ${hits.length-60} more.</p>`:''}`:`<p class="nsub">No flat ${all?'in the tower':'on your best floors'} adds up to ${L.join(' or ')}.${all?'':' Try the whole tower.'}</p>`;
+  renderCheck();
+}
+function renderCheck(){
+  const v=$('#ncheck').value,n=numer(v),t=ntag(n);
+  $('#nRes').innerHTML=!v.trim()?'':!n?'Type a number with digits, like 1203.':`${n.work?esc(n.work)+'. ':''}Total <b>${n.root}</b>: ${t==='lucky'?'one of your lucky totals.':t==='avoid'?'a total you want to avoid.':nums(st.luckyT).length?'not one of your lucky totals.':'add your lucky totals on the You tab to compare.'}`;
+}
+function renderFacing(){
+  const v=st.view,D=DS[v],d=selD(),Do=DS.door,Ba=DS.balc,o=D.order,p=dirPC(D,d);
+  $('#dTitle').textContent=Do.flat?`Any door direction, ${DN[Ba.order[0]].toLowerCase()}-facing balcony`:`${DN[Do.order[0]]}-facing door, ${DN[Ba.order[0]].toLowerCase()}-facing balcony`;
+  $('#dLede').textContent=v==='door'&&Do.flat?'The door direction hardly changes things for you. Use that when you bargain: South and West-facing flats are often priced lower.':`For the ${v==='door'?'main door':'balcony and big windows'}, ${DN[o[0]]} leads, then ${DN[o[1]]} and ${DN[o[2]]}.`;
+  $('#bars').innerHTML=o.map(k=>`<button type="button" class="bar" data-d="${k}" aria-pressed="${k===d}"><span>${DN[k]}</span><span class="track"><i style="width:${D.sc[k]}%;background:var(--${D.band[k]})"></i></span><b>${D.sc[k]}</b></button>`).join('');
+  $('#dCard').innerHTML=`<div class="fname"><b>${DN[d]}-facing ${v==='door'?'door':'balcony'}</b><span class="badge b-${D.band[d]}">${BN[D.band[d]]}, ${D.sc[d]}% match</span></div><p>${v==='door'?`Step out of the main door and you face ${DN[d].toLowerCase()}.`:SUN[d]}</p>${pcHTML(p.pro,p.con)}`;
+  drawRose();
+}
+function renderCompare(){
+  const L=st.flats.map(fl=>Object.assign({fl},flatEval(fl))).sort((a,b)=>b.sc-a.sc),top=L.length?L[0].sc:0;
+  $('#cTitle').textContent=L.length>1?`${L[0].fl.name} fits you best`:L.length?`${L[0].fl.name} is a ${L[0].sc}% match`:'Compare the flats on your shortlist';
+  $('#cEx').hidden=!st.sample||!L.length;
+  $('#flats').innerHTML=L.length?L.map((x,i)=>{const fl=x.fl,b=bandOf(x.sc,top);return `<article class="fl"><div class="ring" style="--p:${x.sc};--c:var(--${b})"><b>${x.sc}</b></div><div class="fb"><h3>${esc(fl.name)}${i===0&&L.length>1?'<span class="badge b-best">Best match</span>':''}</h3><p class="meta">${x.no?`Flat ${esc(x.no)} (total ${x.n.root}) on the ${ordF(x.f)}`:cap(ordF(x.f))} of G+${x.of}, ${DN[fl.door]} door, ${DN[fl.balc]} balcony${fl.price?`, <span style="white-space:nowrap">₹${esc(fl.price)} lakh</span>`:''}</p>${pcHTML(x.pro,x.con)}<div class="btns sm"><button type="button" class="btn" data-act="cedit" data-id="${esc(fl.id)}">Edit</button><button type="button" class="btn" data-act="cdel" data-id="${esc(fl.id)}">Remove</button></div></div></article>`}).join(''):'<div class="empty">No flats yet. Add the ones you are choosing between, with their floor and facing.</div>';
+}
+function renderAll(){
+  $('#where').textContent=`${CITY[st.city][0].replace('Other city, ','')}, G+${st.floors}`;
+  $('#fEx').hidden=$('#dEx').hidden=st.mine;
+  const T=st.floors,f=Math.min(T,Math.max(st.start,Math.round(T/2)));
+  $('#riseEx').textContent=st.rate>0&&st.size>0?`With these numbers the ${ordF(f)} pays ${inr(rise(f,st))} extra and the top floor ${inr(rise(T,st))}. Each floor up pays one step more.`:'No floor-rise set, so price does not change from floor to floor.';
+  $$('.seg[data-k=view] button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
+  renderFloor();renderFacing();renderCompare();
+  const href='https://wa.me/?text='+encodeURIComponent(shareText());$$('.wa').forEach(a=>a.href=href);
+}
+function update(){compute();renderAll();save()}
+function changed(){st.mine=true;st.fsel=null;st.dsel={door:null,balc:null};update()}
+function buildForm(){
+  $('#city').innerHTML=Object.entries(CITY).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+  $('#who').innerHTML=WHO.map(([k,l])=>`<button type="button" class="chip" data-who="${k}">${l}</button>`).join('');
+  $('#want').innerHTML=WANT.map(([k,l])=>`<button type="button" class="chip" data-want="${k}">${l}</button>`).join('');
+  const opts=DIRS.map(([d,n])=>`<option value="${d}">${n}</option>`).join('');$('#cf-door').innerHTML=opts;$('#cf-balc').innerHTML=opts;
+}
+function syncForm(){
+  $('#city').value=st.city;['floors','rate','start','size','skip','lucky','units','luckyT','avoidT'].forEach(k=>{$('#'+k).value=st[k]});
+  $$('[data-who]').forEach(b=>b.setAttribute('aria-pressed',st.who.includes(b.dataset.who)));
+  $$('[data-want]').forEach(b=>b.setAttribute('aria-pressed',st.want.includes(b.dataset.want)));
+  $$('.seg').forEach(g=>{const k=g.dataset.k;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(SEG[k](b.dataset.v))===String(st[k])))});
+}
+function show(t){
+  if(!TABS.includes(t))t='floor';st.tab=t;
+  TABS.forEach(x=>{$('#p-'+x).hidden=x!==t;$('#t-'+x).setAttribute('aria-selected',x===t)});
+  $('#scr').scrollTop=0;save();drawTower();drawRose();
+  if(jump){const el=$('#'+jump);jump=null;if(el&&!el.closest('[hidden]'))el.scrollIntoView({block:'start'})}
+}
+function go(t){if(location.hash.slice(1)===t)show(t);else location.hash=t}
+function toast(m,fn){undoFn=fn||null;$('#toastMsg').textContent=m;$('#toastUndo').hidden=!fn;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},6000)}
+function openForm(id){
+  editId=id;const fl=id?st.flats.find(x=>x.id===id):{name:`Flat ${st.flats.length+1}`,floor:Math.min(5,st.floors),unit:'',of:st.floors,door:'E',balc:'N',price:''};if(!fl)return;
+  $('#cfH').textContent=id?'Edit flat':'Add a flat';
+  $('#cf-name').value=fl.name;$('#cf-floor').value=fl.floor;$('#cf-unit').value=fl.unit||'';$('#cf-of').value=fl.of;$('#cf-door').value=fl.door;$('#cf-balc').value=fl.balc;$('#cf-price').value=fl.price||'';
+  $('#cForm').hidden=false;$('#cForm').scrollIntoView({block:'nearest'});$('#cf-name').focus();
+}
+function saveFlat(){
+  const f=clamp(parseInt($('#cf-floor').value,10)||0,0,80),of=Math.max(f,clamp(parseInt($('#cf-of').value,10)||st.floors,1,80));
+  const fl={id:editId||Date.now(),name:$('#cf-name').value.trim().slice(0,40)||`Flat ${st.flats.length+1}`,floor:f,unit:clamp(parseInt($('#cf-unit').value,10)||0,0,99),of,door:$('#cf-door').value,balc:$('#cf-balc').value,price:Math.max(0,parseFloat($('#cf-price').value)||0)};
+  st.flats=editId?st.flats.map(x=>x.id===editId?fl:x):[...st.flats,fl];
+  st.sample=false;editId=null;$('#cForm').hidden=true;update();
+}
+
+$('#p-you').addEventListener('input',e=>{
+  const t=e.target,id=t.id;
+  if(id==='city')st.city=t.value;
+  else if(id==='floors'){const n=parseInt(t.value,10);if(!(n>=1))return;st.floors=Math.min(80,n)}
+  else if(id==='rate'||id==='start'||id==='size'){const n=parseFloat(t.value);st[id]=n>=0?n:0}
+  else if(id==='units'){const n=parseInt(t.value,10);if(!(n>=1))return;st.units=Math.min(30,n)}
+  else if(['skip','lucky','luckyT','avoidT'].includes(id))st[id]=t.value.slice(0,40);
+  else return;
+  changed();
+});
+$('#floors').addEventListener('change',()=>{$('#floors').value=st.floors});
+$('#units').addEventListener('change',()=>{$('#units').value=st.units});
+$('#ncheck').addEventListener('input',renderCheck);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-f],[data-d]');if(!b||!st)return;
+  if(b.dataset.tab){go(b.dataset.tab);return}
+  const seg=b.closest('.seg');
+  if(seg&&b.dataset.v!=null){const k=seg.dataset.k;st[k]=SEG[k](b.dataset.v);syncForm();if(k==='view'||k==='nscope')update();else changed();return}
+  if(b.dataset.who||b.dataset.want){const k=b.dataset.who?'who':'want',v=b.dataset.who||b.dataset.want,a=st[k];st[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v];syncForm();changed();return}
+  if(b.dataset.f!=null){st.fsel=+b.dataset.f;update();return}
+  if(b.dataset.d){st.dsel[st.view]=b.dataset.d;update();return}
+  const act=b.dataset.act,id=Number(b.dataset.id);
+  if(act==='go-you')go('you');
+  else if(act==='go-floor')go('floor');
+  else if(act==='go-num'){jump='numH';go('you')}
+  else if(act==='tdown'||act==='tup'){st.floors=clamp(st.floors+(act==='tup'?1:-1),1,80);syncForm();changed()}
+  else if(act==='udown'||act==='uup'){st.units=clamp(st.units+(act==='uup'?1:-1),1,30);syncForm();changed()}
+  else if(act==='sdown'||act==='sup'){st.fsel=clamp(selF()+(act==='sup'?1:-1),0,FR.T);update()}
+  else if(act==='reset'){const prev=clone(st);st=fix({...clone(DEF),flats:st.flats,sample:st.sample,tab:'you'});syncForm();update();toast('Answers set back to the example.',()=>{st=fix(prev);syncForm();update()})}
+  else if(act==='copy'){const t=shareText();try{navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into any chat.'),()=>toast('Copying is blocked here. Use Send on WhatsApp instead.'))}catch(err){toast('Copying is blocked here. Use Send on WhatsApp instead.')}}
+  else if(act==='add')openForm(null);
+  else if(act==='cedit')openForm(id);
+  else if(act==='ccancel'){$('#cForm').hidden=true;editId=null}
+  else if(act==='csave')saveFlat();
+  else if(act==='cdel'){const i=st.flats.findIndex(x=>x.id===id);if(i<0)return;const gone=st.flats[i];st.flats.splice(i,1);st.sample=false;update();toast(`Removed ${gone.name}.`,()=>{st.flats.splice(i,0,gone);update()})}
+  else if(act==='undo'){const fn=undoFn;$('#toast').hidden=true;undoFn=null;if(fn)fn()}
+});
+addEventListener('hashchange',()=>{if(st)show(location.hash.slice(1))});
+const roT=new ResizeObserver(()=>drawTower());roT.observe($('#tower').parentNode);
+const roR=new ResizeObserver(()=>drawRose());roR.observe($('#rose').parentNode);
+function start(d){
+  st=fix(d&&d.city?d:load());buildForm();syncForm();update();
+  const h=location.hash.slice(1);show(TABS.includes(h)?h:st.tab);
+}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
